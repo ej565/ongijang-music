@@ -99,16 +99,21 @@ button{ -webkit-tap-highlight-color:transparent; }
 .stage canvas{ display:block; width:100%; height:100%; touch-action:manipulation; cursor:pointer; }
 .stage-hint{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; padding:9px 8px 2px; font-size:12px; font-weight:600; color:var(--muted); }
 .stage-hint .hint-mobile{ display:none; }
+.rec-controls{ display:none; position:fixed; top:14px; right:14px; z-index:300; gap:8px; align-items:center; }
 .exit-btn{
-  display:none; align-items:center; gap:5px;
-  position:fixed; top:14px; right:14px; z-index:300;
-  padding:9px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.28);
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  min-height:42px; padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.28);
   background:rgba(12,18,34,.55); color:#fff; font-size:13px; font-weight:800;
   cursor:pointer; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
   opacity:.42; transition:opacity .2s ease, transform .1s ease;
 }
 .exit-btn:hover, .exit-btn:focus-visible{ opacity:1; }
 .exit-btn:active{ transform:scale(.95); }
+.exit-btn#recToggle{ width:46px; padding:0; }
+.exit-btn .ic-pause{ display:none; }
+.exit-btn.live .ic-play{ display:none; }
+.exit-btn.live .ic-pause{ display:block; }
+.exit-btn svg{ width:18px; height:18px; }
 
 /* ---------- Record mode ---------- */
 body.record-mode{ overflow:hidden; }
@@ -124,7 +129,7 @@ body.record-mode .stage-card{
 }
 body.record-mode .stage{ height:100vh; height:100dvh; border-radius:0; }
 body.record-mode .stage canvas{ cursor:default; }
-body.record-mode .exit-btn{ display:flex; }
+body.record-mode .rec-controls{ display:flex; }
 
 /* ---------- Editor ---------- */
 .editor{ display:flex; flex-direction:column; gap:11px; min-width:0; }
@@ -444,7 +449,13 @@ body.record-mode .exit-btn{ display:flex; }
       <div class="stage" id="stage">
         <canvas id="cv" aria-label="색 악보 낙하 블록 무대 — 바닥 패드를 누르면 직접 소리도 나요"></canvas>
       </div>
-      <button class="exit-btn" id="exitRecord" type="button" aria-label="녹화 모드 나가기">✕ 나가기</button>
+      <div class="rec-controls">
+        <button class="exit-btn" id="recToggle" type="button" aria-label="재생 / 일시정지">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.6" y="5" width="3.8" height="14" rx="1.5" fill="currentColor"/><rect x="13.6" y="5" width="3.8" height="14" rx="1.5" fill="currentColor"/></svg>
+        </button>
+        <button class="exit-btn" id="exitRecord" type="button" aria-label="녹화 모드 나가기">✕ 나가기</button>
+      </div>
       <div class="stage-hint">
         <span class="hint-desktop">Space 재생/일시정지 · F 전체화면 · ESC 나가기 · 1–8 패드 연주</span>
         <span class="hint-mobile">바닥 색 패드를 누르면 직접 소리도 낼 수 있어요</span>
@@ -1926,6 +1937,26 @@ function drawHUD(T, L, now){
   ctx.fillText('@ongijang', L.fieldX + L.innerW, H - Math.max(10, L.bottomMargin * 0.30));
   ctx.globalAlpha = 1;
 
+  // ---- record-mode start hint ----
+  if(state.record && !tl.playing){
+    var htxt = '▶ 화면을 눌러 재생';
+    var fsH = clamp(H * 0.032, 13, 19);
+    ctx.font = '800 ' + fsH + 'px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
+    var hw2 = ctx.measureText(htxt).width + fsH * 2.4;
+    var hh2 = fsH * 2.2;
+    var hcx = L.cx, hcy = L.horizonY + (L.padY - L.horizonY) * 0.42;
+    var hPulse = 0.88 + 0.12 * Math.sin(now * 3);
+    ctx.save();
+    ctx.globalAlpha = hPulse;
+    ctx.fillStyle = T.card;
+    rr(ctx, hcx - hw2 / 2, hcy - hh2 / 2, hw2, hh2, hh2 / 2); ctx.fill();
+    ctx.strokeStyle = T.cardLine; ctx.lineWidth = 1.5;
+    rr(ctx, hcx - hw2 / 2, hcy - hh2 / 2, hw2, hh2, hh2 / 2); ctx.stroke();
+    ctx.fillStyle = T.ink; ctx.textAlign = 'center';
+    ctx.fillText(htxt, hcx, hcy + 1);
+    ctx.restore();
+  }
+
   // ---- paused pill ----
   if(tl.playing && tl.paused){
     var ptxt = '일시정지 — 재생을 누르면 이어서 내려와요';
@@ -2102,7 +2133,7 @@ var themeBtn = $('themeBtn'), titleInput = $('titleInput'), labelSeg = $('labelS
 var seqTa = $('seqTa'), badgeEl = $('badge'), unknownBox = $('unknownBox'), paletteNotes = $('paletteNotes');
 var bpmRange = $('bpmRange'), bpmVal = $('bpmVal'), playBtn = $('playBtn'), playBtnLabel = $('playBtnLabel');
 var pauseBtn = $('pauseBtn'), restartBtn = $('restartBtn'), recordBtn = $('recordBtn'), shareBtn = $('shareBtn');
-var exitRecordBtn = $('exitRecord'), toastEl = $('toast');
+var exitRecordBtn = $('exitRecord'), recToggleBtn = $('recToggle'), toastEl = $('toast');
 
 var toastTimer = 0;
 function toast(msg){
@@ -2160,6 +2191,7 @@ function updateTransportUI(){
   if(playBtnLabel) playBtnLabel.textContent = paused ? '계속 재생' : '재생';
   if(pauseBtn) pauseBtn.disabled = !live;
   if(restartBtn) restartBtn.disabled = !tl.playing;
+  if(recToggleBtn) recToggleBtn.classList.toggle('live', live);
 }
 function updateBadge(){
   badgeEl.innerHTML = '<span>음 <b>' + parsed.notes + '</b></span><span class="sep">·</span><span>박 <b>' + parsed.total + '</b></span>';
@@ -2434,6 +2466,13 @@ pauseBtn.addEventListener('click', function(){ pausePlayback(); });
 restartBtn.addEventListener('click', function(){ stopPlayback(); });
 recordBtn.addEventListener('click', enterRecord);
 exitRecordBtn.addEventListener('click', exitRecord);
+recToggleBtn.addEventListener('click', function(){
+  ensureAudio();
+  if(tl.playing && !tl.paused) pausePlayback();
+  else if(tl.playing && tl.paused) resumePlayback();
+  else startPlayback();
+  updateTransportUI();
+});
 shareBtn.addEventListener('click', copyShare);
 
 window.addEventListener('keydown', function(e){
@@ -2468,11 +2507,17 @@ cv.addEventListener('pointerdown', function(e){
   var rect = cv.getBoundingClientRect();
   var x = e.clientX - rect.left, y = e.clientY - rect.top;
   var L = layout();
+  var hitPad = false;
   for(var i = 0; i < L.lanes.length; i++){
     if(x >= L.laneX[i] - L.gap / 2 && x <= L.laneX[i] + L.laneW + L.gap / 2 && y >= L.padY - L.blockH * 0.5 && y <= H){
       triggerPad(L.lanes[i]);
+      hitPad = true;
       break;
     }
+  }
+  if(!hitPad && state.record && !tl.playing){
+    startPlayback();
+    updateTransportUI();
   }
 });
 
