@@ -783,6 +783,13 @@ body.reel-mode .app { padding-top: calc(50px + env(safe-area-inset-top, 0px)); }
   .pad { padding: 8px 8px 18px; }
   .pad-keys { right: 50%; transform: translateX(50%); bottom: 6px; }
 }
+@media (max-width: 480px) {
+  .sm-hide { display: none; }
+  .seg.levels .seg-btn { font-size: 10.6px; padding: 7px 1px; letter-spacing: -0.02em; }
+  .hud-chip { gap: 4px; padding: 5px 3px 6px; }
+  .hud-chip b { font-size: 19px; }
+  .hud-label { font-size: 10px; }
+}
 @media (max-height: 760px) {
   .app { gap: 6px; }
   .eyebrow { display: none; }
@@ -865,7 +872,7 @@ body.reel-mode .app { padding-top: calc(50px + env(safe-area-inset-top, 0px)); }
     <div class="hud">
       <div class="hud-chip score-chip"><span class="hud-label">점수</span><b id="scoreVal">0</b></div>
       <div class="hud-chip combo-chip" id="comboChip"><span class="hud-label">콤보</span><b id="comboVal">0</b></div>
-      <div class="hud-chip best-chip"><span class="hud-label">최고 점수</span><b id="bestVal">0</b></div>
+      <div class="hud-chip best-chip"><span class="hud-label">최고<span class="sm-hide"> 점수</span></span><b id="bestVal">0</b></div>
     </div>
 
     <div class="progress" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
@@ -1500,7 +1507,14 @@ body.reel-mode .app { padding-top: calc(50px + env(safe-area-inset-top, 0px)); }
     resetRun();
     renderMeasure(0, false);
     renderNext(1);
+    clearJudge();
+  }
+
+  function clearJudge() {
+    if (judgeAnim) { try { judgeAnim.cancel(); } catch (e) {} judgeAnim = null; }
     judge.className = 'judge';
+    judgeMain.textContent = '';
+    judgeAdd.textContent = '';
   }
 
   function closeResult(silent) {
@@ -1513,7 +1527,7 @@ body.reel-mode .app { padding-top: calc(50px + env(safe-area-inset-top, 0px)); }
       resetRun();
       renderMeasure(0, false);
       renderNext(1);
-      judge.className = 'judge';
+      clearJudge();
       if (!silent) hideCountdown();
     }
   }
@@ -1535,7 +1549,7 @@ body.reel-mode .app { padding-top: calc(50px + env(safe-area-inset-top, 0px)); }
     updateComboUI(false);
     setActiveBeat(-1);
     hideCountdown();
-    judge.className = 'judge';
+    clearJudge();
 
     var best = readBest(state.level);
     var isNew = state.score > best;
