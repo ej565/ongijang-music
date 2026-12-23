@@ -572,10 +572,11 @@ body.record-mode .rec-controls{ display:flex; }
         <div class="field-row">
           <span class="field-label">배경 월드</span>
           <div class="seg map-seg" id="mapSeg" role="group" aria-label="배경 월드">
-            <button type="button" data-map="ocean">🌊 민트·바다</button>
+            <button type="button" data-map="sky">☁️ 하늘</button>
+            <button type="button" data-map="ocean">🌊 바다</button>
+            <button type="button" data-map="neon">💗 네온</button>
             <button type="button" data-map="forest">🌲 숲속</button>
             <button type="button" data-map="castle">🏰 별빛 성</button>
-            <button type="button" data-map="neon">🌙 네온</button>
           </div>
         </div>
       </section>
@@ -829,26 +830,47 @@ THEMES.light.textShadow = 'rgba(255,255,255,0.85)';
 THEMES.dark.dark = true;
 THEMES.dark.textShadow = 'rgba(0,0,0,0.55)';
 
+THEMES.sky = {
+  dark: false,
+  sky: ['#39A7FF', '#7FD4FF', '#D8F5FF', '#E8FAFF'],
+  ink: '#0B3A78', inkSoft: '#1D5198', muted: '#3E6FAD', waterInk: '#1E5A9E',
+  bokehCols: ['255,255,255', '196,232,255', '255,244,190', '170,224,255', '230,246,255'],
+  starColor: '#FFF4C2', textShadow: 'rgba(244,252,255,0.95)',
+  runwayTop: 'rgba(255,255,255,0.08)', runwayMid: 'rgba(248,253,255,0.22)', runwayMid2: 'rgba(250,254,255,0.50)', runwayBot: 'rgba(248,254,255,0.92)',
+  runwayEdge: 'rgba(255,255,255,0.95)',
+  laneA1: 0.07, laneA2: 0.16, laneA3: 0.28,
+  rail: 'rgba(255,255,255,0.98)', railShadow: 'rgba(40,110,190,0.30)', railTint: 0.34,
+  haze: 'rgba(225,246,255,0.74)', hazeK: 0.12, glossA: 0.24, glossB: 0.15, laneStripe: 0.10,
+  horizonGlow: 'rgba(255,255,255,0.98)', horizonCol: 'rgba(190,230,255,0.95)',
+  hitGlow: 'rgba(90,175,255,0.65)',
+  floorTop: '#CFEFFF', floorBottom: '#93D3FF', tileA: 'rgba(255,255,255,0.58)', tileB: 'rgba(60,140,240,0.12)', floorEdge: 'rgba(255,255,255,0.94)',
+  shadow: 'rgba(20,70,140,0.30)', pill: 'rgba(255,255,255,0.88)', pillLine: 'rgba(70,130,200,0.32)', pillInk: '#1E4E8E',
+  barTrack: 'rgba(255,255,255,0.84)', barTrackLine: 'rgba(70,130,200,0.34)', barShadow: 'rgba(40,105,180,0.28)',
+  starOff: 'rgba(70,110,160,0.38)', starGold: '#FFC42E', starGoldEdge: '#E29205',
+  dotOff: 'rgba(16,66,128,0.24)', dotDone: 'rgba(16,66,128,0.50)', accent: '#1E7BFF',
+  card: 'rgba(250,254,255,0.96)', cardLine: 'rgba(50,110,170,0.16)',
+  veil: 'rgba(232,247,255,0.88)', padRing: 'rgba(255,255,255,0.95)'
+};
 THEMES.ocean = {
   dark: false,
-  sky: ['#C7F2F0', '#A6E3EC', '#7DCDE3', '#8ED9E8'],
-  ink: '#174852', inkSoft: '#3A6E7C', muted: '#5F8E9C', waterInk: '#487C8C',
-  bokehCols: ['255,255,255', '196,244,242', '162,228,238', '220,250,248', '130,214,232'],
-  starColor: '#FFFFFF', textShadow: 'rgba(240,253,253,0.94)',
-  runwayTop: 'rgba(255,255,255,0.06)', runwayMid: 'rgba(240,253,253,0.18)', runwayMid2: 'rgba(234,251,251,0.46)', runwayBot: 'rgba(228,249,249,0.90)',
-  runwayEdge: 'rgba(255,255,255,0.88)',
-  laneA1: 0.06, laneA2: 0.14, laneA3: 0.26,
-  rail: 'rgba(255,255,255,0.97)', railShadow: 'rgba(56,134,152,0.30)', railTint: 0.34,
-  haze: 'rgba(225,247,247,0.74)', hazeK: 0.12, glossA: 0.24, glossB: 0.15, laneStripe: 0.10,
-  horizonGlow: 'rgba(255,255,255,0.98)', horizonCol: 'rgba(190,240,245,0.95)',
-  hitGlow: 'rgba(90,190,210,0.65)',
-  floorTop: '#CFF0F3', floorBottom: '#A6DDE6', tileA: 'rgba(255,255,255,0.56)', tileB: 'rgba(70,170,190,0.12)', floorEdge: 'rgba(255,255,255,0.92)',
-  shadow: 'rgba(30,90,108,0.24)', pill: 'rgba(255,255,255,0.88)', pillLine: 'rgba(90,150,165,0.34)', pillInk: '#2C5563',
-  barTrack: 'rgba(255,255,255,0.84)', barTrackLine: 'rgba(90,150,165,0.34)', barShadow: 'rgba(60,130,150,0.28)',
-  starOff: 'rgba(70,120,130,0.38)', starGold: '#FFC42E', starGoldEdge: '#E29205',
-  dotOff: 'rgba(24,86,100,0.26)', dotDone: 'rgba(24,86,100,0.50)', accent: '#2F9FB8',
-  card: 'rgba(250,255,255,0.96)', cardLine: 'rgba(60,120,135,0.16)',
-  veil: 'rgba(236,250,250,0.86)', padRing: 'rgba(255,255,255,0.95)'
+  sky: ['#0F6FFF', '#1EA3F7', '#4CE0FF', '#4CE0FF'],
+  ink: '#08285E', inkSoft: '#0E3A7E', muted: '#2A5C9E', waterInk: '#E4F7FF',
+  bokehCols: ['255,255,255', '120,235,255', '80,200,255', '0,90,220', '180,250,255'],
+  starColor: '#FFFFFF', textShadow: 'rgba(226,248,255,0.85)',
+  runwayTop: 'rgba(255,255,255,0.06)', runwayMid: 'rgba(215,250,255,0.18)', runwayMid2: 'rgba(215,250,255,0.44)', runwayBot: 'rgba(236,253,255,0.92)',
+  runwayEdge: 'rgba(255,255,255,0.92)',
+  laneA1: 0.08, laneA2: 0.17, laneA3: 0.30,
+  rail: 'rgba(255,255,255,0.98)', railShadow: 'rgba(4,40,120,0.35)', railTint: 0.30,
+  haze: 'rgba(110,225,255,0.45)', hazeK: 0.10, glossA: 0.26, glossB: 0.16, laneStripe: 0.10,
+  horizonGlow: 'rgba(235,252,255,0.98)', horizonCol: 'rgba(120,230,255,0.95)',
+  hitGlow: 'rgba(255,230,120,0.70)',
+  floorTop: '#4CCBF8', floorBottom: '#0E55B5', tileA: 'rgba(255,255,255,0.16)', tileB: 'rgba(4,44,120,0.20)', floorEdge: 'rgba(220,250,255,0.95)',
+  shadow: 'rgba(3,30,90,0.45)', pill: 'rgba(255,255,255,0.92)', pillLine: 'rgba(255,255,255,0.60)', pillInk: '#08306B',
+  barTrack: 'rgba(255,255,255,0.80)', barTrackLine: 'rgba(255,255,255,0.55)', barShadow: 'rgba(4,40,120,0.35)',
+  starOff: 'rgba(16,70,150,0.38)', starGold: '#FFD24A', starGoldEdge: '#C88F00',
+  dotOff: 'rgba(12,58,130,0.28)', dotDone: 'rgba(12,58,130,0.55)', accent: '#FFE066',
+  card: 'rgba(250,254,255,0.96)', cardLine: 'rgba(8,50,120,0.22)',
+  veil: 'rgba(214,244,255,0.86)', padRing: 'rgba(255,255,255,0.95)'
 };
 THEMES.forest = {
   dark: true,
@@ -893,29 +915,29 @@ THEMES.castle = {
   veil: 'rgba(16,14,38,0.80)', padRing: 'rgba(255,255,255,0.65)'
 };
 THEMES.neon = {
-  dark: true,
-  sky: ['#0A0924', '#140E3C', '#211153', '#311864'],
-  ink: '#FFF1FB', inkSoft: '#E6C6F2', muted: '#B696D2', waterInk: '#C8A6E4',
-  bokehCols: ['255,120,210', '255,90,185', '190,120,255', '255,170,230', '150,140,255'],
-  starColor: '#FFE6F8', textShadow: 'rgba(10,6,28,0.72)',
-  runwayTop: 'rgba(24,14,58,0.42)', runwayMid: 'rgba(26,14,62,0.48)', runwayMid2: 'rgba(34,18,76,0.74)', runwayBot: 'rgba(42,22,88,0.95)',
-  runwayEdge: 'rgba(255,150,225,0.58)',
-  laneA1: 0.10, laneA2: 0.20, laneA3: 0.36,
-  rail: 'rgba(255,235,252,0.85)', railShadow: 'rgba(0,0,0,0.5)', railTint: 0.95,
-  haze: 'rgba(28,14,64,0.68)', hazeK: 0.12,
-  horizonGlow: 'rgba(255,145,225,0.95)', horizonCol: 'rgba(255,120,210,0.85)',
-  hitGlow: 'rgba(255,130,220,0.88)',
-  floorTop: '#1A103E', floorBottom: '#0C0824', tileA: 'rgba(255,255,255,0.06)', tileB: 'rgba(0,0,0,0.24)', floorEdge: 'rgba(255,150,225,0.35)',
-  shadow: 'rgba(0,0,0,0.55)', pill: 'rgba(22,12,52,0.84)', pillLine: 'rgba(255,150,225,0.32)', pillInk: '#FFD6F2',
-  barTrack: 'rgba(255,255,255,0.14)', barTrackLine: 'rgba(255,255,255,0.26)', barShadow: 'rgba(0,0,0,0.45)',
-  starOff: 'rgba(255,255,255,0.26)', starGold: '#FFD24A', starGoldEdge: '#C88F00',
-  dotOff: 'rgba(255,255,255,0.24)', dotDone: 'rgba(255,255,255,0.50)', accent: '#FF7FD0',
-  card: 'rgba(24,14,56,0.95)', cardLine: 'rgba(255,150,225,0.24)',
-  veil: 'rgba(14,8,36,0.80)', padRing: 'rgba(255,255,255,0.65)'
+  dark: false,
+  sky: ['#FF6BB5', '#FF91C8', '#FFB8E0', '#FFC6E6'],
+  ink: '#5A1145', inkSoft: '#82205F', muted: '#A24A85', waterInk: '#7A1E5C',
+  bokehCols: ['255,255,255', '255,215,240', '255,150,210', '255,236,250', '255,120,190'],
+  starColor: '#FFFFFF', textShadow: 'rgba(255,240,250,0.92)',
+  runwayTop: 'rgba(255,255,255,0.10)', runwayMid: 'rgba(255,235,247,0.24)', runwayMid2: 'rgba(255,240,250,0.52)', runwayBot: 'rgba(255,245,251,0.92)',
+  runwayEdge: 'rgba(255,255,255,0.95)',
+  laneA1: 0.10, laneA2: 0.20, laneA3: 0.34,
+  rail: 'rgba(255,255,255,0.98)', railShadow: 'rgba(150,20,90,0.30)', railTint: 0.28,
+  haze: 'rgba(255,200,232,0.62)', hazeK: 0.10, glossA: 0.30, glossB: 0.18, laneStripe: 0.12,
+  horizonGlow: 'rgba(255,255,255,0.98)', horizonCol: 'rgba(255,170,220,0.95)',
+  hitGlow: 'rgba(255,120,200,0.65)',
+  floorTop: '#FFB2DC', floorBottom: '#E470B8', tileA: 'rgba(255,255,255,0.36)', tileB: 'rgba(190,40,120,0.12)', floorEdge: 'rgba(255,255,255,0.95)',
+  shadow: 'rgba(104,10,62,0.48)', pill: 'rgba(255,255,255,0.88)', pillLine: 'rgba(150,40,105,0.32)', pillInk: '#6A1450',
+  barTrack: 'rgba(255,255,255,0.84)', barTrackLine: 'rgba(150,40,105,0.32)', barShadow: 'rgba(150,30,95,0.30)',
+  starOff: 'rgba(120,25,80,0.34)', starGold: '#FFC42E', starGoldEdge: '#E29205',
+  dotOff: 'rgba(110,20,70,0.28)', dotDone: 'rgba(110,20,70,0.55)', accent: '#FF2E93',
+  card: 'rgba(255,250,253,0.96)', cardLine: 'rgba(160,40,105,0.20)',
+  veil: 'rgba(255,236,247,0.88)', padRing: 'rgba(255,255,255,0.95)'
 };
-var MAP_IDS = ['ocean', 'forest', 'castle', 'neon'];
-var MAP_NAMES = { ocean: '🌊 민트·바다', forest: '🌲 숲속', castle: '🏰 별빛 성', neon: '🌙 네온 밤하늘' };
-function curTheme(){ return (state && THEMES[state.map]) ? THEMES[state.map] : THEMES.ocean; }
+var MAP_IDS = ['sky', 'ocean', 'neon', 'forest', 'castle'];
+var MAP_NAMES = { sky: '☁️ 하늘', ocean: '🌊 바다', neon: '💗 네온', forest: '🌲 숲속', castle: '🏰 별빛 성' };
+function curTheme(){ return (state && THEMES[state.map]) ? THEMES[state.map] : THEMES.sky; }
 
 var STARS = (function(){
   var out = [], s = 20261223;
@@ -958,7 +980,7 @@ var DEFAULTS = {
   scale: 5,
   bpm: 72,
   theme: 'light',
-  map: 'ocean',
+  map: 'sky',
   countIn: true,
   loop: true,
   metronome: true,
@@ -1007,7 +1029,7 @@ function decodeHash(){
     var th = p.get('th');
     if(th === 'light' || th === 'dark') out.theme = th;
     var mp = p.get('m');
-    if(mp === 'candy') out.map = 'ocean';
+    if(mp === 'candy' || mp === 'candyland') out.map = 'sky';
     else if(MAP_IDS.indexOf(mp) >= 0) out.map = mp;
     var an = p.get('an');
     if(an !== null){
@@ -1562,7 +1584,214 @@ function gTuft(c, x, y, s, col){
 }
 
 /* =========================================================
-   MINT OCEAN — calm pastel aqua sea, minimal & eye-friendly
+   SKY HEAVEN — sky-blue 3D puffy clouds heaven (☁️ 하늘)
+   ========================================================= */
+var CLOUD_PUFFS = [
+  [-0.62, 0.02, 0.30], [-0.30, -0.16, 0.38], [0.08, -0.28, 0.46],
+  [0.44, -0.12, 0.36], [0.74, 0.06, 0.28], [-0.86, 0.16, 0.20],
+  [0.94, 0.16, 0.18], [0.00, 0.10, 0.40], [-0.42, 0.16, 0.30], [0.42, 0.16, 0.30]
+];
+function puffCloudPath(c, x, y, s){
+  c.beginPath();
+  for(var i = 0; i < CLOUD_PUFFS.length; i++){
+    var p = CLOUD_PUFFS[i];
+    var px = x + p[0] * s, py = y + p[1] * s, pr = p[2] * s;
+    c.moveTo(px + pr, py);
+    c.arc(px, py, pr, 0, Math.PI * 2);
+  }
+  var bx = x - s * 0.98, by = y + s * 0.02, bw = s * 1.96, bh = s * 0.42, br = s * 0.20;
+  c.moveTo(bx + br, by);
+  c.arcTo(bx + bw, by, bx + bw, by + bh, br);
+  c.arcTo(bx + bw, by + bh, bx, by + bh, br);
+  c.arcTo(bx, by + bh, bx, by, br);
+  c.arcTo(bx, by, bx + bw, by, br);
+  c.closePath();
+}
+function drawPuffyCloud(c, x, y, s, opt){
+  opt = opt || {};
+  var alpha = opt.alpha === undefined ? 1 : opt.alpha;
+  if(alpha <= 0.01 || s <= 1) return;
+  c.save();
+  c.globalAlpha *= alpha;
+  // soft blue underside shadow beneath the whole cloud
+  c.save();
+  c.translate(0, s * 0.085);
+  c.shadowColor = 'rgba(60,120,210,0.35)';
+  c.shadowBlur = s * 0.16;
+  c.shadowOffsetY = s * 0.03;
+  puffCloudPath(c, x, y, s);
+  c.fillStyle = 'rgba(92,152,232,0.42)';
+  c.fill();
+  c.restore();
+
+  // main body: airy white top to soft blue underside
+  var body = c.createLinearGradient(0, y - s * 0.75, 0, y + s * 0.48);
+  body.addColorStop(0, '#FFFFFF');
+  body.addColorStop(0.42, '#F6FBFF');
+  body.addColorStop(0.76, '#D7ECFF');
+  body.addColorStop(1, '#B4D6FA');
+  puffCloudPath(c, x, y, s);
+  c.fillStyle = body;
+  c.fill();
+
+  // inner volume shading clipped to the puffs
+  c.save();
+  puffCloudPath(c, x, y, s);
+  c.clip();
+  // blue underside gradient
+  var under = c.createLinearGradient(0, y + s * 0.02, 0, y + s * 0.46);
+  under.addColorStop(0, 'rgba(120,172,238,0)');
+  under.addColorStop(0.65, 'rgba(112,164,235,0.34)');
+  under.addColorStop(1, 'rgba(88,140,224,0.60)');
+  c.fillStyle = under;
+  c.fillRect(x - s * 1.2, y + s * 0.02, s * 2.4, s * 0.62);
+  // soft crevice shadows between puffs
+  var cre = [[-0.44, 0.06, 0.20], [0.02, 0.02, 0.22], [0.48, 0.08, 0.18], [-0.06, 0.16, 0.26]];
+  for(var i = 0; i < cre.length; i++){
+    var cx0 = x + cre[i][0] * s, cy0 = y + cre[i][1] * s, cr0 = cre[i][2] * s;
+    var cg = c.createRadialGradient(cx0, cy0, 0, cx0, cy0, cr0);
+    cg.addColorStop(0, 'rgba(100,150,228,0.30)');
+    cg.addColorStop(1, 'rgba(100,150,228,0)');
+    c.fillStyle = cg;
+    c.beginPath(); c.arc(cx0, cy0, cr0, 0, Math.PI * 2); c.fill();
+  }
+  // warm sunlit rim highlights on the upper puffs
+  c.lineCap = 'round';
+  var rims = [[-0.62, 0.02, 0.30, 1.15, 1.85], [-0.30, -0.16, 0.38, 1.05, 1.72], [0.08, -0.28, 0.46, 1.02, 1.62], [0.44, -0.12, 0.36, 1.05, 1.72], [0.74, 0.06, 0.28, 1.12, 1.82]];
+  c.strokeStyle = 'rgba(255,251,232,0.95)';
+  c.shadowColor = 'rgba(255,236,170,0.9)';
+  c.shadowBlur = s * 0.10;
+  for(var r = 0; r < rims.length; r++){
+    var rp = rims[r];
+    c.lineWidth = s * Math.max(0.028, rp[2] * 0.10);
+    c.beginPath();
+    c.arc(x + rp[0] * s, y + rp[1] * s, rp[2] * s * 0.80, Math.PI * rp[3], Math.PI * rp[4]);
+    c.stroke();
+  }
+  // crest gloss
+  c.shadowBlur = 0;
+  c.fillStyle = 'rgba(255,255,255,0.82)';
+  c.beginPath(); c.ellipse(x - 0.02 * s, y - 0.52 * s, 0.20 * s, 0.075 * s, -0.15, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.62)';
+  c.beginPath(); c.ellipse(x + 0.42 * s, y - 0.30 * s, 0.10 * s, 0.045 * s, 0.25, 0, Math.PI * 2); c.fill();
+  c.restore();
+  c.restore();
+}
+var SKY_CLOUDS = [
+  { x: 0.020, y: 0.170, s: 0.150, v: 0.0065, seed: 21, alpha: 0.97 },
+  { x: 0.060, y: 0.305, s: 0.105, v: 0.0090, seed: 22, alpha: 0.92 },
+  { x: 0.860, y: 0.105, s: 0.115, v: 0.0055, seed: 23, alpha: 0.96 },
+  { x: 0.905, y: 0.255, s: 0.145, v: 0.0075, seed: 24, alpha: 0.95 },
+  { x: 0.240, y: 0.500, s: 0.085, v: 0.0080, seed: 25, alpha: 0.92 },
+  { x: 0.700, y: 0.515, s: 0.095, v: 0.0060, seed: 26, alpha: 0.92 },
+  { x: 0.150, y: 0.065, s: 0.052, v: 0.0100, seed: 27, alpha: 0.86 }
+];
+var SKY_SPARKLES = (function(){
+  var out = [], rnd = rndGen(90210);
+  for(var i = 0; i < 34; i++){
+    out.push({ x: 0.03 + rnd() * 0.94, y: 0.04 + rnd() * 0.50, r: 1.2 + rnd() * 2.0, ph: rnd() * 6.28, sp: 0.7 + rnd() * 1.6, big: rnd() < 0.28 });
+  }
+  return out;
+})();
+function drawSkyWorld(c, geo, L){
+  var gy = geo.gy;
+  // luminous sky-blue heaven gradient (#39A7FF -> #7FD4FF -> #D8F5FF)
+  var sg = c.createLinearGradient(0, 0, 0, gy + 30);
+  sg.addColorStop(0, '#39A7FF');
+  sg.addColorStop(0.42, '#7FD4FF');
+  sg.addColorStop(0.82, '#C4ECFF');
+  sg.addColorStop(1, '#D8F5FF');
+  c.fillStyle = sg; c.fillRect(0, 0, W, H);
+
+  // warm sun halo from top center
+  var sun = c.createRadialGradient(W * 0.5, -H * 0.08, 0, W * 0.5, -H * 0.08, Math.max(W, H) * 0.80);
+  sun.addColorStop(0, 'rgba(255,255,255,0.95)');
+  sun.addColorStop(0.30, 'rgba(255,252,230,0.55)');
+  sun.addColorStop(0.62, 'rgba(255,250,220,0.18)');
+  sun.addColorStop(1, 'rgba(255,250,220,0)');
+  c.fillStyle = sun; c.fillRect(0, 0, W, H);
+
+  // gentle radial sunbeam shafts from the top center
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  var apexX = W * 0.5, apexY = -H * 0.12, dist = H * 1.5;
+  var beams = [[-0.78, 0.075, 0.20], [-0.52, 0.11, 0.30], [-0.27, 0.06, 0.22], [-0.05, 0.12, 0.34], [0.20, 0.07, 0.24], [0.43, 0.10, 0.30], [0.70, 0.07, 0.22], [0.92, 0.06, 0.18]];
+  for(var b = 0; b < beams.length; b++){
+    var ang = beams[b][0], hw = beams[b][1], al = beams[b][2];
+    var x1 = apexX + Math.tan(ang - hw) * dist;
+    var x2 = apexX + Math.tan(ang + hw) * dist;
+    var bg = c.createLinearGradient(apexX, apexY, apexX, apexY + dist * 0.92);
+    bg.addColorStop(0, 'rgba(255,255,245,' + al + ')');
+    bg.addColorStop(0.55, 'rgba(255,252,235,' + (al * 0.45) + ')');
+    bg.addColorStop(1, 'rgba(255,250,230,0)');
+    c.fillStyle = bg;
+    c.beginPath();
+    c.moveTo(apexX, apexY);
+    c.lineTo(x1, apexY + dist);
+    c.lineTo(x2, apexY + dist);
+    c.closePath(); c.fill();
+  }
+  c.restore();
+
+  // HUD scrim (keeps the header crisp and airy)
+  var sc = c.createLinearGradient(0, 0, 0, geo.scrimH);
+  sc.addColorStop(0, 'rgba(244,252,255,0.80)');
+  sc.addColorStop(0.6, 'rgba(236,250,255,0.30)');
+  sc.addColorStop(1, 'rgba(236,250,255,0)');
+  c.fillStyle = sc; c.fillRect(0, 0, W, geo.scrimH);
+
+  // layered horizon sea of fluffy clouds (pale so the runway stays clean)
+  gHills(c, gy - H * 0.020, '#CDE9FF', 811, W * 0.10, W * 0.18, 0);
+  gHills(c, gy + H * 0.028, '#E9F6FF', 812, W * 0.08, W * 0.15, 0);
+  gHills(c, gy + H * 0.080, '#FFFFFF', 813, W * 0.07, W * 0.13, 0);
+  // soft blue shadow bands between the cloud rows
+  var sh1 = c.createLinearGradient(0, gy + H * 0.028, 0, gy + H * 0.090);
+  sh1.addColorStop(0, 'rgba(120,176,238,0)');
+  sh1.addColorStop(0.5, 'rgba(120,176,238,0.16)');
+  sh1.addColorStop(1, 'rgba(120,176,238,0)');
+  c.fillStyle = sh1; c.fillRect(0, gy + H * 0.028, W, H * 0.062);
+  // bottom fade to snowy white-blue
+  var fg = c.createLinearGradient(0, gy + H * 0.105, 0, H);
+  fg.addColorStop(0, 'rgba(226,244,255,0)');
+  fg.addColorStop(0.6, 'rgba(226,244,255,0.55)');
+  fg.addColorStop(1, 'rgba(236,248,255,0.92)');
+  c.fillStyle = fg; c.fillRect(0, gy + H * 0.10, W, H - gy - H * 0.10);
+}
+function drawSkyFX(L, now){
+  var geo = worldGeom(L);
+  // drifting 3D puffy clouds on the left, right and horizon
+  for(var i = 0; i < SKY_CLOUDS.length; i++){
+    var cl = SKY_CLOUDS[i];
+    var xw = (((cl.x + now * cl.v) % 1.3) + 1.3) % 1.3 - 0.15;
+    var bx = xw * W;
+    var by = cl.y * H + Math.sin(now * 0.32 + cl.seed) * 4;
+    drawPuffyCloud(ctx, bx, by, cl.s * H, { alpha: cl.alpha });
+  }
+  // tiny delicate golden twinkling sparkles
+  for(var k = 0; k < SKY_SPARKLES.length; k++){
+    var sp = SKY_SPARKLES[k];
+    var px = sp.x * W, py = sp.y * H;
+    var tw = 0.20 + 0.80 * Math.abs(Math.sin(now * sp.sp + sp.ph));
+    ctx.save();
+    ctx.globalAlpha = 0.30 + 0.70 * tw;
+    ctx.fillStyle = '#FFF0B0';
+    ctx.shadowColor = 'rgba(255,205,70,0.95)';
+    ctx.shadowBlur = sp.big ? 12 : 6;
+    if(sp.big){
+      starPath(ctx, px, py, sp.r * 2.9, 0.2 + now * 0.12 * (k % 2 ? 1 : -1));
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      starPath(ctx, px, py, sp.r * 1.1, 0.2);
+      ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(px, py, sp.r * 0.85, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+/* =========================================================
+   3D OCEAN — vibrant bright blue sea, caustic rays, bubbles
    ========================================================= */
 function oceanWave(c, baseY, amp, wl, phase, col, fillTo){
   c.fillStyle = col;
@@ -1577,82 +1806,203 @@ function oceanWave(c, baseY, amp, wl, phase, col, fillTo){
   c.closePath();
   c.fill();
 }
-function drawOceanWorld(c, geo, L){
-  var gy = geo.gy;
-  // gentle sky-aqua gradient (#C7F2F0 -> #A6E3EC -> #7DCDE3)
-  var sg = c.createLinearGradient(0, 0, 0, gy + 30);
-  sg.addColorStop(0, '#C7F2F0'); sg.addColorStop(0.52, '#A6E3EC'); sg.addColorStop(1, '#7DCDE3');
-  c.fillStyle = sg; c.fillRect(0, 0, W, H);
-  // soft milky light from above
-  var wg = c.createRadialGradient(W * 0.5, H * 0.02, 0, W * 0.5, H * 0.02, Math.max(W, H) * 0.66);
-  wg.addColorStop(0, 'rgba(255,255,255,0.62)'); wg.addColorStop(0.5, 'rgba(255,255,255,0.20)'); wg.addColorStop(1, 'rgba(255,255,255,0)');
-  c.fillStyle = wg; c.fillRect(0, 0, W, gy + 40);
-  // HUD scrim
-  var sc = c.createLinearGradient(0, 0, 0, geo.scrimH);
-  sc.addColorStop(0, 'rgba(244,254,253,0.88)'); sc.addColorStop(1, 'rgba(244,254,253,0)');
-  c.fillStyle = sc; c.fillRect(0, 0, W, geo.scrimH);
-
-  // very soft misty horizon
-  var mistTop = gy - H * 0.20;
-  var mg = c.createLinearGradient(0, mistTop, 0, gy + 6);
-  mg.addColorStop(0, 'rgba(255,255,255,0)');
-  mg.addColorStop(0.62, 'rgba(255,255,255,0.34)');
-  mg.addColorStop(1, 'rgba(255,255,255,0.62)');
-  c.fillStyle = mg; c.fillRect(0, mistTop, W, gy + 6 - mistTop);
-
-  // 3 minimalist flat pastel wave curves at the bottom
-  oceanWave(c, gy - H * 0.062, H * 0.010, Math.max(220, W * 0.40), 0.6, 'rgba(186,238,236,0.70)', gy + 14);
-  oceanWave(c, gy - H * 0.042, H * 0.012, Math.max(180, W * 0.32), 2.1, 'rgba(152,224,232,0.82)', gy + 14);
-  oceanWave(c, gy - H * 0.022, H * 0.014, Math.max(150, W * 0.26), 4.0, 'rgba(122,203,226,0.90)', gy + 14);
-
-  // shallow sea strip (replaces grass) with a soft foam line
-  var gh = geo.grassH;
-  var gg = c.createLinearGradient(0, gy - 4, 0, gy + gh + 4);
-  gg.addColorStop(0, '#A9E8E4'); gg.addColorStop(0.55, '#7FD6E0'); gg.addColorStop(1, '#5CBEDA');
-  c.fillStyle = gg;
-  c.beginPath();
-  c.moveTo(0, gy + 4);
-  var step = Math.max(22, W * 0.036);
-  for(var gx = 0; gx <= W + step; gx += step){
-    c.quadraticCurveTo(gx + step * 0.5, gy - step * 0.16, gx + step, gy + 4);
-  }
-  c.lineTo(W, gy + gh + 4); c.lineTo(0, gy + gh + 4); c.closePath(); c.fill();
-  // delicate white foam line along the shore
-  c.strokeStyle = 'rgba(255,255,255,0.82)';
-  c.lineWidth = Math.max(1.6, H * 0.004);
-  c.lineCap = 'round';
-  c.beginPath();
-  c.moveTo(0, gy + 4);
-  for(var fx0 = 0; fx0 <= W + step; fx0 += step){
-    c.quadraticCurveTo(fx0 + step * 0.5, gy - step * 0.16, fx0 + step, gy + 4);
-  }
-  c.stroke();
-
-  // soft sea-bed gradient
-  var soil = c.createLinearGradient(0, gy + gh, 0, H);
-  soil.addColorStop(0, '#5DB4CF'); soil.addColorStop(0.5, '#3E8FB0'); soil.addColorStop(1, '#2E7090');
-  c.fillStyle = soil; c.fillRect(0, gy + gh - 1, W, H - gy - gh + 1);
-  var rndS = rndGen(305);
-  for(var q = 0; q < 22; q++){
-    var qx = rndS() * W, qy = gy + gh + 6 + rndS() * Math.max(10, (L.floorTop - gy - gh));
-    gEll(c, qx, qy, 2.4 + rndS() * 2.0, 2.4 + rndS() * 2.0, 'rgba(226,250,252,0.16)');
-  }
-
-  // tiny minimal pearls on the shore (no busy details)
-  var rnd = rndGen(306);
-  for(var p = 0; p < 10; p++){
-    var px = (0.06 + p * 0.096 + (rnd() - 0.5) * 0.03) * W;
-    var py = gy + gh * (0.42 + rnd() * 0.30);
-    var pr = 1.8 + rnd() * 1.8;
-    gEll(c, px, py, pr, pr, 'rgba(255,255,255,0.62)');
+function gCoralBranch(c, x, y, ang, len, w, col, depth){
+  if(depth <= 0 || len < 3) return;
+  var ex = x + Math.sin(ang) * len, ey = y - Math.cos(ang) * len;
+  var mx = x + Math.sin(ang) * len * 0.50 + Math.cos(ang) * len * 0.12;
+  var my = y - Math.cos(ang) * len * 0.50 + Math.sin(ang) * len * 0.12;
+  c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(mx, my, ex, ey); c.stroke();
+  if(depth > 1){
+    gCoralBranch(c, ex, ey, ang - 0.52 - 0.10 * depth, len * 0.68, w * 0.72, col, depth - 1);
+    gCoralBranch(c, ex, ey, ang + 0.46 + 0.08 * depth, len * 0.62, w * 0.66, col, depth - 1);
+    if(depth > 2) gCoralBranch(c, (x + ex) / 2, (y + ey) / 2, ang + (ang >= 0 ? -0.85 : 0.85), len * 0.50, w * 0.56, col, depth - 2);
+  } else {
+    c.fillStyle = col;
+    c.beginPath(); c.arc(ex, ey, w * 0.55, 0, Math.PI * 2); c.fill();
   }
 }
+function gCoralCluster(c, x, baseY, s, cols, seed){
+  var rnd = rndGen(seed);
+  var n = 4;
+  // soft base mound
+  gEll(c, x, baseY + 1, s * 0.62, s * 0.10, 'rgba(8,40,110,0.35)');
+  for(var i = 0; i < n; i++){
+    var off = (i - (n - 1) / 2) * s * 0.30 + (rnd() - 0.5) * s * 0.12;
+    var ang = (i - (n - 1) / 2) * 0.20 + (rnd() - 0.5) * 0.12;
+    var len = s * (0.72 + rnd() * 0.36);
+    var w = s * (0.105 + rnd() * 0.03);
+    var col = cols[i % cols.length];
+    var gr = c.createLinearGradient(0, baseY - len * 1.3, 0, baseY);
+    gr.addColorStop(0, col[0]); gr.addColorStop(1, col[1]);
+    gCoralBranch(c, x + off, baseY, ang, len, w, gr, 4);
+  }
+}
+function gStarfish(c, x, y, r, rot, top, bot, dot){
+  c.save();
+  c.translate(x, y); c.rotate(rot);
+  c.shadowColor = 'rgba(4,30,90,0.45)'; c.shadowBlur = r * 0.35; c.shadowOffsetY = r * 0.16;
+  var gr = c.createLinearGradient(0, -r, 0, r);
+  gr.addColorStop(0, top); gr.addColorStop(1, bot);
+  c.fillStyle = gr;
+  c.beginPath();
+  c.moveTo(Math.cos(-Math.PI / 2 - Math.PI / 5) * r * 0.40, Math.sin(-Math.PI / 2 - Math.PI / 5) * r * 0.40);
+  for(var i = 0; i < 5; i++){
+    var a = -Math.PI / 2 + i * Math.PI * 2 / 5;
+    c.quadraticCurveTo(Math.cos(a - 0.52) * r * 0.92, Math.sin(a - 0.52) * r * 0.92, Math.cos(a) * r, Math.sin(a) * r);
+    c.quadraticCurveTo(Math.cos(a + 0.52) * r * 0.92, Math.sin(a + 0.52) * r * 0.92, Math.cos(a + Math.PI / 5) * r * 0.40, Math.sin(a + Math.PI / 5) * r * 0.40);
+  }
+  c.closePath(); c.fill();
+  c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0;
+  c.fillStyle = 'rgba(255,255,255,0.42)';
+  c.beginPath(); c.ellipse(-r * 0.10, -r * 0.16, r * 0.24, r * 0.16, -0.5, 0, Math.PI * 2); c.fill();
+  c.fillStyle = dot;
+  for(var d = 0; d < 5; d++){
+    var da = -Math.PI / 2 + d * Math.PI * 2 / 5;
+    c.beginPath(); c.arc(Math.cos(da) * r * 0.46, Math.sin(da) * r * 0.46, Math.max(0.8, r * 0.075), 0, Math.PI * 2); c.fill();
+  }
+  c.beginPath(); c.arc(0, 0, r * 0.11, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+function drawOceanWorld(c, geo, L){
+  var gy = geo.gy;
+  var gh = geo.grassH;
+  // rich 3D bright blue ocean gradient (#0F6FFF -> #1EA3F7 -> #4CE0FF)
+  var sg = c.createLinearGradient(0, 0, 0, gy + 26);
+  sg.addColorStop(0, '#0F6FFF');
+  sg.addColorStop(0.50, '#1EA3F7');
+  sg.addColorStop(1, '#4CE0FF');
+  c.fillStyle = sg; c.fillRect(0, 0, W, H);
 
-/* ---------- mint ocean animated overlay: tiny drifting bubbles ---------- */
+  // sunlit volumetric god rays + caustic ribbons from above
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  var apexX = W * 0.5, apexY = -H * 0.14, dist = H * 1.6;
+  var rays = [[-0.90, 0.085, 0.34], [-0.62, 0.050, 0.24], [-0.40, 0.080, 0.32], [-0.16, 0.055, 0.22], [0.06, 0.090, 0.32], [0.30, 0.055, 0.24], [0.54, 0.075, 0.32], [0.78, 0.055, 0.24], [0.98, 0.080, 0.30]];
+  for(var r = 0; r < rays.length; r++){
+    var ang = rays[r][0], hw = rays[r][1], al = rays[r][2];
+    var x1 = apexX + Math.tan(ang - hw) * dist;
+    var x2 = apexX + Math.tan(ang + hw) * dist;
+    var rg = c.createLinearGradient(apexX, apexY, apexX, apexY + dist * 0.90);
+    rg.addColorStop(0, 'rgba(215,252,255,' + al + ')');
+    rg.addColorStop(0.45, 'rgba(150,240,255,' + (al * 0.52) + ')');
+    rg.addColorStop(1, 'rgba(110,225,255,0)');
+    c.fillStyle = rg;
+    c.beginPath(); c.moveTo(apexX, apexY); c.lineTo(x1, apexY + dist); c.lineTo(x2, apexY + dist); c.closePath(); c.fill();
+  }
+  // wavy volumetric caustic light ribbons
+  for(var wv = 0; wv < 5; wv++){
+    var bx = W * (0.10 + wv * 0.20);
+    var wg = c.createLinearGradient(0, 0, 0, gy + 20);
+    wg.addColorStop(0, 'rgba(210,252,255,0)');
+    wg.addColorStop(0.28, 'rgba(210,252,255,' + (0.16 + (wv % 2) * 0.07) + ')');
+    wg.addColorStop(1, 'rgba(170,244,255,0)');
+    c.fillStyle = wg;
+    c.beginPath();
+    c.moveTo(bx - W * 0.045, 0);
+    c.bezierCurveTo(bx + W * 0.06, gy * 0.30, bx - W * 0.07, gy * 0.58, bx + W * 0.035, gy + 16);
+    c.lineTo(bx + W * 0.095, gy + 16);
+    c.bezierCurveTo(bx - W * 0.01, gy * 0.58, bx + W * 0.11, gy * 0.30, bx + W * 0.015, 0);
+    c.closePath(); c.fill();
+  }
+  // shimmering caustic wave net near the sunlit top
+  for(var k = 0; k < 6; k++){
+    var yy = H * 0.035 + k * H * 0.038;
+    c.strokeStyle = 'rgba(215,252,255,' + (0.20 - k * 0.026) + ')';
+    c.lineWidth = Math.max(1.4, H * 0.006 - k * 0.5);
+    c.beginPath();
+    for(var xx = 0; xx <= W + 16; xx += 16){
+      var yv = yy + Math.sin(xx * 0.020 + k * 1.7) * H * 0.022 + Math.sin(xx * 0.047 + k * 2.3) * H * 0.010;
+      if(xx === 0) c.moveTo(xx, yv); else c.lineTo(xx, yv);
+    }
+    c.stroke();
+  }
+  c.restore();
+
+  // radiant sun bloom at top center
+  var sun = c.createRadialGradient(W * 0.5, -H * 0.05, 0, W * 0.5, -H * 0.05, Math.max(W, H) * 0.78);
+  sun.addColorStop(0, 'rgba(255,255,255,0.95)');
+  sun.addColorStop(0.26, 'rgba(190,246,255,0.55)');
+  sun.addColorStop(0.58, 'rgba(100,220,255,0.16)');
+  sun.addColorStop(1, 'rgba(100,220,255,0)');
+  c.fillStyle = sun; c.fillRect(0, 0, W, H * 0.9);
+
+  // deep sea gradient below the surface line
+  var sea = c.createLinearGradient(0, gy, 0, H);
+  sea.addColorStop(0, 'rgba(92,228,255,0.0)');
+  sea.addColorStop(0.06, '#49DBFF');
+  sea.addColorStop(0.30, '#1E9FF5');
+  sea.addColorStop(0.62, '#1369D6');
+  sea.addColorStop(1, '#0B42A3');
+  c.fillStyle = sea;
+  c.fillRect(0, gy, W, H - gy);
+  // glistening surface waves at the horizon
+  oceanWave(c, gy - H * 0.018, H * 0.008, Math.max(240, W * 0.42), 0.6, 'rgba(190,246,255,0.42)', gy + 10);
+  oceanWave(c, gy - H * 0.006, H * 0.010, Math.max(190, W * 0.33), 2.3, 'rgba(120,228,255,0.55)', gy + 10);
+  // crisp foam line
+  c.strokeStyle = 'rgba(255,255,255,0.88)';
+  c.lineWidth = Math.max(1.8, H * 0.0045);
+  c.lineCap = 'round';
+  c.beginPath();
+  var wstep = Math.max(18, W * 0.032);
+  for(var fx0 = 0; fx0 <= W + wstep; fx0 += wstep){
+    var fyy = gy + Math.sin((fx0 / wstep) * 1.7) * H * 0.006;
+    if(fx0 === 0) c.moveTo(0, fyy); else c.quadraticCurveTo(fx0 - wstep / 2, fyy - H * 0.008, fx0, fyy);
+  }
+  c.stroke();
+  // shimmer ripples in the deep sea
+  for(var rp = 0; rp < 5; rp++){
+    var ry0 = gy + gh * 0.5 + rp * (H - gy) * 0.11;
+    c.strokeStyle = 'rgba(210,250,255,' + (0.20 - rp * 0.03) + ')';
+    c.lineWidth = Math.max(1.2, H * 0.004);
+    c.beginPath();
+    for(var rxp = 0; rxp <= W + 20; rxp += 20){
+      var ryy = ry0 + Math.sin(rxp * 0.026 + rp * 1.9) * H * 0.008;
+      if(rxp === 0) c.moveTo(0, ryy); else c.lineTo(rxp, ryy);
+    }
+    c.stroke();
+  }
+
+  // deeper cobalt depth at the left/right edges & bottom corners (#0B42A3)
+  var le = c.createLinearGradient(0, 0, W * 0.30, 0);
+  le.addColorStop(0, 'rgba(11,66,163,0.72)');
+  le.addColorStop(0.45, 'rgba(11,66,163,0.30)');
+  le.addColorStop(1, 'rgba(11,66,163,0)');
+  c.fillStyle = le; c.fillRect(0, gy * 0.42, W * 0.30, H - gy * 0.42);
+  var re = c.createLinearGradient(W, 0, W * 0.70, 0);
+  re.addColorStop(0, 'rgba(11,66,163,0.72)');
+  re.addColorStop(0.45, 'rgba(11,66,163,0.30)');
+  re.addColorStop(1, 'rgba(11,66,163,0)');
+  c.fillStyle = re; c.fillRect(W * 0.70, gy * 0.42, W * 0.30, H - gy * 0.42);
+  var bcL = c.createRadialGradient(0, H, 0, 0, H, W * 0.46);
+  bcL.addColorStop(0, 'rgba(11,66,163,0.85)'); bcL.addColorStop(1, 'rgba(11,66,163,0)');
+  c.fillStyle = bcL; c.fillRect(0, gy * 0.6, W * 0.5, H);
+  var bcR = c.createRadialGradient(W, H, 0, W, H, W * 0.46);
+  bcR.addColorStop(0, 'rgba(11,66,163,0.85)'); bcR.addColorStop(1, 'rgba(11,66,163,0)');
+  c.fillStyle = bcR; c.fillRect(W * 0.5, gy * 0.6, W * 0.5, H);
+
+  // soft colorful coral & starfish tucked at the far bottom-left & bottom-right corners
+  var s1 = clamp(H * 0.085, 44, 76);
+  gCoralCluster(c, W * 0.024, L.floorTop + 14, s1, [['#FF9AC0', '#E2558F'], ['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8'], ['#FF9AC0', '#E2558F']], 701);
+  gCoralCluster(c, W * 0.016, L.floorTop + 26, s1 * 0.62, [['#8FF4E0', '#2BBFAE'], ['#FFD36B', '#EFA72F']], 702);
+  gCoralCluster(c, W * 0.976, L.floorTop + 14, s1, [['#7FF2DE', '#2BBFAE'], ['#FFD36B', '#EFA72F'], ['#FF8F9E', '#E0506A'], ['#9CCBFF', '#5A9DF0']], 703);
+  gCoralCluster(c, W * 0.986, L.floorTop + 26, s1 * 0.62, [['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8']], 704);
+  gStarfish(c, W * 0.030, L.floorTop - 64, clamp(H * 0.021, 10, 17), -0.35, '#FFC98A', '#F28E4E', '#C85A2A');
+  gStarfish(c, W * 0.972, L.floorTop - 68, clamp(H * 0.018, 9, 14), 0.42, '#FFB0C4', '#E65A86', '#B53561');
+
+  // HUD scrim
+  var sc = c.createLinearGradient(0, 0, 0, geo.scrimH);
+  sc.addColorStop(0, 'rgba(232,250,255,0.80)');
+  sc.addColorStop(0.55, 'rgba(208,244,255,0.30)');
+  sc.addColorStop(1, 'rgba(208,244,255,0)');
+  c.fillStyle = sc; c.fillRect(0, 0, W, geo.scrimH);
+}
+
+/* ---------- 3D ocean animated overlay: glossy water bubbles ---------- */
 var OCEAN_BUBBLES = (function(){
   var out = [], rnd = rndGen(3311);
-  for(var i = 0; i < 16; i++){
-    out.push({ x: rnd(), y: 0.12 + rnd() * 0.86, r: 1.5 + rnd() * 3.0, ph: rnd() * 6.28, sp: 0.5 + rnd() * 0.9, rise: 0.008 + rnd() * 0.016, sway: 5 + rnd() * 9 });
+  for(var i = 0; i < 24; i++){
+    out.push({ x: rnd(), y: 0.10 + rnd() * 0.88, r: 2.2 + rnd() * 6.5, ph: rnd() * 6.28, sp: 0.5 + rnd() * 0.9, rise: 0.010 + rnd() * 0.022, sway: 6 + rnd() * 12 });
   }
   return out;
 })();
@@ -2216,6 +2566,7 @@ function getWorldLayer(map, L){
   var geo = worldGeom(L);
   if(map === 'forest') drawForestWorld(g, geo, L);
   else if(map === 'castle') drawCastleWorld(g, geo, L);
+  else if(map === 'sky') drawSkyWorld(g, geo, L);
   else drawOceanWorld(g, geo, L);
   worldCache = { key: key, cv: c };
   return c;
@@ -2223,24 +2574,54 @@ function getWorldLayer(map, L){
 function drawWorldFX(T, L, now){
   var geo = worldGeom(L);
   var map = state.map;
-  if(map === 'ocean'){
+  if(map === 'sky'){
+    drawSkyFX(L, now);
+  } else if(map === 'ocean'){
     for(var ob = 0; ob < OCEAN_BUBBLES.length; ob++){
       var bub = OCEAN_BUBBLES[ob];
       var byy = (((bub.y - now * bub.rise) % 1) + 1) % 1;
       var bx = bub.x * W + Math.sin(now * 0.55 + bub.ph) * bub.sway;
       var by = byy * (geo.gy - 6) + 4;
-      var tw = 0.42 + 0.58 * Math.abs(Math.sin(now * bub.sp + bub.ph));
+      var r0 = bub.r * (0.86 + 0.14 * Math.sin(now * bub.sp + bub.ph));
+      var tw = 0.45 + 0.55 * Math.abs(Math.sin(now * bub.sp + bub.ph));
       ctx.save();
-      ctx.globalAlpha = 0.22 + 0.34 * tw;
-      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-      ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.arc(bx, by, bub.r, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = 'rgba(255,255,255,0.30)';
-      ctx.beginPath(); ctx.arc(bx, by, bub.r * 0.82, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.beginPath(); ctx.arc(bx - bub.r * 0.34, by - bub.r * 0.36, Math.max(0.8, bub.r * 0.22), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.34 + 0.46 * tw;
+      // glossy bubble body
+      var bg = ctx.createRadialGradient(bx - r0 * 0.34, by - r0 * 0.38, r0 * 0.05, bx, by, r0);
+      bg.addColorStop(0, 'rgba(255,255,255,0.92)');
+      bg.addColorStop(0.30, 'rgba(190,246,255,0.32)');
+      bg.addColorStop(0.72, 'rgba(120,220,255,0.14)');
+      bg.addColorStop(1, 'rgba(232,253,255,0.62)');
+      ctx.fillStyle = bg;
+      ctx.beginPath(); ctx.arc(bx, by, r0, 0, Math.PI * 2); ctx.fill();
+      // bright rim
+      ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+      ctx.lineWidth = Math.max(1, r0 * 0.15);
+      ctx.beginPath(); ctx.arc(bx, by, r0, 0, Math.PI * 2); ctx.stroke();
+      // top-left highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.beginPath(); ctx.ellipse(bx - r0 * 0.33, by - r0 * 0.36, r0 * 0.30, r0 * 0.16, -0.6, 0, Math.PI * 2); ctx.fill();
+      // bottom-right crescent reflection
+      ctx.strokeStyle = 'rgba(196,250,255,0.80)';
+      ctx.lineWidth = Math.max(1, r0 * 0.12);
+      ctx.beginPath(); ctx.arc(bx, by, r0 * 0.68, 0.28, 1.30); ctx.stroke();
       ctx.restore();
     }
+    // drifting caustic shimmer lines near the sunlit surface
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for(var cs = 0; cs < 4; cs++){
+      var yy0 = H * 0.05 + cs * H * 0.05;
+      ctx.strokeStyle = 'rgba(200,250,255,0.10)';
+      ctx.lineWidth = Math.max(1.5, H * 0.006);
+      ctx.beginPath();
+      for(var cx0 = 0; cx0 <= W + 18; cx0 += 18){
+        var vy = yy0 + Math.sin(cx0 * 0.02 + now * 0.9 + cs * 1.7) * H * 0.016 + Math.sin(cx0 * 0.05 - now * 0.6 + cs) * H * 0.008;
+        if(cx0 === 0) ctx.moveTo(cx0, vy); else ctx.lineTo(cx0, vy);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
   } else if(map === 'forest'){
     for(var f = 0; f < FIREFLIES.length; f++){
       var ff = FIREFLIES[f];
@@ -2278,70 +2659,136 @@ function drawWorldFX(T, L, now){
   }
 }
 
-function drawNeonSky(T, now){
+function drawNeonSky(T, now, L){
+  if(!L) L = layout();
+  var hz = L.horizonY;
+  // vivid pink neon gradient (#FF6BB5 -> #FF91C8 -> #FFB8E0)
   var g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, T.sky[0]); g.addColorStop(0.36, T.sky[1]); g.addColorStop(0.72, T.sky[2]); g.addColorStop(1, T.sky[3]);
+  g.addColorStop(0, '#FF6BB5');
+  g.addColorStop(0.42, '#FF91C8');
+  g.addColorStop(0.86, '#FFB8E0');
+  g.addColorStop(1, '#FFC6E6');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
-  var neb = function(x, y, r, c){
-    var ng = ctx.createRadialGradient(x, y, 0, x, y, r);
-    ng.addColorStop(0, c); ng.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = ng;
-    ctx.fillRect(0, 0, W, H);
-  };
-  neb(W * 0.10, H * 0.06, W * 0.52, 'rgba(255,86,196,0.36)');
-  neb(W * 0.92, H * 0.10, W * 0.48, 'rgba(168,96,255,0.34)');
-  neb(W * 0.5, H * 1.04, W * 0.62, 'rgba(255,64,170,0.22)');
-  neb(W * 0.52, H * 0.36, W * 0.44, 'rgba(255,126,210,0.13)');
+  // deeper rose-magenta depth on the side edges & corners (#D9368B)
+  var le = ctx.createLinearGradient(0, 0, W * 0.24, 0);
+  le.addColorStop(0, 'rgba(217,54,139,0.72)');
+  le.addColorStop(0.5, 'rgba(217,54,139,0.26)');
+  le.addColorStop(1, 'rgba(217,54,139,0)');
+  ctx.fillStyle = le; ctx.fillRect(0, 0, W * 0.24, H);
+  var re = ctx.createLinearGradient(W, 0, W * 0.76, 0);
+  re.addColorStop(0, 'rgba(217,54,139,0.72)');
+  re.addColorStop(0.5, 'rgba(217,54,139,0.26)');
+  re.addColorStop(1, 'rgba(217,54,139,0)');
+  ctx.fillStyle = re; ctx.fillRect(W * 0.76, 0, W * 0.24, H);
+  var tl = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.34);
+  tl.addColorStop(0, 'rgba(217,54,139,0.55)'); tl.addColorStop(1, 'rgba(217,54,139,0)');
+  ctx.fillStyle = tl; ctx.fillRect(0, 0, W * 0.34, H * 0.62);
+  var tr = ctx.createRadialGradient(W, 0, 0, W, 0, W * 0.34);
+  tr.addColorStop(0, 'rgba(217,54,139,0.55)'); tr.addColorStop(1, 'rgba(217,54,139,0)');
+  ctx.fillStyle = tr; ctx.fillRect(W * 0.66, 0, W * 0.34, H * 0.62);
 
-  var starTints = ['#FFFFFF', '#FFD6F4', '#FFC1EA', '#E8D4FF'];
+  // radiant white-pink horizon glow
+  var hg = ctx.createRadialGradient(W * 0.5, hz, 0, W * 0.5, hz, Math.max(W * 0.55, H * 0.55));
+  hg.addColorStop(0, 'rgba(255,255,255,0.72)');
+  hg.addColorStop(0.35, 'rgba(255,224,244,0.40)');
+  hg.addColorStop(0.75, 'rgba(255,170,220,0.14)');
+  hg.addColorStop(1, 'rgba(255,170,220,0)');
+  ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H);
+
+  // soft glowing pastel neon rings at the horizon
   ctx.save();
-  for(var si = 0; si < STARS.length; si++){
-    var st = STARS[si];
-    var sx = st.x * W, sy = st.y * H * 0.9;
-    var tw = 0.30 + 0.70 * Math.abs(Math.sin(now * st.sp + st.ph));
-    ctx.globalAlpha = tw * 0.85;
-    ctx.fillStyle = starTints[si % starTints.length];
-    ctx.beginPath(); ctx.arc(sx, sy, st.r, 0, Math.PI * 2); ctx.fill();
-    if(st.r > 1.65){
-      ctx.globalAlpha = tw * 0.55;
-      ctx.shadowColor = 'rgba(255,150,225,0.9)';
-      ctx.shadowBlur = 8;
-      starPath(ctx, sx, sy, st.r * 2.8, 0.5);
-      ctx.fill();
-    }
+  ctx.lineCap = 'round';
+  var ringR = clamp(H * 0.30, 96, 230);
+  var rings = [[ringR, 0.44, 7], [ringR * 0.72, 0.40, 5], [ringR * 0.46, 0.36, 4]];
+  for(var ri = 0; ri < rings.length; ri++){
+    ctx.strokeStyle = 'rgba(255,255,255,' + rings[ri][1] + ')';
+    ctx.lineWidth = rings[ri][2];
+    ctx.shadowColor = 'rgba(255,110,195,0.95)';
+    ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.arc(W / 2, hz, rings[ri][0], Math.PI, Math.PI * 2);
+    ctx.stroke();
   }
   ctx.restore();
 
-  // glowing bokeh orbs drifting upward
+  // radiant pastel-pink perspective grid below the horizon
+  ctx.save();
+  ctx.lineCap = 'round';
+  for(var gi = -8; gi <= 8; gi++){
+    var gxBottom = W / 2 + gi * (W * 0.105);
+    ctx.strokeStyle = 'rgba(255,255,255,' + (Math.abs(gi) % 2 === 0 ? 0.30 : 0.20) + ')';
+    ctx.lineWidth = 1.6;
+    ctx.shadowColor = 'rgba(255,110,195,0.85)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, hz);
+    ctx.lineTo(gxBottom, H);
+    ctx.stroke();
+  }
+  for(var gh2 = 1; gh2 <= 12; gh2++){
+    var tt = gh2 / 12;
+    var gy2 = hz + (H - hz) * Math.pow(tt, 2.1);
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.44 - tt * 0.16) + ')';
+    ctx.lineWidth = 1.5 + tt * 1.1;
+    ctx.shadowColor = 'rgba(255,110,195,0.85)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(0, gy2); ctx.lineTo(W, gy2);
+    ctx.stroke();
+  }
+  ctx.restore();
+  // bright horizon glow line
+  ctx.save();
+  ctx.shadowColor = 'rgba(255,255,255,0.95)';
+  ctx.shadowBlur = 20;
+  ctx.strokeStyle = 'rgba(255,232,247,0.92)';
+  ctx.lineWidth = 3.4;
+  ctx.beginPath(); ctx.moveTo(0, hz); ctx.lineTo(W, hz); ctx.stroke();
+  ctx.restore();
+
+  // soft glowing white/pink nebula bokeh orbs
+  var neb = function(x, y, r, c){
+    var ng = ctx.createRadialGradient(x, y, 0, x, y, r);
+    ng.addColorStop(0, c); ng.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = ng;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  };
+  neb(W * 0.08, H * 0.10, W * 0.40, 'rgba(255,255,255,0.34)');
+  neb(W * 0.94, H * 0.16, W * 0.38, 'rgba(255,236,250,0.34)');
+  neb(W * 0.50, H * 0.05, W * 0.42, 'rgba(255,240,252,0.28)');
+  neb(W * 0.16, H * 0.62, W * 0.34, 'rgba(255,150,215,0.22)');
+  neb(W * 0.86, H * 0.68, W * 0.34, 'rgba(255,150,215,0.22)');
+
+  // floating glowing white-pink bokeh orbs
   var cols = T.bokehCols;
   for(var bi = 0; bi < BOKEH.length; bi++){
     var b = BOKEH[bi];
-    var yy = ((b.y - now * b.sp) % 1 + 1) % 1;
-    var bx = b.x * W + Math.sin(now * 0.35 + b.ph) * 12;
+    var yy = ((b.y - now * b.sp * 0.6) % 1 + 1) % 1;
+    var bx = b.x * W + Math.sin(now * 0.35 + b.ph) * 14;
     var by = yy * H;
-    var tw2 = 0.62 + 0.38 * Math.sin(now * b.tw + b.ph);
+    var tw2 = 0.65 + 0.35 * Math.sin(now * b.tw + b.ph);
     var col = cols[b.c];
-    var br = b.r * (W < 640 ? 0.72 : 1) * 1.15;
-    var al = b.a * tw2;
-    var bg = ctx.createRadialGradient(bx, by, 0, bx, by, br);
-    bg.addColorStop(0, 'rgba(' + col + ',' + al.toFixed(3) + ')');
-    bg.addColorStop(0.55, 'rgba(' + col + ',' + (al * 0.6).toFixed(3) + ')');
-    bg.addColorStop(1, 'rgba(' + col + ',0)');
-    ctx.fillStyle = bg;
+    var br = b.r * (W < 640 ? 0.72 : 1) * 1.8;
+    var al = b.a * tw2 * 1.05;
+    var bg2 = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+    bg2.addColorStop(0, 'rgba(' + col + ',' + al.toFixed(3) + ')');
+    bg2.addColorStop(0.55, 'rgba(' + col + ',' + (al * 0.6).toFixed(3) + ')');
+    bg2.addColorStop(1, 'rgba(' + col + ',0)');
+    ctx.fillStyle = bg2;
     ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
   }
 
-  // twinkling sparkle stars
+  // twinkling white/pink sparkle stars
   for(var pi = 0; pi < SPARKLES.length; pi++){
     var sp = SPARKLES[pi];
     var px = sp.x * W, py = sp.y * H * 0.9;
     var twp = 0.25 + 0.75 * Math.abs(Math.sin(now * sp.sp + sp.ph));
     ctx.save();
     ctx.globalAlpha = 0.95 * twp * (sp.big ? 1 : 0.75);
-    ctx.fillStyle = '#FFE9FA';
-    ctx.shadowColor = 'rgba(255,150,225,0.9)';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.shadowColor = 'rgba(255,110,200,0.95)';
     ctx.shadowBlur = sp.big ? 12 : 0;
     if(sp.big){
       starPath(ctx, px, py, sp.r * 3.0, 0.2);
@@ -2351,19 +2798,16 @@ function drawNeonSky(T, now){
     }
     ctx.restore();
   }
-
-  // neon pastel rainbow arc over the horizon
-  var arcCx = W / 2;
-  var arcCy = clamp(H * 0.115, 50, 84) + clamp(H * 0.07, 14, 46) + 30;
-  var arcR = clamp(H * 0.27, 70, 200);
-  var arcCols = ['255,110,195','255,170,225','210,140,255','160,150,255','255,200,240'];
+  // tiny twinkling stars
+  var starTints = ['#FFFFFF', '#FFE0F5', '#FFD0EE', '#F3E4FF'];
   ctx.save();
-  ctx.lineWidth = Math.max(6, H * 0.015);
-  for(var ai = 0; ai < arcCols.length; ai++){
-    ctx.strokeStyle = 'rgba(' + arcCols[ai] + ',0.16)';
-    ctx.beginPath();
-    ctx.arc(arcCx, arcCy, arcR - ai * ctx.lineWidth * 1.06, Math.PI, Math.PI * 2);
-    ctx.stroke();
+  for(var si = 0; si < STARS.length; si++){
+    var st = STARS[si];
+    var sx = st.x * W, sy = st.y * hz * 1.05;
+    var tw = 0.30 + 0.70 * Math.abs(Math.sin(now * st.sp + st.ph));
+    ctx.globalAlpha = tw * 0.70;
+    ctx.fillStyle = starTints[si % starTints.length];
+    ctx.beginPath(); ctx.arc(sx, sy, st.r * 0.9, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
@@ -3117,7 +3561,7 @@ function draw(now){
   ctx.clearRect(0, 0, W, H);
 
   if(state.map === 'neon'){
-    drawNeonSky(T, now);
+    drawNeonSky(T, now, L);
   } else {
     var bg = getWorldLayer(state.map, L);
     if(bg) ctx.drawImage(bg, 0, 0, W, H);
@@ -4082,8 +4526,8 @@ function init(){
   state.metronome = state.metronome !== false;
   state.sound = state.sound !== false;
   state.record = false;
-  if(state.map === 'candy') state.map = 'ocean';
-  if(MAP_IDS.indexOf(state.map) < 0) state.map = 'ocean';
+  if(state.map === 'candy' || state.map === 'candyland') state.map = 'sky';
+  if(MAP_IDS.indexOf(state.map) < 0) state.map = 'sky';
   var mv = parseInt(state.musicVol, 10);
   if(!isFinite(mv)) mv = 85;
   state.musicVol = clamp(mv, 0, 100);
