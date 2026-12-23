@@ -758,11 +758,11 @@ THEMES.candy = {
   ink: '#4A2244', inkSoft: '#70405E', muted: '#9A6B82', waterInk: '#9A5674',
   bokehCols: ['255,255,255', '255,225,120', '255,143,184', '180,139,232', '127,227,196'],
   starColor: '#FFFFFF', textShadow: 'rgba(255,246,240,0.92)',
-  runwayTop: 'rgba(255,255,255,0.10)', runwayMid: 'rgba(255,250,248,0.24)', runwayMid2: 'rgba(255,247,244,0.52)', runwayBot: 'rgba(255,246,243,0.90)',
+  runwayTop: 'rgba(255,255,255,0.05)', runwayMid: 'rgba(255,250,248,0.14)', runwayMid2: 'rgba(255,247,244,0.40)', runwayBot: 'rgba(255,246,243,0.88)',
   runwayEdge: 'rgba(255,255,255,0.85)',
   laneA1: 0.07, laneA2: 0.15, laneA3: 0.27,
   rail: 'rgba(255,255,255,0.97)', railShadow: 'rgba(196,110,132,0.32)', railTint: 0.34,
-  haze: 'rgba(255,228,220,0.80)', hazeK: 0.13,
+  haze: 'rgba(255,228,220,0.72)', hazeK: 0.12, glossA: 0.22, glossB: 0.14, laneStripe: 0.10,
   horizonGlow: 'rgba(255,255,255,0.98)', horizonCol: 'rgba(255,214,206,0.95)',
   hitGlow: 'rgba(255,120,150,0.65)',
   floorTop: '#FFD9D2', floorBottom: '#FFC2C2', tileA: 'rgba(255,255,255,0.56)', tileB: 'rgba(255,150,160,0.14)', floorEdge: 'rgba(255,255,255,0.92)',
@@ -779,11 +779,11 @@ THEMES.forest = {
   ink: '#F2FFF4', inkSoft: '#B4E8CE', muted: '#86C7B2', waterInk: '#9FD3BD',
   bokehCols: ['210,255,150', '150,255,200', '255,236,150', '120,230,190', '190,255,170'],
   starColor: '#FFFFFF', textShadow: 'rgba(2,14,14,0.72)',
-  runwayTop: 'rgba(10,44,36,0.40)', runwayMid: 'rgba(8,38,32,0.44)', runwayMid2: 'rgba(10,42,35,0.70)', runwayBot: 'rgba(10,44,36,0.92)',
+  runwayTop: 'rgba(10,44,36,0.34)', runwayMid: 'rgba(8,38,32,0.38)', runwayMid2: 'rgba(10,42,35,0.66)', runwayBot: 'rgba(10,44,36,0.92)',
   runwayEdge: 'rgba(150,245,205,0.55)',
   laneA1: 0.10, laneA2: 0.20, laneA3: 0.36,
   rail: 'rgba(240,255,246,0.85)', railShadow: 'rgba(0,0,0,0.5)', railTint: 0.95,
-  haze: 'rgba(12,42,36,0.72)', hazeK: 0.13,
+  haze: 'rgba(12,42,36,0.68)', hazeK: 0.12,
   horizonGlow: 'rgba(190,255,220,0.95)', horizonCol: 'rgba(120,230,180,0.85)',
   hitGlow: 'rgba(140,255,200,0.85)',
   floorTop: '#0C2A25', floorBottom: '#071612', tileA: 'rgba(255,255,255,0.055)', tileB: 'rgba(0,0,0,0.24)', floorEdge: 'rgba(120,230,180,0.35)',
@@ -800,11 +800,11 @@ THEMES.castle = {
   ink: '#F4F1FF', inkSoft: '#C3BDE8', muted: '#9A95C8', waterInk: '#B4AFE0',
   bokehCols: ['255,214,130', '190,175,255', '255,170,200', '150,200,255', '200,180,255'],
   starColor: '#FFF6DC', textShadow: 'rgba(8,8,28,0.72)',
-  runwayTop: 'rgba(26,24,62,0.42)', runwayMid: 'rgba(28,26,68,0.46)', runwayMid2: 'rgba(32,29,76,0.72)', runwayBot: 'rgba(34,30,78,0.93)',
+  runwayTop: 'rgba(26,24,62,0.36)', runwayMid: 'rgba(28,26,68,0.40)', runwayMid2: 'rgba(32,29,76,0.68)', runwayBot: 'rgba(34,30,78,0.93)',
   runwayEdge: 'rgba(196,182,255,0.58)',
   laneA1: 0.10, laneA2: 0.20, laneA3: 0.36,
   rail: 'rgba(244,240,255,0.85)', railShadow: 'rgba(0,0,0,0.5)', railTint: 0.95,
-  haze: 'rgba(42,42,94,0.72)', hazeK: 0.13,
+  haze: 'rgba(42,42,94,0.68)', hazeK: 0.12,
   horizonGlow: 'rgba(255,225,150,0.95)', horizonCol: 'rgba(255,200,120,0.8)',
   hitGlow: 'rgba(255,210,130,0.85)',
   floorTop: '#191833', floorBottom: '#0D0C22', tileA: 'rgba(255,255,255,0.06)', tileB: 'rgba(0,0,0,0.24)', floorEdge: 'rgba(190,175,255,0.35)',
@@ -2475,15 +2475,15 @@ function drawRunway(T, L, now){
     lg.addColorStop(1, toRgba(P.base, T.laneA3));
     ctx.fillStyle = lg;
     ctx.fill();
-    if(i % 2 === 0){ ctx.fillStyle = dark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.18)'; ctx.fill(); }
+    if(i % 2 === 0){ ctx.fillStyle = 'rgba(255,255,255,' + (T.laneStripe !== undefined ? T.laneStripe : (dark ? 0.03 : 0.18)) + ')'; ctx.fill(); }
   }
 
   // diagonal glass gloss bands
   var gl = ctx.createLinearGradient(0, 0, W, 0);
   gl.addColorStop(0, 'rgba(255,255,255,0)');
-  gl.addColorStop(0.22, dark ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.42)');
+  gl.addColorStop(0.22, 'rgba(255,255,255,' + (T.glossA !== undefined ? T.glossA : (dark ? 0.05 : 0.42)) + ')');
   gl.addColorStop(0.38, 'rgba(255,255,255,0)');
-  gl.addColorStop(0.62, dark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.30)');
+  gl.addColorStop(0.62, 'rgba(255,255,255,' + (T.glossB !== undefined ? T.glossB : (dark ? 0.04 : 0.30)) + ')');
   gl.addColorStop(0.76, 'rgba(255,255,255,0)');
   ctx.fillStyle = gl;
   ctx.fillRect(leftBot - 4, hz, (rightBot - leftBot) + 8, bottomY - hz);
@@ -3523,6 +3523,7 @@ function resumeMusicForPlayback(){
 /* keeps the MP3 aligned while playing (loop restarts + gentle drift correction) */
 function syncMusicFrame(now){
   if(!music.loaded || !tl.playing || tl.paused) return;
+  if(rawNow < 0) return; // count-in: the scheduled start handles beat 1
   var total = parsed.beats.length || 1;
   var loopIdx = Math.floor(rawNow / total);
   if(state.loop && loopIdx !== music.loopIdx){
