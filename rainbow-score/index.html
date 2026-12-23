@@ -4177,6 +4177,15 @@ function init(){
   Object.assign(state, DEFAULTS, saved || {}, hashState || {});
   state.bpm = clamp(parseInt(state.bpm, 10) || 72, 40, 180);
   state.scale = Number(state.scale);
+  if(hashState){
+    // a share link carries its own note set + colours (defaults when omitted)
+    if(Array.isArray(hashState.activeNotes) && hashState.activeNotes.length){
+      state.activeNotes = hashState.activeNotes.slice();
+    } else if(hashState.scale === 3 || hashState.scale === 5 || hashState.scale === 8){
+      state.activeNotes = SCALES[hashState.scale].slice();
+    }
+    state.colors = Array.isArray(hashState.colors) ? hashState.colors.slice() : [null, null, null, null, null, null, null, null];
+  }
   if(!Array.isArray(state.activeNotes) || !state.activeNotes.length){
     state.activeNotes = (SCALES[state.scale] || SCALES[5]).slice();
   } else {
