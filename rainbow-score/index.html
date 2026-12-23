@@ -412,8 +412,11 @@ body.record-mode .rec-controls{ display:flex; }
 .cc-reset:active{ transform:translateY(2px); }
 
 /* ---------- World map chips ---------- */
-.map-seg{ flex-wrap:wrap; border-radius:16px; }
-.map-seg button{ padding:7px 11px; font-size:13px; }
+.map-seg{
+  flex:1 1 320px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:4px; border-radius:18px;
+}
+.map-seg button{ padding:7px 6px; font-size:13px; min-width:0; overflow:hidden; text-overflow:ellipsis; }
 
 /* ---------- Local music (MP3) box ---------- */
 .music-box{ margin-top:11px; padding:10px 12px 9px; border-radius:16px; border:1.5px dashed var(--line-strong); background:var(--bg-2); }
@@ -456,6 +459,8 @@ body.record-mode .rec-controls{ display:flex; }
   .select-row{ gap:8px; }
   .seg button{ padding:7px 10px; font-size:12.5px; }
   .seg button small{ display:none; }
+  .map-seg{ flex:1 1 100%; }
+  .seg.map-seg button{ padding:7px 4px; font-size:12.5px; letter-spacing:-.02em; }
   .key{ height:56px; border-radius:14px; }
   .key .k-main{ font-size:20px; }
   .seq-input{ font-size:16px; min-height:76px; border-radius:14px; }
@@ -577,6 +582,7 @@ body.record-mode .rec-controls{ display:flex; }
             <button type="button" data-map="neon">💗 네온</button>
             <button type="button" data-map="forest">🌲 숲속</button>
             <button type="button" data-map="castle">🏰 별빛 성</button>
+            <button type="button" data-map="black">🖤 블랙</button>
           </div>
         </div>
       </section>
@@ -914,6 +920,27 @@ THEMES.castle = {
   card: 'rgba(22,20,52,0.95)', cardLine: 'rgba(190,175,255,0.24)',
   veil: 'rgba(16,14,38,0.80)', padRing: 'rgba(255,255,255,0.65)'
 };
+THEMES.black = {
+  dark: true, jewel: true,
+  sky: ['#0B0E14', '#141926', '#0E121B', '#07090D'],
+  ink: '#F5F1E8', inkSoft: '#CFC9BB', muted: '#938F86', waterInk: '#BDB6A6',
+  bokehCols: ['238,226,198', '212,218,230', '255,244,214', '196,204,222', '228,214,184'],
+  starColor: '#FFF6E2', textShadow: 'rgba(0,0,0,0.82)',
+  runwayTop: 'rgba(18,22,32,0.40)', runwayMid: 'rgba(14,18,27,0.46)', runwayMid2: 'rgba(15,19,29,0.72)', runwayBot: 'rgba(9,11,17,0.94)',
+  runwayEdge: 'rgba(236,224,198,0.46)',
+  laneA1: 0.07, laneA2: 0.15, laneA3: 0.30,
+  rail: 'rgba(246,240,228,0.86)', railShadow: 'rgba(0,0,0,0.60)', railTint: 0.95,
+  haze: 'rgba(10,13,20,0.58)', hazeK: 0.13,
+  horizonGlow: 'rgba(240,228,202,0.86)', horizonCol: 'rgba(214,202,178,0.70)',
+  hitGlow: 'rgba(236,222,192,0.82)',
+  floorTop: '#0C1017', floorBottom: '#04060A', tileA: 'rgba(255,255,255,0.04)', tileB: 'rgba(0,0,0,0.32)', floorEdge: 'rgba(230,218,192,0.34)',
+  shadow: 'rgba(0,0,0,0.66)', pill: 'rgba(14,17,25,0.86)', pillLine: 'rgba(236,224,198,0.34)', pillInk: '#EFE9DC',
+  barTrack: 'rgba(255,255,255,0.10)', barTrackLine: 'rgba(236,226,204,0.32)', barShadow: 'rgba(0,0,0,0.55)',
+  starOff: 'rgba(236,226,204,0.26)', starGold: '#F2D48A', starGoldEdge: '#AE883C',
+  dotOff: 'rgba(236,226,204,0.24)', dotDone: 'rgba(236,226,204,0.46)', accent: '#EAD8B2',
+  card: 'rgba(12,15,22,0.95)', cardLine: 'rgba(236,224,198,0.24)',
+  veil: 'rgba(5,7,11,0.78)', padRing: 'rgba(246,240,228,0.55)'
+};
 THEMES.neon = {
   dark: false,
   sky: ['#FF6BB5', '#FF91C8', '#FFB8E0', '#FFC6E6'],
@@ -935,8 +962,8 @@ THEMES.neon = {
   card: 'rgba(255,250,253,0.96)', cardLine: 'rgba(160,40,105,0.20)',
   veil: 'rgba(255,236,247,0.88)', padRing: 'rgba(255,255,255,0.95)'
 };
-var MAP_IDS = ['sky', 'ocean', 'neon', 'forest', 'castle'];
-var MAP_NAMES = { sky: '☁️ 하늘', ocean: '🌊 바다', neon: '💗 네온', forest: '🌲 숲속', castle: '🏰 별빛 성' };
+var MAP_IDS = ['sky', 'ocean', 'neon', 'forest', 'castle', 'black'];
+var MAP_NAMES = { sky: '☁️ 하늘', ocean: '🌊 바다', neon: '💗 네온', forest: '🌲 숲속', castle: '🏰 별빛 성', black: '🖤 블랙' };
 function curTheme(){ return (state && THEMES[state.map]) ? THEMES[state.map] : THEMES.sky; }
 
 var STARS = (function(){
@@ -2596,6 +2623,188 @@ var CASTLE_STARS = (function(){
 })();
 
 /* =========================================================
+   BLACK OBSIDIAN STUDIO — luxury 3D piano-black stage (🖤 블랙)
+   ========================================================= */
+function drawBlackWorld(c, geo, L){
+  var gy = geo.gy;
+  // deep rich obsidian gradient (#0B0E14 -> #141926 -> #07090D)
+  var sg = c.createLinearGradient(0, 0, 0, H);
+  sg.addColorStop(0, '#0B0E14');
+  sg.addColorStop(0.44, '#141926');
+  sg.addColorStop(0.68, '#10141D');
+  sg.addColorStop(1, '#07090D');
+  c.fillStyle = sg; c.fillRect(0, 0, W, H);
+
+  // very subtle radial studio spotlight softly illuminating the top-center horizon
+  var spotX = W * 0.5, spotY = gy * 0.38;
+  var sp = c.createRadialGradient(spotX, spotY, 0, spotX, spotY, Math.max(W * 0.62, H * 0.78));
+  sp.addColorStop(0, 'rgba(168,186,220,0.16)');
+  sp.addColorStop(0.34, 'rgba(110,128,164,0.085)');
+  sp.addColorStop(0.68, 'rgba(48,58,80,0.032)');
+  sp.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = sp; c.fillRect(0, 0, W, gy + 8);
+
+  // soft keynote light cone descending from the spotlight
+  c.save();
+  c.globalCompositeOperation = 'lighter';
+  var apexX = W * 0.5, apexY = -H * 0.10;
+  var coneHalfTop = W * 0.055, coneHalfBot = W * 0.34;
+  var cg = c.createLinearGradient(0, 0, 0, gy);
+  cg.addColorStop(0, 'rgba(190,204,232,0.085)');
+  cg.addColorStop(0.55, 'rgba(160,174,204,0.035)');
+  cg.addColorStop(1, 'rgba(150,164,196,0)');
+  c.fillStyle = cg;
+  c.beginPath();
+  c.moveTo(apexX - coneHalfTop, apexY);
+  c.lineTo(apexX + coneHalfTop, apexY);
+  c.lineTo(apexX + coneHalfBot, gy + 4);
+  c.lineTo(apexX - coneHalfBot, gy + 4);
+  c.closePath(); c.fill();
+  c.restore();
+
+  // slim champagne light blades on the far studio walls
+  c.save();
+  c.lineCap = 'round';
+  var bladeXs = [W * 0.045, W * 0.955];
+  for(var bi = 0; bi < bladeXs.length; bi++){
+    var bgx = bladeXs[bi];
+    var bvg = c.createLinearGradient(0, gy * 0.06, 0, gy - 4);
+    bvg.addColorStop(0, 'rgba(236,224,198,0)');
+    bvg.addColorStop(0.22, 'rgba(236,224,198,0.16)');
+    bvg.addColorStop(0.78, 'rgba(236,224,198,0.20)');
+    bvg.addColorStop(1, 'rgba(236,224,198,0)');
+    c.strokeStyle = bvg;
+    c.lineWidth = 1.4;
+    c.shadowColor = 'rgba(236,224,198,0.45)';
+    c.shadowBlur = 8;
+    c.beginPath(); c.moveTo(bgx, gy * 0.06); c.lineTo(bgx, gy - 4); c.stroke();
+    c.shadowBlur = 0;
+    c.strokeStyle = 'rgba(255,252,244,0.12)';
+    c.lineWidth = 6;
+    c.beginPath(); c.moveTo(bgx + (bi === 0 ? 7 : -7), gy * 0.12); c.lineTo(bgx + (bi === 0 ? 7 : -7), gy - 12); c.stroke();
+  }
+  c.restore();
+
+  // warm champagne glow pooled behind the runway at the horizon
+  var hg = c.createRadialGradient(W * 0.5, gy, 0, W * 0.5, gy, Math.max(W * 0.40, H * 0.30));
+  hg.addColorStop(0, 'rgba(236,222,190,0.17)');
+  hg.addColorStop(0.42, 'rgba(214,200,170,0.07)');
+  hg.addColorStop(1, 'rgba(214,200,170,0)');
+  c.fillStyle = hg; c.fillRect(0, Math.max(0, gy - H * 0.36), W, H * 0.42);
+
+  // dark-glass studio floor below the horizon
+  var fg = c.createLinearGradient(0, gy, 0, H);
+  fg.addColorStop(0, '#10141D');
+  fg.addColorStop(0.30, '#0B0E15');
+  fg.addColorStop(1, '#05070B');
+  c.fillStyle = fg; c.fillRect(0, gy, W, H - gy);
+
+  // horizon light mirrored softly down onto the glass floor
+  var frH = clamp(H * 0.16, 60, 170);
+  var fr = c.createLinearGradient(0, gy, 0, gy + frH);
+  fr.addColorStop(0, 'rgba(236,224,198,0.15)');
+  fr.addColorStop(0.45, 'rgba(210,198,172,0.05)');
+  fr.addColorStop(1, 'rgba(210,198,172,0)');
+  c.fillStyle = fr; c.fillRect(0, gy, W, frH);
+
+  // subtle 3D perspective floor seams converging toward the vanishing point
+  c.save();
+  c.beginPath(); c.rect(0, gy, W, H - gy); c.clip();
+  var vpX = L.cx;
+  for(var k = -16; k <= 16; k++){
+    var bx = W * 0.5 + k * (W * 0.068);
+    c.strokeStyle = 'rgba(226,216,196,' + (0.035 + (k % 2 === 0 ? 0.018 : 0)) + ')';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(vpX + (bx - W * 0.5) * 0.16, gy);
+    c.lineTo(bx, H);
+    c.stroke();
+  }
+  for(var ri = 1; ri <= 11; ri++){
+    var tt = ri / 11;
+    var ry = gy + (H - gy) * Math.pow(tt, 1.85);
+    c.strokeStyle = 'rgba(226,216,196,' + (0.045 * (1 - tt * 0.55)).toFixed(3) + ')';
+    c.lineWidth = 1;
+    c.beginPath(); c.moveTo(0, ry); c.lineTo(W, ry); c.stroke();
+  }
+  // broad diagonal glass sheen across the floor
+  var sheen = c.createLinearGradient(W * 0.18, gy, W * 0.62, H);
+  sheen.addColorStop(0, 'rgba(255,255,255,0)');
+  sheen.addColorStop(0.42, 'rgba(220,228,244,0.055)');
+  sheen.addColorStop(0.58, 'rgba(220,228,244,0.018)');
+  sheen.addColorStop(1, 'rgba(255,255,255,0)');
+  c.fillStyle = sheen; c.fillRect(0, gy, W, H - gy);
+  c.restore();
+
+  // ultra-fine frosted champagne/silver horizon hairline
+  var hl = c.createLinearGradient(0, 0, W, 0);
+  hl.addColorStop(0, 'rgba(236,224,198,0)');
+  hl.addColorStop(0.10, 'rgba(236,224,198,0.22)');
+  hl.addColorStop(0.30, 'rgba(244,236,216,0.56)');
+  hl.addColorStop(0.50, 'rgba(255,250,238,0.90)');
+  hl.addColorStop(0.70, 'rgba(244,236,216,0.56)');
+  hl.addColorStop(0.90, 'rgba(236,224,198,0.22)');
+  hl.addColorStop(1, 'rgba(236,224,198,0)');
+  c.save();
+  c.shadowColor = 'rgba(236,224,198,0.70)'; c.shadowBlur = 9;
+  c.strokeStyle = hl; c.lineWidth = 1.1;
+  c.beginPath(); c.moveTo(0, gy + 0.5); c.lineTo(W, gy + 0.5); c.stroke();
+  c.shadowBlur = 0;
+  c.strokeStyle = 'rgba(255,252,244,0.34)'; c.lineWidth = 0.6;
+  c.beginPath(); c.moveTo(W * 0.18, gy - 1.1); c.lineTo(W * 0.82, gy - 1.1); c.stroke();
+  c.restore();
+  // quiet mirrored hairline on the glass floor
+  var hl2 = c.createLinearGradient(0, 0, W, 0);
+  hl2.addColorStop(0, 'rgba(236,224,198,0)');
+  hl2.addColorStop(0.5, 'rgba(236,224,198,0.20)');
+  hl2.addColorStop(1, 'rgba(236,224,198,0)');
+  c.strokeStyle = hl2; c.lineWidth = 0.8;
+  c.beginPath(); c.moveTo(0, gy + 5.5); c.lineTo(W, gy + 5.5); c.stroke();
+
+  // top HUD scrim — keeps the header crisp on the dark stage
+  var sc = c.createLinearGradient(0, 0, 0, geo.scrimH);
+  sc.addColorStop(0, 'rgba(6,8,12,0.62)');
+  sc.addColorStop(0.62, 'rgba(6,8,12,0.22)');
+  sc.addColorStop(1, 'rgba(6,8,12,0)');
+  c.fillStyle = sc; c.fillRect(0, 0, W, geo.scrimH);
+}
+var BLACK_MOTES = (function(){
+  var out = [], rnd = rndGen(90914);
+  for(var i = 0; i < 18; i++){
+    out.push({
+      x: rnd(), y: 0.12 + rnd() * 0.76, r: 0.7 + rnd() * 1.6,
+      ph: rnd() * 6.28, sp: 0.35 + rnd() * 0.60,
+      drift: (rnd() - 0.5) * 0.008, sway: 5 + rnd() * 12,
+      a: 0.10 + rnd() * 0.15, warm: rnd() < 0.55
+    });
+  }
+  return out;
+})();
+function drawBlackFX(L, now){
+  var geo = worldGeom(L);
+  var span = geo.gy + 8;
+  for(var i = 0; i < BLACK_MOTES.length; i++){
+    var m = BLACK_MOTES[i];
+    var xw = (((m.x + now * m.drift) % 1.08) + 1.08) % 1.08 - 0.04;
+    var px = xw * W + Math.sin(now * 0.24 + m.ph) * m.sway;
+    var py = m.y * span + Math.sin(now * m.sp * 0.6 + m.ph * 1.7) * (m.sway * 0.6);
+    var tw = 0.50 + 0.50 * Math.sin(now * m.sp + m.ph);
+    var al = m.a * (0.55 + 0.45 * Math.abs(tw));
+    var col = m.warm ? '244,230,202' : '214,222,236';
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    var rg = ctx.createRadialGradient(px, py, 0, px, py, m.r * 5.5);
+    rg.addColorStop(0, 'rgba(' + col + ',' + (al * 0.55).toFixed(3) + ')');
+    rg.addColorStop(1, 'rgba(' + col + ',0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(px, py, m.r * 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(' + col + ',' + Math.min(0.45, al * 1.05).toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(px, py, m.r * 0.72, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+}
+
+/* =========================================================
    World layer cache + animated overlay
    ========================================================= */
 function worldGeom(L){
@@ -2615,6 +2824,7 @@ function getWorldLayer(map, L){
   if(map === 'forest') drawForestWorld(g, geo, L);
   else if(map === 'castle') drawCastleWorld(g, geo, L);
   else if(map === 'sky') drawSkyWorld(g, geo, L);
+  else if(map === 'black') drawBlackWorld(g, geo, L);
   else drawOceanWorld(g, geo, L);
   worldCache = { key: key, cv: c };
   return c;
@@ -2704,6 +2914,8 @@ function drawWorldFX(T, L, now){
       }
       ctx.restore();
     }
+  } else if(map === 'black'){
+    drawBlackFX(L, now);
   }
 }
 
@@ -2862,6 +3074,50 @@ function drawNeonSky(T, now, L){
 
 function drawFloor(T, L){
   var top = L.floorTop;
+  if(state.map === 'black'){
+    // piano-black 3D studio floor — glossy dark glass with continuing perspective seams
+    var gy0 = worldGeom(L).gy;
+    var bg = ctx.createLinearGradient(0, top, 0, H);
+    bg.addColorStop(0, '#0B0F16');
+    bg.addColorStop(0.42, '#090C12');
+    bg.addColorStop(1, '#05070B');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, top, W, H - top);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, top, W, H - top); ctx.clip();
+    var vpX = L.cx;
+    for(var k = -16; k <= 16; k++){
+      var bx = W * 0.5 + k * (W * 0.068);
+      ctx.strokeStyle = 'rgba(226,216,196,' + (0.05 + (k % 2 === 0 ? 0.02 : 0)) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(vpX + (bx - W * 0.5) * 0.16, gy0);
+      ctx.lineTo(bx, H);
+      ctx.stroke();
+    }
+    for(var ri = 1; ri <= 11; ri++){
+      var tt = ri / 11;
+      var ry = gy0 + (H - gy0) * Math.pow(tt, 1.85);
+      if(ry < top - 2) continue;
+      ctx.strokeStyle = 'rgba(226,216,196,' + (0.06 * (1 - tt * 0.55)).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, ry); ctx.lineTo(W, ry); ctx.stroke();
+    }
+    // glossy sheen reflected from the stage spotlight
+    var sh = ctx.createLinearGradient(0, top, 0, H);
+    sh.addColorStop(0, 'rgba(200,212,236,0.055)');
+    sh.addColorStop(0.45, 'rgba(170,184,212,0.018)');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh; ctx.fillRect(0, top, W, H - top);
+    ctx.restore();
+    var eg = ctx.createLinearGradient(0, top - 6, 0, top + 3);
+    eg.addColorStop(0, 'rgba(0,0,0,0)');
+    eg.addColorStop(0.7, T.floorEdge);
+    eg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = eg;
+    ctx.fillRect(0, top - 6, W, 9);
+    return;
+  }
   var g = ctx.createLinearGradient(0, top, 0, H);
   g.addColorStop(0, T.floorTop);
   g.addColorStop(1, T.floorBottom);
@@ -2946,7 +3202,7 @@ function drawRunway(T, L, now){
   var hazeH = ySpan * (T.hazeK || 0.28);
   var hzg = ctx.createLinearGradient(0, hz, 0, hz + hazeH);
   hzg.addColorStop(0, T.haze);
-  hzg.addColorStop(1, dark ? 'rgba(12,19,48,0)' : 'rgba(232,246,255,0)');
+  hzg.addColorStop(1, T.jewel ? 'rgba(10,13,20,0)' : (dark ? 'rgba(12,19,48,0)' : 'rgba(232,246,255,0)'));
   ctx.fillStyle = hzg;
   ctx.fillRect(leftBot - 4, hz, (rightBot - leftBot) + 8, hazeH);
   ctx.restore();
@@ -2968,7 +3224,7 @@ function drawRunway(T, L, now){
   ctx.save();
   ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
   var hb = ctx.createRadialGradient(cx, hz, 0, cx, hz, Math.max(60, runHalfB * m0 * 2.4));
-  var bloomCol = state.map === 'neon' ? 'rgba(255,120,210,0.30)' : 'rgba(110,190,255,0.28)';
+  var bloomCol = state.map === 'neon' ? 'rgba(255,120,210,0.30)' : (T.jewel ? 'rgba(236,222,190,0.24)' : 'rgba(110,190,255,0.28)');
   hb.addColorStop(0, dark ? bloomCol : 'rgba(255,255,255,0.80)');
   hb.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = hb;
@@ -2984,7 +3240,22 @@ function drawRunway(T, L, now){
     ctx.beginPath();
     ctx.moveTo(xAt(xb, hz), hz);
     ctx.lineTo(xAt(xb, bottomY), bottomY);
-    if(dark){
+    if(T.jewel){
+      // refined frosted silver rails with a quiet jewel tint
+      ctx.strokeStyle = 'rgba(6,8,13,0.55)';
+      ctx.lineWidth = 4.4;
+      ctx.stroke();
+      ctx.save();
+      ctx.strokeStyle = toRgba(railColor, 0.62);
+      ctx.lineWidth = 1.8;
+      ctx.shadowColor = railColor;
+      ctx.shadowBlur = 8;
+      ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,250,240,0.62)';
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    } else if(dark){
       ctx.save();
       ctx.strokeStyle = toRgba(railColor, 0.85);
       ctx.lineWidth = 4;
@@ -3008,7 +3279,7 @@ function drawRunway(T, L, now){
 
   // dashed lane center guides in perspective
   ctx.save();
-  ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.68)';
+  ctx.strokeStyle = T.jewel ? 'rgba(255,255,255,0.09)' : (dark ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.68)');
   ctx.lineWidth = 1.6;
   ctx.setLineDash([5, 9]);
   for(var di = 0; di < L.n; di++){
@@ -3030,9 +3301,9 @@ function drawRunway(T, L, now){
   ctx.save();
   ctx.lineCap = 'round';
   ctx.shadowColor = dark ? T.hitGlow : 'rgba(70,150,255,0.55)';
-  ctx.shadowBlur = dark ? 20 : 10;
+  ctx.shadowBlur = T.jewel ? 15 : (dark ? 20 : 10);
   ctx.strokeStyle = hg;
-  ctx.lineWidth = dark ? 5 : 4;
+  ctx.lineWidth = T.jewel ? 3.2 : (dark ? 5 : 4);
   ctx.beginPath(); ctx.moveTo(hl, hitY); ctx.lineTo(hr, hitY); ctx.stroke();
   ctx.shadowBlur = 0;
   ctx.strokeStyle = 'rgba(255,255,255,0.88)';
@@ -3040,13 +3311,49 @@ function drawRunway(T, L, now){
   ctx.beginPath(); ctx.moveTo(hl, hitY); ctx.lineTo(hr, hitY); ctx.stroke();
   ctx.restore();
 
+  // BLACK STUDIO: dark-glass floor reflections — soft lane light pools & mirror streaks
+  if(T.jewel){
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    // soft colored light pooling on the glass floor beneath each hit pad
+    for(var lp = 0; lp < L.n; lp++){
+      var lpc = PAL[L.lanes[lp]].base;
+      var poolX = L.laneCx[lp], poolY = L.padY + L.padH * 0.44;
+      var poolR = L.padW * 0.62;
+      ctx.save();
+      ctx.translate(poolX, poolY);
+      ctx.scale(1, 0.52);
+      var pgr = ctx.createRadialGradient(0, 0, 0, 0, 0, poolR);
+      pgr.addColorStop(0, toRgba(lpc, 0.14));
+      pgr.addColorStop(0.55, toRgba(lpc, 0.05));
+      pgr.addColorStop(1, toRgba(lpc, 0));
+      ctx.fillStyle = pgr;
+      ctx.beginPath(); ctx.arc(0, 0, poolR, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    // long soft reflection streaks running down the polished glass track
+    for(var ls = 0; ls < L.n; ls++){
+      var lsc = PAL[L.lanes[ls]].base;
+      var scx = L.laneCx[ls];
+      var sTop = hz + (L.padY - hz) * 0.56;
+      var sgrad = ctx.createLinearGradient(0, sTop, 0, L.padY + L.padH);
+      sgrad.addColorStop(0, toRgba(lsc, 0));
+      sgrad.addColorStop(0.60, toRgba(lsc, 0.045));
+      sgrad.addColorStop(1, toRgba(lsc, 0.13));
+      ctx.fillStyle = sgrad;
+      ctx.fillRect(scx - L.laneW * 0.15, sTop, L.laneW * 0.30, L.padY + L.padH - sTop);
+    }
+    ctx.restore();
+  }
+
   // foreground twinkles over the track
   ctx.save();
   for(var fi = 0; fi < SPARKLES.length; fi += 2){
     var fsp = SPARKLES[fi];
+    if(T.jewel && fsp.big) continue;
     var fx = fsp.x * W, fy = hz + 20 + fsp.y * (H - hz - 30);
     var ftw = 0.2 + 0.8 * Math.abs(Math.sin(now * fsp.sp * 0.8 + fsp.ph));
-    ctx.globalAlpha = (dark ? 0.55 : 0.4) * ftw;
+    ctx.globalAlpha = (T.jewel ? 0.20 : (dark ? 0.55 : 0.4)) * ftw;
     ctx.fillStyle = '#FFFFFF';
     if(fsp.big){ starPath(ctx, fx, fy, fsp.r * 2.4, 0.3); ctx.fill(); }
     else { ctx.beginPath(); ctx.arc(fx, fy, fsp.r * 0.8, 0, Math.PI * 2); ctx.fill(); }
@@ -3070,7 +3377,7 @@ function drawGel(c, cx, cy, w, h, pitch, o){
   var x = -w / 2, y = -h;
 
   // outer glow (neon in dark maps / anticipation)
-  var glowBlur = (T.dark ? w * 0.32 * (1 - (o.dim || 0)) : 0) + (o.glowExtra || 0);
+  var glowBlur = (T.dark ? w * (T.jewel ? 0.42 : 0.32) * (1 - (o.dim || 0)) : 0) + (o.glowExtra || 0);
   if(glowBlur > 0){
     c.save();
     c.shadowColor = P.base;
@@ -3166,6 +3473,26 @@ function drawGel(c, cx, cy, w, h, pitch, o){
   // bottom gel light
   c.fillStyle = 'rgba(255,255,255,0.16)';
   c.beginPath(); c.ellipse(x + w * 0.5, y + h * 0.93, w * 0.30, h * 0.05, 0, 0, Math.PI * 2); c.fill();
+  // jewel cut: crisp inner specular rim + diagonal glass glint for the obsidian stage
+  if(T.jewel){
+    c.save();
+    c.strokeStyle = 'rgba(255,255,255,0.46)';
+    c.lineWidth = Math.max(1.2, h * 0.024);
+    rr(c, x + w * 0.035, y + h * 0.035, w * 0.93, h * 0.93, Math.max(2, r * 0.82));
+    c.stroke();
+    var jg = c.createLinearGradient(x + w * 0.10, y, x + w * 0.42, y + h * 0.36);
+    jg.addColorStop(0, 'rgba(255,255,255,0.34)');
+    jg.addColorStop(0.45, 'rgba(255,255,255,0.07)');
+    jg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = jg;
+    c.beginPath();
+    c.moveTo(x + w * 0.08, y);
+    c.lineTo(x + w * 0.46, y);
+    c.lineTo(x + w * 0.22, y + h * 0.36);
+    c.lineTo(x + w * 0.06, y + h * 0.22);
+    c.closePath(); c.fill();
+    c.restore();
+  }
   c.restore();
 
   // crisp rim lights (bright top-left edge + dark bottom edge)
@@ -3671,6 +3998,23 @@ function draw(now){
       pScale = 0.94 + 0.07 * glowV + 0.012 * Math.sin(now * 9) * glowV;
       glowExtra = 42 * glowV;
       ringA = 0.55 * glowV;
+    }
+    // BLACK STUDIO: soft colored floor glow beneath an active ON / anticipating pad
+    if(T.jewel && (hitAge >= 0 || glowV > 0.02)){
+      var glowStr = hitAge >= 0 ? Math.max(0, 1 - hitAge / 0.9) : glowV;
+      var fgx = pcx, fgy = pcy + L.padH * 0.46;
+      var fgr = L.padW * 0.98;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.translate(fgx, fgy);
+      ctx.scale(1, 0.56);
+      var fgg = ctx.createRadialGradient(0, 0, 0, 0, 0, fgr);
+      fgg.addColorStop(0, toRgba(PAL[pitch].base, 0.46 * glowStr));
+      fgg.addColorStop(0.48, toRgba(PAL[pitch].base, 0.18 * glowStr));
+      fgg.addColorStop(1, toRgba(PAL[pitch].base, 0));
+      ctx.fillStyle = fgg;
+      ctx.beginPath(); ctx.arc(0, 0, fgr, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
     drawGel(ctx, pcx, pcy, L.padW, L.padH, pitch, {
       sx: pScale, sy: pScale,
