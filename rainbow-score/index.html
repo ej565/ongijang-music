@@ -1864,6 +1864,27 @@ function gStarfish(c, x, y, r, rot, top, bot, dot){
   c.beginPath(); c.arc(0, 0, r * 0.11, 0, Math.PI * 2); c.fill();
   c.restore();
 }
+function clipCornerSide(c, L, side){
+  // clip to the visible corner triangle beside the runway (so coral never sits behind the lanes)
+  var hz = L.horizonY, landY = L.landCenterY;
+  var ySpan = Math.max(60, landY - hz);
+  var k = (1 - L.m0) / ySpan;
+  var halfB = L.innerW / 2 + L.laneW * 0.14;
+  var yZero = landY + ((L.cx / halfB) - 1) / k;
+  var y1 = Math.min(H, yZero + 24);
+  function edgeAt(y){ return L.cx + (side < 0 ? -1 : 1) * halfB * (1 + (y - landY) * k); }
+  c.beginPath();
+  if(side < 0){
+    c.moveTo(0, hz); c.lineTo(edgeAt(hz) - 8, hz);
+    for(var y = hz; y <= y1; y += 10) c.lineTo(edgeAt(y) - 8, y);
+    c.lineTo(-30, y1);
+  } else {
+    c.moveTo(W, hz); c.lineTo(edgeAt(hz) + 8, hz);
+    for(var y2 = hz; y2 <= y1; y2 += 10) c.lineTo(edgeAt(y2) + 8, y2);
+    c.lineTo(W + 30, y1);
+  }
+  c.closePath();
+}
 function drawOceanWorld(c, geo, L){
   var gy = geo.gy;
   var gh = geo.grassH;
@@ -1908,8 +1929,8 @@ function drawOceanWorld(c, geo, L){
   // shimmering caustic wave net near the sunlit top
   for(var k = 0; k < 6; k++){
     var yy = H * 0.035 + k * H * 0.038;
-    c.strokeStyle = 'rgba(215,252,255,' + (0.20 - k * 0.026) + ')';
-    c.lineWidth = Math.max(1.4, H * 0.006 - k * 0.5);
+    c.strokeStyle = 'rgba(215,252,255,' + (0.13 - k * 0.016) + ')';
+    c.lineWidth = Math.max(1.2, H * 0.005 - k * 0.45);
     c.beginPath();
     for(var xx = 0; xx <= W + 16; xx += 16){
       var yv = yy + Math.sin(xx * 0.020 + k * 1.7) * H * 0.022 + Math.sin(xx * 0.047 + k * 2.3) * H * 0.010;
@@ -1981,20 +2002,33 @@ function drawOceanWorld(c, geo, L){
   bcR.addColorStop(0, 'rgba(11,66,163,0.85)'); bcR.addColorStop(1, 'rgba(11,66,163,0)');
   c.fillStyle = bcR; c.fillRect(W * 0.5, gy * 0.6, W * 0.5, H);
 
-  // soft colorful coral & starfish tucked at the far bottom-left & bottom-right corners
-  var s1 = clamp(H * 0.085, 44, 76);
-  gCoralCluster(c, W * 0.024, L.floorTop + 14, s1, [['#FF9AC0', '#E2558F'], ['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8'], ['#FF9AC0', '#E2558F']], 701);
-  gCoralCluster(c, W * 0.016, L.floorTop + 26, s1 * 0.62, [['#8FF4E0', '#2BBFAE'], ['#FFD36B', '#EFA72F']], 702);
-  gCoralCluster(c, W * 0.976, L.floorTop + 14, s1, [['#7FF2DE', '#2BBFAE'], ['#FFD36B', '#EFA72F'], ['#FF8F9E', '#E0506A'], ['#9CCBFF', '#5A9DF0']], 703);
-  gCoralCluster(c, W * 0.986, L.floorTop + 26, s1 * 0.62, [['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8']], 704);
-  gStarfish(c, W * 0.030, L.floorTop - 64, clamp(H * 0.021, 10, 17), -0.35, '#FFC98A', '#F28E4E', '#C85A2A');
-  gStarfish(c, W * 0.972, L.floorTop - 68, clamp(H * 0.018, 9, 14), 0.42, '#FFB0C4', '#E65A86', '#B53561');
+  // soft colorful coral & starfish tucked cleanly into the far bottom-left & bottom-right corners
+  var ySpanC = Math.max(60, L.landCenterY - L.horizonY);
+  var kC = (1 - L.m0) / ySpanC;
+  var halfBC = L.innerW / 2 + L.laneW * 0.14;
+  var yZero = L.landCenterY + ((L.cx / halfBC) - 1) / kC;
+  var rootY = Math.min(L.floorTop, yZero + 6);
+  var s1 = clamp(H * 0.062, 36, 70);
+  var starR = clamp(H * 0.017, 9, 15);
+  var starY = L.horizonY + (yZero - L.horizonY) * 0.40;
+
+  c.save(); clipCornerSide(c, L, -1); c.clip();
+  gCoralCluster(c, W * 0.016, rootY, s1, [['#FF9AC0', '#E2558F'], ['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8'], ['#FF9AC0', '#E2558F']], 701);
+  gCoralCluster(c, W * 0.004, rootY + 10, s1 * 0.60, [['#8FF4E0', '#2BBFAE'], ['#FFD36B', '#EFA72F']], 702);
+  gStarfish(c, W * 0.040, starY, starR, -0.35, '#FFC98A', '#F28E4E', '#C85A2A');
+  c.restore();
+
+  c.save(); clipCornerSide(c, L, 1); c.clip();
+  gCoralCluster(c, W * 0.984, rootY, s1, [['#7FF2DE', '#2BBFAE'], ['#FFD36B', '#EFA72F'], ['#FF8F9E', '#E0506A'], ['#9CCBFF', '#5A9DF0']], 703);
+  gCoralCluster(c, W * 0.996, rootY + 10, s1 * 0.60, [['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8']], 704);
+  gStarfish(c, W * 0.960, starY, starR * 0.92, 0.42, '#FFB0C4', '#E65A86', '#B53561');
+  c.restore();
 
   // HUD scrim
   var sc = c.createLinearGradient(0, 0, 0, geo.scrimH);
-  sc.addColorStop(0, 'rgba(232,250,255,0.80)');
-  sc.addColorStop(0.55, 'rgba(208,244,255,0.30)');
-  sc.addColorStop(1, 'rgba(208,244,255,0)');
+  sc.addColorStop(0, 'rgba(236,252,255,0.90)');
+  sc.addColorStop(0.55, 'rgba(215,246,255,0.46)');
+  sc.addColorStop(1, 'rgba(215,246,255,0)');
   c.fillStyle = sc; c.fillRect(0, 0, W, geo.scrimH);
 }
 
