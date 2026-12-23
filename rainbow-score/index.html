@@ -1984,23 +1984,37 @@ function drawOceanWorld(c, geo, L){
     c.stroke();
   }
 
-  // deeper cobalt depth at the left/right edges & bottom corners (#0B42A3)
+  // deeper cobalt depth at the left/right edges & bottom corners (#0B42A3), faded in smoothly
+  function gTintFade(grad, x, w, yTop, fade){
+    c.save();
+    c.fillStyle = grad;
+    var bands = 16;
+    for(var bi = 0; bi < bands; bi++){
+      c.globalAlpha = (bi + 0.5) / bands;
+      var by0 = yTop + (fade * bi) / bands;
+      c.fillRect(x, by0, w, fade / bands + 1.2);
+    }
+    c.globalAlpha = 1;
+    c.fillRect(x, yTop + fade, w, H - yTop - fade);
+    c.restore();
+  }
+  var tintTop = gy * 0.46, tintFade = clamp(H * 0.22, 70, 200);
   var le = c.createLinearGradient(0, 0, W * 0.30, 0);
   le.addColorStop(0, 'rgba(11,66,163,0.72)');
   le.addColorStop(0.45, 'rgba(11,66,163,0.30)');
   le.addColorStop(1, 'rgba(11,66,163,0)');
-  c.fillStyle = le; c.fillRect(0, gy * 0.42, W * 0.30, H - gy * 0.42);
+  gTintFade(le, 0, W * 0.30, tintTop, tintFade);
   var re = c.createLinearGradient(W, 0, W * 0.70, 0);
   re.addColorStop(0, 'rgba(11,66,163,0.72)');
   re.addColorStop(0.45, 'rgba(11,66,163,0.30)');
   re.addColorStop(1, 'rgba(11,66,163,0)');
-  c.fillStyle = re; c.fillRect(W * 0.70, gy * 0.42, W * 0.30, H - gy * 0.42);
+  gTintFade(re, W * 0.70, W * 0.30, tintTop, tintFade);
   var bcL = c.createRadialGradient(0, H, 0, 0, H, W * 0.46);
   bcL.addColorStop(0, 'rgba(11,66,163,0.85)'); bcL.addColorStop(1, 'rgba(11,66,163,0)');
-  c.fillStyle = bcL; c.fillRect(0, gy * 0.6, W * 0.5, H);
+  gTintFade(bcL, 0, W * 0.5, tintTop, tintFade);
   var bcR = c.createRadialGradient(W, H, 0, W, H, W * 0.46);
   bcR.addColorStop(0, 'rgba(11,66,163,0.85)'); bcR.addColorStop(1, 'rgba(11,66,163,0)');
-  c.fillStyle = bcR; c.fillRect(W * 0.5, gy * 0.6, W * 0.5, H);
+  gTintFade(bcR, W * 0.5, W * 0.5, tintTop, tintFade);
 
   // soft colorful coral & starfish tucked cleanly into the far bottom-left & bottom-right corners
   var ySpanC = Math.max(60, L.landCenterY - L.horizonY);
@@ -2010,18 +2024,18 @@ function drawOceanWorld(c, geo, L){
   var rootY = Math.min(L.floorTop, yZero + 6);
   var s1 = clamp(H * 0.062, 36, 70);
   var starR = clamp(H * 0.017, 9, 15);
-  var starY = L.horizonY + (yZero - L.horizonY) * 0.40;
+  var starY = yZero - clamp(H * 0.075, 20, 66);
 
   c.save(); clipCornerSide(c, L, -1); c.clip();
   gCoralCluster(c, W * 0.016, rootY, s1, [['#FF9AC0', '#E2558F'], ['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8'], ['#FF9AC0', '#E2558F']], 701);
   gCoralCluster(c, W * 0.004, rootY + 10, s1 * 0.60, [['#8FF4E0', '#2BBFAE'], ['#FFD36B', '#EFA72F']], 702);
-  gStarfish(c, W * 0.040, starY, starR, -0.35, '#FFC98A', '#F28E4E', '#C85A2A');
+  gStarfish(c, W * 0.036, starY, starR, -0.35, '#FFC98A', '#F28E4E', '#C85A2A');
   c.restore();
 
   c.save(); clipCornerSide(c, L, 1); c.clip();
   gCoralCluster(c, W * 0.984, rootY, s1, [['#7FF2DE', '#2BBFAE'], ['#FFD36B', '#EFA72F'], ['#FF8F9E', '#E0506A'], ['#9CCBFF', '#5A9DF0']], 703);
   gCoralCluster(c, W * 0.996, rootY + 10, s1 * 0.60, [['#FFB36B', '#F07B39'], ['#C9A0FF', '#8E62E8']], 704);
-  gStarfish(c, W * 0.960, starY, starR * 0.92, 0.42, '#FFB0C4', '#E65A86', '#B53561');
+  gStarfish(c, W * 0.964, starY, starR * 0.92, 0.42, '#FFB0C4', '#E65A86', '#B53561');
   c.restore();
 
   // HUD scrim
