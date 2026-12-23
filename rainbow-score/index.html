@@ -638,7 +638,7 @@ body.record-mode .rec-controls{ display:flex; }
 /* =========================================================
    Constants & helpers
    ========================================================= */
-var COLORS = ['#E83B3B','#F58220','#F5C518','#5CC445','#00A896','#2D7FF9','#8B4CE8','#FF4D88'];
+var COLORS = ['#E61C24','#FF6A00','#FFD000','#1FB83A','#0090FF','#2845D6','#7C2AE8','#E61C24'];
 var LABELS = {
   ko: ['도','레','미','파','솔','라','시',"도'"],
   en: ['C','D','E','F','G','A','B','C5']
@@ -693,12 +693,15 @@ function perfNow(){ return performance.now() / 1000; }
 var PAL = COLORS.map(function(base, i){
   return {
     base: base,
-    light: tint(base, 0.42),
-    dark: shade(base, 0.12),
-    deep: shade(base, 0.34),
-    deep2: shade(base, 0.54),
+    light: tint(base, 0.46),
+    hi: tint(base, 0.86),
+    dark: shade(base, 0.14),
+    deep: shade(base, 0.40),
+    deep2: shade(base, 0.64),
+    edge: shade(base, 0.56),
     darkInk: i === 2,
-    ink: i === 2 ? '#3B2F00' : '#FFFFFF'
+    ink: i === 2 ? '#2B1F00' : '#FFFFFF',
+    oct: i === 7
   };
 });
 
@@ -754,22 +757,22 @@ THEMES.dark.textShadow = 'rgba(0,0,0,0.55)';
 
 THEMES.candy = {
   dark: false,
-  sky: ['#FFA9A6', '#FFBFB9', '#FFD1C9', '#FFE7DF'],
-  ink: '#4A2244', inkSoft: '#70405E', muted: '#9A6B82', waterInk: '#9A5674',
+  sky: ['#68C4FF', '#A9E0FF', '#D2EFFF', '#E9F7FF'],
+  ink: '#16385C', inkSoft: '#3C5F88', muted: '#6488AE', waterInk: '#4F79A3',
   bokehCols: ['255,255,255', '255,225,120', '255,143,184', '180,139,232', '127,227,196'],
-  starColor: '#FFFFFF', textShadow: 'rgba(255,246,240,0.92)',
+  starColor: '#FFFFFF', textShadow: 'rgba(245,252,255,0.92)',
   runwayTop: 'rgba(255,255,255,0.05)', runwayMid: 'rgba(255,250,248,0.14)', runwayMid2: 'rgba(255,247,244,0.40)', runwayBot: 'rgba(255,246,243,0.88)',
   runwayEdge: 'rgba(255,255,255,0.85)',
   laneA1: 0.07, laneA2: 0.15, laneA3: 0.27,
   rail: 'rgba(255,255,255,0.97)', railShadow: 'rgba(196,110,132,0.32)', railTint: 0.34,
-  haze: 'rgba(255,228,220,0.72)', hazeK: 0.12, glossA: 0.22, glossB: 0.14, laneStripe: 0.10,
+  haze: 'rgba(228,244,255,0.72)', hazeK: 0.12, glossA: 0.24, glossB: 0.15, laneStripe: 0.10,
   horizonGlow: 'rgba(255,255,255,0.98)', horizonCol: 'rgba(255,214,206,0.95)',
   hitGlow: 'rgba(255,120,150,0.65)',
-  floorTop: '#FFD9D2', floorBottom: '#FFC2C2', tileA: 'rgba(255,255,255,0.56)', tileB: 'rgba(255,150,160,0.14)', floorEdge: 'rgba(255,255,255,0.92)',
+  floorTop: '#FFE1DC', floorBottom: '#FFC9CB', tileA: 'rgba(255,255,255,0.56)', tileB: 'rgba(255,150,160,0.14)', floorEdge: 'rgba(255,255,255,0.92)',
   shadow: 'rgba(120,50,80,0.26)', pill: 'rgba(255,255,255,0.88)', pillLine: 'rgba(180,110,130,0.36)', pillInk: '#5A2A48',
   barTrack: 'rgba(255,255,255,0.82)', barTrackLine: 'rgba(180,110,130,0.36)', barShadow: 'rgba(180,100,120,0.30)',
   starOff: 'rgba(150,90,110,0.40)', starGold: '#FFC42E', starGoldEdge: '#E29205',
-  dotOff: 'rgba(110,50,80,0.26)', dotDone: 'rgba(110,50,80,0.52)', accent: '#E8507F',
+  dotOff: 'rgba(24,66,108,0.26)', dotDone: 'rgba(24,66,108,0.52)', accent: '#E8507F',
   card: 'rgba(255,252,250,0.96)', cardLine: 'rgba(120,60,90,0.16)',
   veil: 'rgba(255,238,235,0.86)', padRing: 'rgba(255,255,255,0.95)'
 };
@@ -1573,14 +1576,14 @@ function drawCandyWorld(c, geo, L){
   var gy = geo.gy;
   // sky
   var sg = c.createLinearGradient(0, 0, 0, gy + 30);
-  sg.addColorStop(0, '#FFA9A6'); sg.addColorStop(0.42, '#FFBFB9'); sg.addColorStop(0.78, '#FFD1C9'); sg.addColorStop(1, '#FFE7DF');
+  sg.addColorStop(0, '#64C2FF'); sg.addColorStop(0.42, '#A4DEFF'); sg.addColorStop(0.78, '#D0EEFF'); sg.addColorStop(1, '#E9F7FF');
   c.fillStyle = sg; c.fillRect(0, 0, W, H);
   var wg = c.createRadialGradient(W * 0.5, H * 0.02, 0, W * 0.5, H * 0.02, Math.max(W, H) * 0.62);
-  wg.addColorStop(0, 'rgba(255,247,224,0.70)'); wg.addColorStop(0.5, 'rgba(255,240,220,0.22)'); wg.addColorStop(1, 'rgba(255,240,220,0)');
+  wg.addColorStop(0, 'rgba(255,255,255,0.72)'); wg.addColorStop(0.5, 'rgba(255,255,255,0.24)'); wg.addColorStop(1, 'rgba(255,255,255,0)');
   c.fillStyle = wg; c.fillRect(0, 0, W, gy + 30);
   // HUD scrim
   var sc = c.createLinearGradient(0, 0, 0, geo.scrimH);
-  sc.addColorStop(0, 'rgba(255,240,236,0.82)'); sc.addColorStop(1, 'rgba(255,240,236,0)');
+  sc.addColorStop(0, 'rgba(236,249,255,0.86)'); sc.addColorStop(1, 'rgba(236,249,255,0)');
   c.fillStyle = sc; c.fillRect(0, 0, W, geo.scrimH);
 
   // layered warm-pink hills
@@ -1627,7 +1630,7 @@ function drawCandyWorld(c, geo, L){
   c.lineTo(W, gy + gh); c.lineTo(0, gy + gh); c.closePath(); c.fill();
   // soft rose soil
   var soil = c.createLinearGradient(0, gy + gh, 0, H);
-  soil.addColorStop(0, '#B56D82'); soil.addColorStop(0.5, '#965368'); soil.addColorStop(1, '#7C435A');
+  soil.addColorStop(0, '#B06A88'); soil.addColorStop(0.5, '#8F5274'); soil.addColorStop(1, '#74415F');
   c.fillStyle = soil; c.fillRect(0, gy + gh - 1, W, H - gy - gh + 1);
   var rndS = rndGen(305);
   for(var q = 0; q < 26; q++){
@@ -1687,7 +1690,7 @@ var FLOAT_BITS = (function(){
 })();
 function drawCandyCloud(c, x, y, s){
   var h = s * 0.40, w = s * 3.0;
-  var shade = 'rgba(255,196,196,0.82)', white = 'rgba(255,255,255,0.97)';
+  var shade = 'rgba(150,204,244,0.88)', white = 'rgba(255,255,255,0.98)';
   c.fillStyle = shade;
   rr(c, x - w / 2 + s * 0.07, y + h * 0.22, w, h, h / 2); c.fill();
   rr(c, x - s * 1.05 + s * 0.07, y - h * 0.62 + h * 0.22, s * 1.42, h, h / 2); c.fill();
@@ -2570,7 +2573,7 @@ function drawRunway(T, L, now){
   var hl = xAt(L.laneX[0] - L.gap * 0.5, hitY);
   var hr = xAt(L.laneX[L.n - 1] + L.laneW + L.gap * 0.5, hitY);
   var hg = ctx.createLinearGradient(hl, 0, hr, 0);
-  var hstops = ['#FF5C8A','#FF9A3D','#FFD23F','#5FE07E','#2ED3C0','#4C9BFF','#A57BFF','#FF6FB5'];
+  var hstops = ['#E61C24','#FF6A00','#FFD000','#1FB83A','#0090FF','#2845D6','#7C2AE8'];
   for(var hs = 0; hs < hstops.length; hs++) hg.addColorStop(hs / (hstops.length - 1), hstops[hs]);
   ctx.save();
   ctx.lineCap = 'round';
@@ -2606,92 +2609,149 @@ function drawGel(c, cx, cy, w, h, pitch, o){
   var sy = o.sy === undefined ? 1 : o.sy;
   var alpha = o.alpha === undefined ? 1 : o.alpha;
   if(alpha <= 0.002 || w <= 2) return;
-  var depth = Math.max(3, h * (o.depthRatio === undefined ? 0.13 : o.depthRatio));
-  var r = Math.min(w, h) * (o.radius === undefined ? 0.25 : o.radius);
+  var depth = Math.max(3.5, h * (o.depthRatio === undefined ? 0.16 : o.depthRatio));
+  var r = Math.min(w, h) * (o.radius === undefined ? 0.26 : o.radius);
   c.save();
   c.globalAlpha = alpha;
   c.translate(cx, cy + h / 2);
   c.scale(sx, sy);
   var x = -w / 2, y = -h;
 
-  // outer glow (neon in dark theme / anticipation)
-  var glowBlur = (T.dark ? w * 0.30 * (1 - (o.dim || 0)) : 0) + (o.glowExtra || 0);
+  // outer glow (neon in dark maps / anticipation)
+  var glowBlur = (T.dark ? w * 0.32 * (1 - (o.dim || 0)) : 0) + (o.glowExtra || 0);
   if(glowBlur > 0){
     c.save();
     c.shadowColor = P.base;
     c.shadowBlur = glowBlur;
     c.fillStyle = P.base;
-    rr(c, x + w * 0.12, y + h * 0.12, w * 0.76, h * 0.76, r * 0.8);
+    rr(c, x + w * 0.10, y + h * 0.10, w * 0.80, h * 0.80, r * 0.8);
     c.fill();
     c.restore();
   }
 
-  // drop shadow + 3D extrusion
+  // deep drop shadow + chunky 3D extrusion bevel
   c.save();
   c.shadowColor = T.shadow;
-  c.shadowBlur = Math.min(20, w * 0.22);
-  c.shadowOffsetY = Math.min(10, h * 0.14);
+  c.shadowBlur = Math.min(28, w * 0.27);
+  c.shadowOffsetY = Math.min(14, h * 0.20);
   c.shadowOffsetX = 0;
-  var eg = c.createLinearGradient(0, y + depth, 0, y + h + depth);
+  var eg = c.createLinearGradient(0, y + depth * 0.3, 0, y + h + depth);
   eg.addColorStop(0, P.deep);
-  eg.addColorStop(1, P.deep2);
+  eg.addColorStop(0.55, P.deep);
+  eg.addColorStop(0.82, P.deep2);
+  eg.addColorStop(1, P.edge);
   c.fillStyle = eg;
   rr(c, x, y + depth, w, h, r);
   c.fill();
   c.restore();
+  // stacked bevel layers on the extrusion skirt
+  c.save();
+  rr(c, x, y + depth, w, h, r);
+  c.clip();
+  c.fillStyle = P.deep2;
+  rr(c, x, y + h - h * 0.22 + depth, w, h * 0.30, r);
+  c.fill();
+  c.fillStyle = 'rgba(0,0,0,0.22)';
+  rr(c, x, y + h - h * 0.075 + depth, w, h * 0.14, r * 0.8);
+  c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.20)';
+  c.beginPath(); c.ellipse(0, y + h - h * 0.040 + depth, w * 0.30, h * 0.045, 0, 0, Math.PI * 2); c.fill();
+  c.restore();
 
-  // body
+  // body (vivid jelly gradient)
   var bg = c.createLinearGradient(0, y, 0, y + h);
   bg.addColorStop(0, P.light);
-  bg.addColorStop(0.46, P.base);
+  bg.addColorStop(0.40, P.base);
+  bg.addColorStop(0.84, P.base);
   bg.addColorStop(1, P.dark);
   c.fillStyle = bg;
   rr(c, x, y, w, h, r);
   c.fill();
 
-  // inner effects (clipped)
+  // inner effects (clipped to the body)
   c.save();
   rr(c, x, y, w, h, r);
   c.clip();
-  var sh = c.createLinearGradient(0, y + h * 0.55, 0, y + h);
+  // bottom inner shadow (deep bevel)
+  var sh = c.createLinearGradient(0, y + h * 0.50, 0, y + h);
   sh.addColorStop(0, 'rgba(0,0,0,0)');
-  sh.addColorStop(1, 'rgba(0,0,0,0.20)');
+  sh.addColorStop(1, 'rgba(0,0,0,0.32)');
   c.fillStyle = sh;
-  c.fillRect(x, y + h * 0.55, w, h * 0.45);
-  var tlG = c.createLinearGradient(0, y, 0, y + h * 0.42);
-  tlG.addColorStop(0, 'rgba(255,255,255,0.34)');
+  c.fillRect(x, y + h * 0.50, w, h * 0.50);
+  // inner bottom rim light (glassy lip)
+  c.strokeStyle = toRgba(P.hi, 0.50);
+  c.lineWidth = Math.max(1.5, h * 0.035);
+  rr(c, x + 2, y + 2, w - 4, h - 4, Math.max(2, r - 2));
+  c.stroke();
+  // top glossy sheen
+  var tlG = c.createLinearGradient(0, y, 0, y + h * 0.46);
+  tlG.addColorStop(0, 'rgba(255,255,255,0.46)');
+  tlG.addColorStop(0.55, 'rgba(255,255,255,0.14)');
   tlG.addColorStop(1, 'rgba(255,255,255,0)');
   c.fillStyle = tlG;
-  c.fillRect(x, y, w, h * 0.42);
-  // big glossy specular
+  c.fillRect(x, y, w, h * 0.46);
+  // big glossy specular bubble
   c.save();
-  c.translate(x + w * 0.30, y + h * 0.20);
+  c.translate(x + w * 0.30, y + h * 0.21);
   c.rotate(-0.5);
-  c.scale(1, 0.52);
-  var sg = c.createRadialGradient(0, 0, 0, 0, 0, w * 0.30);
-  sg.addColorStop(0, 'rgba(255,255,255,0.88)');
-  sg.addColorStop(0.55, 'rgba(255,255,255,0.30)');
+  c.scale(1, 0.5);
+  var sg = c.createRadialGradient(0, 0, 0, 0, 0, w * 0.33);
+  sg.addColorStop(0, 'rgba(255,255,255,0.96)');
+  sg.addColorStop(0.5, 'rgba(255,255,255,0.42)');
   sg.addColorStop(1, 'rgba(255,255,255,0)');
   c.fillStyle = sg;
   c.beginPath();
-  c.arc(0, 0, w * 0.30, 0, Math.PI * 2);
+  c.arc(0, 0, w * 0.33, 0, Math.PI * 2);
   c.fill();
   c.restore();
-  // tiny bubble highlights
-  c.fillStyle = 'rgba(255,255,255,0.78)';
-  c.beginPath(); c.arc(x + w * 0.24, y + h * 0.20, Math.max(1.2, h * 0.030), 0, Math.PI * 2); c.fill();
-  c.fillStyle = 'rgba(255,255,255,0.50)';
-  c.beginPath(); c.arc(x + w * 0.32, y + h * 0.28, Math.max(0.8, h * 0.017), 0, Math.PI * 2); c.fill();
+  // crisp bubble highlights
+  c.fillStyle = 'rgba(255,255,255,0.92)';
+  c.beginPath(); c.ellipse(x + w * 0.235, y + h * 0.205, Math.max(1.6, h * 0.040), Math.max(1.2, h * 0.028), -0.5, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.62)';
+  c.beginPath(); c.arc(x + w * 0.335, y + h * 0.29, Math.max(1, h * 0.020), 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.85)';
+  c.beginPath(); c.ellipse(x + w * 0.765, y + h * 0.155, Math.max(1.2, h * 0.026), Math.max(0.9, h * 0.016), 0.5, 0, Math.PI * 2); c.fill();
   // bottom gel light
-  c.fillStyle = 'rgba(255,255,255,0.10)';
-  c.beginPath(); c.ellipse(x + w * 0.5, y + h * 0.94, w * 0.30, h * 0.05, 0, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(255,255,255,0.16)';
+  c.beginPath(); c.ellipse(x + w * 0.5, y + h * 0.93, w * 0.30, h * 0.05, 0, 0, Math.PI * 2); c.fill();
   c.restore();
 
-  // rim
-  c.strokeStyle = 'rgba(255,255,255,0.38)';
-  c.lineWidth = Math.max(1, h * 0.022);
-  rr(c, x + 1, y + 1, w - 2, h - 2, Math.max(1, r - 1));
+  // crisp rim lights (bright top-left edge + dark bottom edge)
+  c.strokeStyle = 'rgba(255,255,255,0.78)';
+  c.lineWidth = Math.max(1.4, h * 0.030);
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(x + r * 1.0, y + 1.8);
+  c.lineTo(x + w - r * 1.0, y + 1.8);
   c.stroke();
+  c.strokeStyle = 'rgba(255,255,255,0.36)';
+  c.lineWidth = Math.max(1, h * 0.018);
+  c.beginPath();
+  c.moveTo(x + 1.8, y + r * 1.0);
+  c.lineTo(x + 1.8, y + h - r * 1.0);
+  c.stroke();
+  c.strokeStyle = 'rgba(0,0,0,0.24)';
+  c.lineWidth = Math.max(1, h * 0.018);
+  c.beginPath();
+  c.moveTo(x + r * 0.9, y + h - 1.8);
+  c.lineTo(x + w - r * 0.9, y + h - 1.8);
+  c.stroke();
+  c.strokeStyle = P.dark;
+  c.lineWidth = Math.max(1, h * 0.024);
+  rr(c, x + 0.8, y + 0.8, w - 1.6, h - 1.6, Math.max(1, r - 1));
+  c.stroke();
+
+  // subtle octave star: high C (도') shares the vivid red family with low 도
+  if(P.oct){
+    var osr = Math.max(3.6, w * 0.085);
+    c.save();
+    c.globalAlpha = (o.dim ? 0.45 : 0.92);
+    c.fillStyle = '#FFFFFF';
+    c.shadowColor = 'rgba(0,0,0,0.35)'; c.shadowBlur = 4; c.shadowOffsetY = 1;
+    starPath(c, x + w - osr * 1.8, y + osr * 1.8, osr, 0.3);
+    c.fill();
+    c.restore();
+  }
 
   // label
   if(o.label){
@@ -2711,8 +2771,8 @@ function drawGel(c, cx, cy, w, h, pitch, o){
       c.fillText(o.label, 0, ty);
     } else {
       c.lineJoin = 'round';
-      c.strokeStyle = 'rgba(22,28,46,0.30)';
-      c.lineWidth = Math.max(1.5, fs * 0.14);
+      c.strokeStyle = 'rgba(16,12,34,0.42)';
+      c.lineWidth = Math.max(1.6, fs * 0.16);
       c.strokeText(o.label, 0, ty);
       c.fillStyle = '#FFFFFF';
       c.fillText(o.label, 0, ty);
@@ -2866,7 +2926,7 @@ function drawHUD(T, L, now){
     ctx.save();
     rr(ctx, bx, by, bw, bh, bh / 2); ctx.clip();
     var rg = ctx.createLinearGradient(bx, 0, bx + bw, 0);
-    var pstops = ['#FF4D88','#F58220','#F5C518','#5CC445','#00A896','#2D7FF9','#8B4CE8'];
+    var pstops = ['#E61C24','#FF6A00','#FFD000','#1FB83A','#0090FF','#2845D6','#7C2AE8'];
     for(var si = 0; si < pstops.length; si++) rg.addColorStop(si / (pstops.length - 1), pstops[si]);
     ctx.fillStyle = rg;
     ctx.fillRect(bx, by, bw * prog, bh);
