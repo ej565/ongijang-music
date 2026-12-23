@@ -199,8 +199,7 @@ img { max-width: 100%; }
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 .game-card:hover { transform: translateY(-3px); box-shadow: 0 24px 52px rgba(146, 98, 52, 0.18); }
-.game-card:active { transform: scale(0.985); }
-.game-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.game-card:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 .game-card.nutcracker {
   --accent: #B93A44;
@@ -210,8 +209,11 @@ img { max-width: 100%; }
 }
 
 .card-art {
+  display: block;
   background: var(--art-bg);
   line-height: 0;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .card-art img {
   display: block;
@@ -250,6 +252,17 @@ img { max-width: 100%; }
   letter-spacing: -0.025em;
   color: var(--ink);
 }
+.card-title a {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-art:focus-visible,
+.card-title a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
 
 .card-desc {
   margin: 3px 0 0;
@@ -259,8 +272,15 @@ img { max-width: 100%; }
   word-break: keep-all;
 }
 
-.card-cta {
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
   margin-top: 13px;
+}
+
+.card-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -274,11 +294,38 @@ img { max-width: 100%; }
   color: #fff;
   background: var(--accent);
   box-shadow: 0 5px 0 var(--accent-dark), 0 10px 18px rgba(180, 74, 42, 0.25);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.game-card:active .card-cta {
+.card-cta:active {
   transform: translateY(3px);
   box-shadow: 0 2px 0 var(--accent-dark), 0 5px 10px rgba(180, 74, 42, 0.22);
+}
+
+.card-cta-pdf {
+  color: var(--accent-dark);
+  background: #FFF6E4;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 5px 0 #EBC98E, 0 10px 16px rgba(180, 130, 52, 0.16);
+}
+.card-cta-pdf:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #EBC98E, 0 5px 10px rgba(180, 130, 52, 0.14);
+}
+
+.card-cta:focus-visible,
+.card-cta-pdf:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.card-note {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink-soft);
 }
 
 /* ---------- notes ---------- */
@@ -396,17 +443,21 @@ img { max-width: 100%; }
     </section>
 
     <section class="cards" aria-label="톡톡! 호두까기">
-      <a class="game-card nutcracker" href="./nutcracker/">
-        <div class="card-art">
+      <article class="game-card nutcracker">
+        <a class="card-art" href="./nutcracker/" aria-label="톡톡! 호두까기 놀러 가기">
           <img src="nutcracker/char_nutcracker.jpg" alt="톡톡! 호두까기 호두까기 인형 캐릭터" width="512" height="512">
-        </div>
+        </a>
         <div class="card-copy">
           <p class="card-kicker">차이코프스키 오케스트라 명곡 8선</p>
-          <h2 class="card-title">톡톡! 호두까기</h2>
+          <h2 class="card-title"><a href="./nutcracker/">톡톡! 호두까기</a></h2>
           <p class="card-desc">사탕요정의 춤, 트레팍, 백조의 호수까지 — 크리스마스 명곡에 맞춰 달려요.</p>
-          <span class="card-cta">놀러 가기 <span aria-hidden="true">→</span></span>
+          <div class="card-actions">
+            <a class="card-cta" href="./nutcracker/">놀러 가기 <span aria-hidden="true">→</span></a>
+            <a class="card-cta card-cta-pdf" href="./nutcracker-worksheet.pdf" download="톡톡_호두까기_워크지.pdf">워크지 PDF 받기 <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="card-note">워크지 PDF는 A4 3쪽이에요. 프린트해서 놀이에 함께 써요.</p>
         </div>
-      </a>
+      </article>
     </section>
 
     <section class="notes" aria-label="이용 안내">
