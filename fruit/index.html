@@ -1005,7 +1005,7 @@ body.reel-mode:not(.playing):not(.result-open) .reel-start {
         </span>
       </button>
       <button class="track-btn t-peach" type="button" data-track="peach">
-        <span class="track-name">🍑 피치빛 복숭아 스윙</span>
+        <span class="track-name">🍑 피치빛 복숭아 춤</span>
         <span class="track-bottom">
           <span class="track-meta">132 BPM · C Major · 50초</span>
           <span class="lv-pill lv4">Lv.4</span>
@@ -1020,7 +1020,7 @@ body.reel-mode:not(.playing):not(.result-open) .reel-start {
       </button>
     </div>
     <div class="hint-row">
-      <div class="track-hint" id="trackHint">C키 스윙 과일 동요 8곡 · 과일 색깔을 골라 Lv.1부터 차례로!</div>
+      <div class="track-hint" id="trackHint">C키 과일 동요 8곡 · 과일 색깔을 골라 Lv.1부터 차례로!</div>
     </div>
 
     <div class="speed-row">
@@ -1123,7 +1123,7 @@ body.reel-mode:not(.playing):not(.result-open) .reel-start {
      beatTimes[] = measured real beat timestamps (seconds) from each untouched MP3 — notes fall exactly on the song's beats.
      chart index i maps to beatTimes[i] (no time-warping, no synthetic grid). */
   /* chart legend: '.' rest · 'L'/'C'/'R' gem on lane · 'J' jump hurdle (lane of previous gem)
-     beatTimes[] = measured real beat timestamps (seconds) on each untouched MP3's C-major swing beat grid.
+     beatTimes[] = measured real beat timestamps (seconds) on each untouched MP3's C-major beat grid.
      chart index i maps to beatTimes[i] (no time-warping, no pitch-shifting). */
   var TRACKS = {
     apple: {
@@ -1157,7 +1157,7 @@ body.reel-mode:not(.playing):not(.result-open) .reel-start {
       chart: '..C.LCR.CLR.CL.C.RR.CLR.C.L.CR.CLRC.J.L.C.C.J.J.C.L.CLR.CLC.LC.J.RL.C.CRCRR.CLR.C.LCR.CLCR.....'
     },
     peach: {
-      name: '피치빛 복숭아 스윙', sub: '132 BPM · C Major · 50초', audio: 'bgmPeach', bpm: 132.0, level: 4, dur: 49.944,
+      name: '피치빛 복숭아 춤', sub: '132 BPM · C Major · 50초', audio: 'bgmPeach', bpm: 132.0, level: 4, dur: 49.944,
       beatTimes: [0.125, 0.579, 1.034, 1.489, 1.943, 2.398, 2.852, 3.307, 3.761, 4.216, 4.67, 5.125, 5.58, 6.034, 6.489, 6.943, 7.398, 7.852, 8.307, 8.761, 9.216, 9.671, 10.125, 10.58, 11.034, 11.489, 11.943, 12.398, 12.852, 13.307, 13.762, 14.216, 14.671, 15.125, 15.58, 16.034, 16.489, 16.943, 17.398, 17.853, 18.307, 18.762, 19.216, 19.671, 20.125, 20.58, 21.034, 21.489, 21.944, 22.398, 22.853, 23.307, 23.762, 24.216, 24.671, 25.125, 25.58, 26.035, 26.489, 26.944, 27.398, 27.853, 28.307, 28.762, 29.216, 29.671, 30.126, 30.58, 31.035, 31.489, 31.944, 32.398, 32.853, 33.307, 33.762, 34.217, 34.671, 35.126, 35.58, 36.035, 36.489, 36.944, 37.398, 37.853, 38.308, 38.762, 39.217, 39.671, 40.126, 40.58, 41.035, 41.489, 41.944, 42.399, 42.853, 43.308, 43.762, 44.217, 44.671, 45.126, 45.58, 46.035, 46.49, 46.944],
       chart: '.CLCR.CLRCLRCJ.LCLCR.CLRCLRCLJ.CRL.CRL.CRC.LCRJ.CLCRLCLRCLCR.CLJ.C.LCRJ.CCLRC.LCRR.CL.CRJL.J.CLRCR.LC.J.'
     },
