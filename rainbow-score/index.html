@@ -1743,7 +1743,7 @@ function drawFX(T, L, now){
 
 function drawHUD(T, L, now){
   var narrow = W < 640;
-  var fsT = narrow ? clamp(H * 0.041, 12, 18) : clamp(H * 0.048, 14, 30);
+  var fsT = narrow ? clamp(H * 0.039, 12, 17) : clamp(H * 0.048, 14, 30);
   var midY = L.hudH * 0.42;
   var total = parsed.beats.length;
   var beats = parsed.beats;
@@ -1767,7 +1767,7 @@ function drawHUD(T, L, now){
   ctx.font = '900 ' + fsT + 'px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
   ctx.fillStyle = T.ink;
   var rawTitle = String(state.title || '').trim() || 'Rainbow Score';
-  var maxTW = L.innerW * (narrow ? 0.31 : 0.30);
+  var maxTW = L.innerW * (narrow ? 0.33 : 0.30);
   var title = rawTitle;
   if(ctx.measureText(title).width > maxTW){
     while(title.length > 1 && ctx.measureText(title + '…').width > maxTW) title = title.slice(0, -1);
@@ -1776,7 +1776,7 @@ function drawHUD(T, L, now){
   ctx.fillText(title, L.fieldX, midY);
 
   // ---- Star progress bar (center) ----
-  var bw = clamp(L.innerW * (narrow ? 0.34 : 0.36), Math.min(narrow ? 100 : 112, L.innerW * 0.32), 430);
+  var bw = clamp(L.innerW * (narrow ? 0.32 : 0.36), Math.min(narrow ? 96 : 112, L.innerW * 0.32), 430);
   var bh = clamp(H * 0.024, 8, 15);
   var bx = L.cx - bw / 2, by = midY - bh / 2;
   ctx.save();
