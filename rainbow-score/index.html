@@ -1743,7 +1743,7 @@ function drawFX(T, L, now){
 
 function drawHUD(T, L, now){
   var narrow = W < 640;
-  var fsT = narrow ? clamp(H * 0.039, 12, 17) : clamp(H * 0.048, 14, 30);
+  var fsT = narrow ? clamp(H * 0.036, 11.5, 14.2) : clamp(H * 0.048, 14, 30);
   var midY = L.hudH * 0.42;
   var total = parsed.beats.length;
   var beats = parsed.beats;
