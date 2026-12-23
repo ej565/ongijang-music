@@ -1741,7 +1741,7 @@ function drawHUD(T, L, now){
     pausedNow = tl.paused;
   }
   var prog = 0;
-  if(total > 0 && tl.playing){
+  if(total > 0 && tl.playing && raw >= 0){
     if(state.loop) prog = (((raw % total) + total) % total) / total;
     else prog = clamp(raw, 0, total) / total;
   }
@@ -2026,17 +2026,17 @@ function draw(now){
     for(var fi = fx.length - 1; fi >= 0; fi--){
       if(fx[fi].pitch === pitch){
         var ag = now - fx[fi].t0;
-        if(ag >= 0 && ag < 0.42) hitAge = ag;
+        if(ag >= 0 && ag < 0.62) hitAge = ag;
         break;
       }
     }
     var dim = 1, pScale = 0.94, glowExtra = 0, ringA = 0;
     if(hitAge >= 0){
-      var ht = hitAge / 0.42;
-      dim = 0;
-      pScale = 0.94 + 0.26 * Math.exp(-4.6 * ht) * Math.cos(ht * 5.6);
-      glowExtra = 52 * (1 - ht * 0.6);
-      ringA = 0.65 * (1 - ht);
+      var ht = hitAge / 0.62;
+      dim = hitAge < 0.36 ? 0 : clamp((hitAge - 0.36) / 0.26, 0, 1);
+      pScale = 0.94 + 0.27 * Math.exp(-3.9 * ht) * Math.cos(ht * 4.6);
+      glowExtra = 56 * Math.max(0, 1 - ht * 1.05);
+      ringA = 0.7 * Math.max(0, 1 - ht);
     } else if(glowV > 0.001){
       dim = 1 - 0.86 * glowV;
       pScale = 0.94 + 0.07 * glowV + 0.012 * Math.sin(now * 9) * glowV;
