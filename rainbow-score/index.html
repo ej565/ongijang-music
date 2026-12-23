@@ -926,9 +926,9 @@ THEMES.black = {
   ink: '#F5F1E8', inkSoft: '#CFC9BB', muted: '#938F86', waterInk: '#BDB6A6',
   bokehCols: ['238,226,198', '212,218,230', '255,244,214', '196,204,222', '228,214,184'],
   starColor: '#FFF6E2', textShadow: 'rgba(0,0,0,0.82)',
-  runwayTop: 'rgba(18,22,32,0.40)', runwayMid: 'rgba(14,18,27,0.46)', runwayMid2: 'rgba(15,19,29,0.72)', runwayBot: 'rgba(9,11,17,0.94)',
+  runwayTop: 'rgba(13,17,26,0.54)', runwayMid: 'rgba(11,14,22,0.60)', runwayMid2: 'rgba(10,13,20,0.80)', runwayBot: 'rgba(7,9,14,0.95)',
   runwayEdge: 'rgba(236,224,198,0.46)',
-  laneA1: 0.07, laneA2: 0.15, laneA3: 0.30,
+  laneA1: 0.035, laneA2: 0.075, laneA3: 0.17,
   rail: 'rgba(246,240,228,0.86)', railShadow: 'rgba(0,0,0,0.60)', railTint: 0.95,
   haze: 'rgba(10,13,20,0.58)', hazeK: 0.13,
   horizonGlow: 'rgba(240,228,202,0.86)', horizonCol: 'rgba(214,202,178,0.70)',
@@ -3246,13 +3246,13 @@ function drawRunway(T, L, now){
       ctx.lineWidth = 4.4;
       ctx.stroke();
       ctx.save();
-      ctx.strokeStyle = toRgba(railColor, 0.62);
+      ctx.strokeStyle = toRgba(railColor, 0.50);
       ctx.lineWidth = 1.8;
       ctx.shadowColor = railColor;
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 7;
       ctx.stroke();
       ctx.restore();
-      ctx.strokeStyle = 'rgba(255,250,240,0.62)';
+      ctx.strokeStyle = 'rgba(255,250,240,0.58)';
       ctx.lineWidth = 0.8;
       ctx.stroke();
     } else if(dark){
