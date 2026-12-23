@@ -379,7 +379,7 @@ body.record-mode .rec-controls{ display:flex; }
   .brand .tagline{ font-size:11.5px; }
   .layout{ grid-template-columns:1fr; gap:11px; }
   .stage-card{ position:static; padding:7px; border-radius:22px; }
-  .stage{ height:clamp(270px, 42dvh, 460px); border-radius:16px; }
+  .stage{ height:clamp(280px, 46dvh, 480px); border-radius:16px; }
   .stage-hint{ padding:7px 4px 2px; font-size:11.5px; }
   .stage-hint .hint-desktop{ display:none; }
   .stage-hint .hint-mobile{ display:inline; }
@@ -1742,7 +1742,8 @@ function drawFX(T, L, now){
 }
 
 function drawHUD(T, L, now){
-  var fsT = clamp(H * 0.048, 14, 30);
+  var narrow = W < 640;
+  var fsT = narrow ? clamp(H * 0.041, 12, 18) : clamp(H * 0.048, 14, 30);
   var midY = L.hudH * 0.42;
   var total = parsed.beats.length;
   var beats = parsed.beats;
@@ -1766,7 +1767,7 @@ function drawHUD(T, L, now){
   ctx.font = '900 ' + fsT + 'px Pretendard, -apple-system, "Noto Sans KR", sans-serif';
   ctx.fillStyle = T.ink;
   var rawTitle = String(state.title || '').trim() || 'Rainbow Score';
-  var maxTW = L.innerW * 0.30;
+  var maxTW = L.innerW * (narrow ? 0.31 : 0.30);
   var title = rawTitle;
   if(ctx.measureText(title).width > maxTW){
     while(title.length > 1 && ctx.measureText(title + '…').width > maxTW) title = title.slice(0, -1);
@@ -1775,8 +1776,8 @@ function drawHUD(T, L, now){
   ctx.fillText(title, L.fieldX, midY);
 
   // ---- Star progress bar (center) ----
-  var bw = clamp(L.innerW * 0.36, Math.min(112, L.innerW * 0.32), 430);
-  var bh = clamp(H * 0.024, 9, 15);
+  var bw = clamp(L.innerW * (narrow ? 0.34 : 0.36), Math.min(narrow ? 100 : 112, L.innerW * 0.32), 430);
+  var bh = clamp(H * 0.024, 8, 15);
   var bx = L.cx - bw / 2, by = midY - bh / 2;
   ctx.save();
   ctx.shadowColor = T.barShadow; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
