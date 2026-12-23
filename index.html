@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFF6EA">
 <title>온기장이 음악놀이 · @ongijang</title>
-<meta name="description" content="온기장이(@ongijang)의 음악놀이 — 톡톡! 과일, 톡톡! 호두까기. 설치 없이 브라우저에서 바로 즐기는 리듬 놀이.">
+<meta name="description" content="온기장이(@ongijang)의 음악놀이 — 톡톡! 호두까기. 설치 없이 브라우저에서 바로 즐기는 리듬 놀이.">
 <meta property="og:title" content="온기장이 음악놀이 · @ongijang">
-<meta property="og:description" content="톡톡! 과일 · 톡톡! 호두까기 — 설치 없이 브라우저에서 바로 즐기는 음악놀이.">
+<meta property="og:description" content="톡톡! 호두까기 — 설치 없이 브라우저에서 바로 즐기는 음악놀이.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
@@ -175,7 +175,9 @@ img { max-width: 100%; }
   display: grid;
   grid-template-columns: 1fr;
   gap: 18px;
-  margin-top: 24px;
+  width: 100%;
+  max-width: 640px;
+  margin: 24px auto 0;
 }
 
 .game-card {
@@ -388,24 +390,12 @@ img { max-width: 100%; }
 
   <main>
     <section class="hero">
-      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>리듬 놀이 두 가지</p>
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>리듬 놀이</p>
       <h1>온기장이 음악놀이</h1>
       <p class="lede">손끝으로 톡톡, 노래에 맞춰 달려요. 설치 없이 브라우저에서 바로 즐기는 음악놀이예요.</p>
     </section>
 
-    <section class="cards" aria-label="음악놀이 목록">
-      <a class="game-card fruit" href="./fruit/">
-        <div class="card-art">
-          <img src="fruit/char_apple.jpg" alt="톡톡! 과일 사과 캐릭터" width="512" height="512">
-        </div>
-        <div class="card-copy">
-          <p class="card-kicker">C키 스윙 과일 동요 8곡</p>
-          <h2 class="card-title">톡톡! 과일</h2>
-          <p class="card-desc">동글동글 빨간 사과부터 연두 키위 과일 대행진까지 — 노래에 맞춰 차선을 쓱, 허들을 쿵!</p>
-          <span class="card-cta">놀러 가기 <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-
+    <section class="cards" aria-label="톡톡! 호두까기">
       <a class="game-card nutcracker" href="./nutcracker/">
         <div class="card-art">
           <img src="nutcracker/char_nutcracker.jpg" alt="톡톡! 호두까기 호두까기 인형 캐릭터" width="512" height="512">
