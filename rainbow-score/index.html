@@ -370,6 +370,47 @@ body.record-mode .rec-controls{ display:flex; }
 }
 .toast.show{ opacity:1; transform:translate(-50%, 0); }
 
+/* ---------- Free note picks + custom note colours ---------- */
+.note-picks{ display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:6px; margin-top:9px; }
+.note-pill{ --c:#8E96A8; --cl:#fff; --cd:#666; --ce:#444; --ki:#fff; position:relative; height:44px; border-radius:13px; border:2px solid var(--line-strong);
+  background:var(--bg-2); color:var(--ink-soft); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  cursor:pointer; padding:0 1px; font-weight:900; line-height:1; transition:transform .07s ease, opacity .15s ease, border-color .15s ease, background .15s ease; }
+.note-pill:active{ transform:translateY(2px); }
+.note-pill b{ font-size:14px; font-weight:900; letter-spacing:-.02em; }
+.note-pill small{ font-size:9px; font-weight:800; opacity:.72; letter-spacing:.01em; }
+.note-pill .np-dot{ width:13px; height:13px; border-radius:50%; background:transparent; border:2.5px solid var(--c); }
+.note-pill .np-gem{ display:none; width:20px; height:20px; border-radius:50%;
+  background:radial-gradient(circle at 35% 28%, #fff 0%, rgba(255,255,255,.42) 55%, rgba(255,255,255,.08) 80%); box-shadow:inset 0 -3px 5px rgba(0,0,0,.22); }
+.note-pill.coloronly b, .note-pill.coloronly small{ display:none; }
+.note-pill.coloronly[aria-pressed="true"] .np-gem{ display:block; }
+.note-pill.coloronly[aria-pressed="true"] .np-dot{ display:none; }
+.note-pill[aria-pressed="false"]{ opacity:.62; border-style:dashed; }
+.note-pill[aria-pressed="true"]{ opacity:1; border-style:solid; border-color:var(--cd);
+  background:linear-gradient(180deg, var(--cl) 0%, var(--c) 58%, var(--cd) 100%); color:var(--ki);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -4px 0 rgba(0,0,0,.16), 0 3px 0 var(--ce), 0 6px 10px rgba(20,30,60,.20); }
+.note-pill[aria-pressed="true"] .np-dot{ display:none; }
+.note-pill[aria-pressed="true"]:not(.darkink) b, .note-pill[aria-pressed="true"]:not(.darkink) small{ text-shadow:0 1px 0 rgba(16,18,40,.38); }
+.note-pill:focus-visible{ outline:3px solid rgba(45,127,249,.55); outline-offset:2px; }
+
+.color-custom{ margin-top:9px; border:1.5px solid var(--line); border-radius:14px; background:var(--bg-2); padding:0 10px; }
+.color-custom summary{ list-style:none; display:flex; align-items:center; gap:6px; padding:9px 2px; cursor:pointer; font-size:12.5px; font-weight:900; color:var(--ink-soft); }
+.color-custom summary::-webkit-details-marker{ display:none; }
+.color-custom summary::after{ content:'▾'; margin-left:auto; font-size:12px; opacity:.7; transition:transform .15s ease; }
+.color-custom[open] summary::after{ transform:rotate(180deg); }
+.cc-hint{ font-size:11px; font-weight:700; color:var(--muted); }
+.cc-grid{ display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:6px; padding:2px 0 4px; }
+.cc-item{ display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; font-size:10.5px; font-weight:800; color:var(--ink-soft); white-space:nowrap; }
+.cc-item input[type="color"]{ -webkit-appearance:none; appearance:none; width:30px; height:30px; padding:0; border:2px solid rgba(255,255,255,.9); border-radius:50%; background:transparent; cursor:pointer;
+  box-shadow:0 2px 5px rgba(10,20,40,.30), inset 0 -2px 2px rgba(0,0,0,.22); }
+.cc-item input[type="color"]::-webkit-color-swatch-wrapper{ padding:0; }
+.cc-item input[type="color"]::-webkit-color-swatch{ border:none; border-radius:50%; }
+.cc-item input[type="color"]::-moz-color-swatch{ border:none; border-radius:50%; }
+.cc-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0 9px; flex-wrap:wrap; }
+.cc-note{ font-size:10.5px; font-weight:600; color:var(--muted); }
+.cc-reset{ flex:none; height:30px; padding:0 10px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--bg-2); color:var(--ink); font-size:11.5px; font-weight:800; cursor:pointer; }
+.cc-reset:hover{ background:var(--seg-bg); }
+.cc-reset:active{ transform:translateY(2px); }
+
 /* ---------- World map chips ---------- */
 .map-seg{ flex-wrap:wrap; border-radius:16px; }
 .map-seg button{ padding:7px 11px; font-size:13px; }
@@ -428,6 +469,12 @@ body.record-mode .rec-controls{ display:flex; }
   .toggles{ gap:7px; }
   .tg{ padding:8px 9px 8px 11px; font-size:12.5px; }
   .foot .kbd-tips{ display:none; }
+  .note-pill{ height:40px; border-radius:11px; }
+  .note-pill b{ font-size:12.5px; }
+  .note-pill small{ font-size:8px; }
+  .cc-item input[type="color"]{ width:26px; height:26px; }
+  .cc-item{ font-size:9.5px; }
+  .cc-hint{ display:none; }
 }
 @media (max-width: 380px){
   .key .k-main{ font-size:18px; }
@@ -507,12 +554,21 @@ body.record-mode .rec-controls{ display:flex; }
         </div>
         <div class="field-row">
           <span class="field-label">음 개수</span>
-          <div class="seg" id="scaleSeg" role="group" aria-label="음 개수">
+          <div class="seg" id="scaleSeg" role="group" aria-label="음 개수 빠른 선택">
             <button type="button" data-scale="3">3음 <small>도·미·솔</small></button>
             <button type="button" data-scale="5">5음 <small>도~솔</small></button>
             <button type="button" data-scale="8">8음 <small>도~높은도</small></button>
           </div>
         </div>
+        <div class="note-picks" id="notePicks" role="group" aria-label="켜고 끌 음 고르기 — 여러 개를 자유롭게 고를 수 있어요"></div>
+        <details class="color-custom" id="colorCustom">
+          <summary><span class="cc-title">🎨 음별 색깔 바꾸기</span><span class="cc-hint">악기 색에 맞출 수 있어요</span></summary>
+          <div class="cc-grid" id="colorGrid"></div>
+          <div class="cc-foot">
+            <span class="cc-note">바꾸면 블록·패드·박 원·레일에 바로 반영돼요</span>
+            <button type="button" class="cc-reset" id="colorReset">기본 색으로</button>
+          </div>
+        </details>
         <div class="field-row">
           <span class="field-label">배경 월드</span>
           <div class="seg map-seg" id="mapSeg" role="group" aria-label="배경 월드">
@@ -638,7 +694,8 @@ body.record-mode .rec-controls{ display:flex; }
 /* =========================================================
    Constants & helpers
    ========================================================= */
-var COLORS = ['#E61C24','#FF6A00','#FFD000','#1FB83A','#0090FF','#2845D6','#7C2AE8','#E61C24'];
+var BASE_COLORS = ['#E61C24','#FF6A00','#FFD000','#1FB83A','#0090FF','#2845D6','#7C2AE8','#E61C24'];
+var COLORS = BASE_COLORS.slice();
 var LABELS = {
   ko: ['도','레','미','파','솔','라','시',"도'"],
   en: ['C','D','E','F','G','A','B','C5']
@@ -690,20 +747,37 @@ function escHtml(s){
 }
 function perfNow(){ return performance.now() / 1000; }
 
-var PAL = COLORS.map(function(base, i){
+function palFor(base, i){
+  var rgb = hexToRgb(base);
+  var lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+  var darkInk = lum > 0.66;
   return {
     base: base,
     light: tint(base, 0.46),
     hi: tint(base, 0.86),
-    dark: shade(base, 0.14),
-    deep: shade(base, 0.40),
-    deep2: shade(base, 0.64),
-    edge: shade(base, 0.56),
-    darkInk: i === 2,
-    ink: i === 2 ? '#2B1F00' : '#FFFFFF',
+    dark: shade(base, 0.16),
+    deep: shade(base, 0.42),
+    deep2: shade(base, 0.66),
+    edge: shade(base, 0.58),
+    darkInk: darkInk,
+    ink: darkInk ? '#2B1F00' : '#FFFFFF',
     oct: i === 7
   };
-});
+}
+var PAL = COLORS.map(function(base, i){ return palFor(base, i); });
+function presetFromNotes(notes){
+  if(!notes || !notes.length) return 0;
+  var s = notes.slice().sort(function(a, b){ return a - b; }).join(',');
+  if(s === '0,2,4') return 3;
+  if(s === '0,1,2,3,4') return 5;
+  if(s === '0,1,2,3,4,5,6,7') return 8;
+  return 0;
+}
+function activeNoteList(){
+  var a = (state && Array.isArray(state.activeNotes) && state.activeNotes.length) ? state.activeNotes.slice() : SCALES[5].slice();
+  a.sort(function(x, y){ return x - y; });
+  return a;
+}
 
 var THEMES = {
   light: {
@@ -869,7 +943,9 @@ var DEFAULTS = {
   metronome: true,
   sound: true,
   musicOffset: 0,
-  musicVol: 85
+  musicVol: 85,
+  activeNotes: [0, 1, 2, 3, 4],
+  colors: [null, null, null, null, null, null, null, null]
 };
 var state = Object.assign({}, DEFAULTS, { record: false });
 var parsed = { beats: [], unknown: [], total: 0, notes: 0 };
@@ -888,7 +964,8 @@ function save(){
       title: state.title, seqText: state.seqText, labelMode: state.labelMode,
       scale: state.scale, bpm: state.bpm, theme: state.theme, map: state.map,
       countIn: state.countIn, loop: state.loop, metronome: state.metronome, sound: state.sound,
-      musicOffset: state.musicOffset, musicVol: state.musicVol
+      musicOffset: state.musicOffset, musicVol: state.musicVol,
+      activeNotes: state.activeNotes.slice(), colors: state.colors.slice()
     }));
   }catch(err){}
 }
@@ -910,6 +987,27 @@ function decodeHash(){
     if(th === 'light' || th === 'dark') out.theme = th;
     var mp = p.get('m');
     if(MAP_IDS.indexOf(mp) >= 0) out.map = mp;
+    var an = p.get('an');
+    if(an !== null){
+      var arr = [], rawAn = an.split(',');
+      for(var ai = 0; ai < rawAn.length; ai++){
+        var av = parseInt(rawAn[ai], 10);
+        if(av >= 0 && av <= 7 && arr.indexOf(av) === -1) arr.push(av);
+      }
+      arr.sort(function(a, b){ return a - b; });
+      if(arr.length) out.activeNotes = arr;
+    }
+    var cl = p.get('cl');
+    if(cl){
+      var ccols = [null, null, null, null, null, null, null, null];
+      var cparts = cl.split(',');
+      for(var ci = 0; ci < cparts.length; ci++){
+        var kv = cparts[ci].split(':');
+        var idx = parseInt(kv[0], 10);
+        if(idx >= 0 && idx <= 7 && /^#[0-9a-fA-F]{6}$/.test(kv[1] || '')) ccols[idx] = kv[1].toUpperCase();
+      }
+      out.colors = ccols;
+    }
     return out;
   }catch(err){ return null; }
 }
@@ -922,6 +1020,11 @@ function buildShareURL(){
   p.set('n', String(state.scale));
   p.set('th', state.theme);
   p.set('m', state.map);
+  p.set('an', activeNoteList().join(','));
+  if(state.scale === 3 || state.scale === 5 || state.scale === 8) p.set('n', String(state.scale));
+  var chs = [];
+  for(var ci = 0; ci < 8; ci++){ if(state.colors[ci]) chs.push(ci + ':' + state.colors[ci]); }
+  if(chs.length) p.set('cl', chs.join(','));
   return location.origin + location.pathname + '#' + p.toString();
 }
 
@@ -961,7 +1064,7 @@ function parseSeq(text){
 }
 
 function lanePitches(){
-  var base = SCALES[state.scale] || SCALES[5];
+  var base = activeNoteList();
   var extra = [];
   for(var i = 0; i < parsed.beats.length; i++){
     var ev = parsed.beats[i];
@@ -3274,6 +3377,7 @@ function draw(now){
    ========================================================= */
 var themeBtn = $('themeBtn'), titleInput = $('titleInput'), labelSeg = $('labelSeg'), scaleSeg = $('scaleSeg');
 var mapSeg = $('mapSeg');
+var notePicks = $('notePicks'), colorGrid = $('colorGrid'), colorReset = $('colorReset');
 var musicFile = $('musicFile'), musicInfo = $('musicInfo'), musicName = $('musicName'), musicDur = $('musicDur');
 var musicRemove = $('musicRemove'), musicOffset = $('musicOffset'), musicOffsetVal = $('musicOffsetVal');
 var musicVol = $('musicVol'), musicVolVal = $('musicVolVal');
@@ -3356,7 +3460,7 @@ function updateBadge(){
     for(var i = 0; i < parsed.unknown.length; i++) chips += '<span class="unk-chip">' + escHtml(parsed.unknown[i]) + '</span>';
     html += '<div class="unk-row"><span class="unk-label">확인할 표기</span>' + chips + '<span class="unk-hint">— 이 부분은 건너뛰어요</span></div>';
   }
-  var base = SCALES[state.scale] || SCALES[5];
+  var base = activeNoteList();
   var extra = [];
   for(var j = 0; j < parsed.beats.length; j++){
     var ev = parsed.beats[j];
@@ -3365,7 +3469,7 @@ function updateBadge(){
   if(extra.length){
     extra.sort(function(a, b){ return a - b; });
     var names = extra.map(function(p){ return LABELS.ko[p]; }).join('·');
-    html += '<div class="scope-row"><span class="scope-chip">음계 밖 ' + names + '</span><span class="scope-hint">이 음은 레인이 자동으로 추가돼요</span></div>';
+    html += '<div class="scope-row"><span class="scope-chip">자동 추가됨 ' + names + '</span><span class="scope-hint">켜 둔 음이 아니어서 레인에만 자동으로 넣었어요</span></div>';
   }
   unknownBox.innerHTML = html;
   unknownBox.style.display = html ? 'block' : 'none';
@@ -3376,8 +3480,9 @@ function refreshParsed(){
 }
 
 function buildPalette(){
-  var notes = SCALES[state.scale] || SCALES[5];
-  var cols = notes.length <= 3 ? notes.length : (notes.length === 5 ? 5 : 4);
+  var notes = activeNoteList();
+  var cnt = notes.length;
+  var cols = cnt <= 1 ? 2 : (cnt <= 5 ? cnt : 4);
   paletteNotes.style.setProperty('--cols', String(cols));
   paletteNotes.innerHTML = '';
   for(var i = 0; i < notes.length; i++){
@@ -3404,6 +3509,120 @@ function buildPalette(){
     })(p);
     paletteNotes.appendChild(b);
   }
+  buildNoteToggles();
+  buildColorGrid();
+}
+
+/* ---------- Free active-note toggles + custom note colours ---------- */
+var noteTogglesBuilt = false, colorGridBuilt = false;
+function buildNoteToggles(){
+  if(!noteTogglesBuilt){
+    for(var p = 0; p < 8; p++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'note-pill';
+      b.setAttribute('data-pitch', String(p));
+      b.addEventListener('click', (function(pitch){ return function(){ toggleNote(pitch); }; })(p));
+      notePicks.appendChild(b);
+    }
+    noteTogglesBuilt = true;
+  }
+  syncNoteToggles();
+}
+function syncNoteToggles(){
+  var kids = notePicks.querySelectorAll('button[data-pitch]');
+  for(var i = 0; i < kids.length; i++){
+    var b = kids[i];
+    var p = parseInt(b.getAttribute('data-pitch'), 10);
+    var P = PAL[p];
+    var on = state.activeNotes.indexOf(p) >= 0;
+    b.classList.toggle('darkink', !!P.darkInk);
+    b.classList.toggle('coloronly', state.labelMode === 'color');
+    b.style.setProperty('--c', P.base);
+    b.style.setProperty('--cl', P.light);
+    b.style.setProperty('--cd', P.dark);
+    b.style.setProperty('--ce', P.deep);
+    b.style.setProperty('--ki', P.ink);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', LABELS.ko[p] + ' ' + LABELS.en[p] + (on ? ' 켜짐' : ' 꺼짐') + ' — 눌러서 켜고 끄기');
+    var inner = '<span class="np-dot" aria-hidden="true"></span><span class="np-gem" aria-hidden="true"></span>';
+    if(state.labelMode === 'en') inner += '<b>' + LABELS.en[p] + '</b><small>' + LABELS.ko[p] + '</small>';
+    else if(state.labelMode === 'ko') inner += '<b>' + LABELS.ko[p] + '</b><small>' + LABELS.en[p] + '</small>';
+    b.innerHTML = inner;
+  }
+}
+function buildColorGrid(){
+  if(!colorGridBuilt){
+    colorGrid.innerHTML = '';
+    for(var p = 0; p < 8; p++){
+      var lb = document.createElement('label');
+      lb.className = 'cc-item';
+      lb.setAttribute('data-pitch', String(p));
+      lb.innerHTML = '<input type="color" data-pitch="' + p + '" aria-label="' + LABELS.ko[p] + ' 색 고르기"><span class="cc-lb"></span>';
+      colorGrid.appendChild(lb);
+    }
+    colorGrid.addEventListener('input', function(e){
+      var inp = e.target;
+      if(inp && inp.getAttribute && inp.getAttribute('data-pitch') !== null){
+        setNoteColor(parseInt(inp.getAttribute('data-pitch'), 10), inp.value);
+      }
+    });
+    colorGridBuilt = true;
+  }
+  syncColorGrid();
+}
+function syncColorGrid(){
+  var items = colorGrid.querySelectorAll('.cc-item');
+  for(var i = 0; i < items.length; i++){
+    var p = parseInt(items[i].getAttribute('data-pitch'), 10);
+    var inp = items[i].querySelector('input');
+    if(inp){
+      var hexLow = COLORS[p].toLowerCase();
+      if(inp.value.toLowerCase() !== hexLow) inp.value = hexLow;
+      inp.setAttribute('aria-label', LABELS.ko[p] + ' ' + LABELS.en[p] + ' 색 고르기');
+    }
+    var lb = items[i].querySelector('.cc-lb');
+    if(lb) lb.textContent = (state.labelMode === 'en') ? (LABELS.en[p] + ' ' + LABELS.ko[p]) : (LABELS.ko[p] + ' ' + LABELS.en[p]);
+  }
+}
+function toggleNote(pitch){
+  if(!(pitch >= 0 && pitch <= 7)) return;
+  var cur = state.activeNotes.slice();
+  var idx = cur.indexOf(pitch);
+  if(idx >= 0){
+    if(cur.length <= 1){ toast('음은 하나 이상 켜 둬야 해요'); return; }
+    cur.splice(idx, 1);
+  } else {
+    cur.push(pitch);
+  }
+  cur.sort(function(a, b){ return a - b; });
+  state.activeNotes = cur;
+  state.scale = presetFromNotes(cur);
+  if(tl.playing) stopPlayback();
+  syncScaleSeg();
+  buildPalette();
+  refreshParsed();
+  updateTransportUI();
+  save();
+}
+function setNoteColor(pitch, hex){
+  if(!(pitch >= 0 && pitch <= 7) || !/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+  hex = hex.toUpperCase();
+  state.colors[pitch] = (hex === BASE_COLORS[pitch].toUpperCase()) ? null : hex;
+  COLORS[pitch] = state.colors[pitch] || BASE_COLORS[pitch];
+  PAL[pitch] = palFor(COLORS[pitch], pitch);
+  buildPalette();
+  save();
+}
+function resetNoteColors(){
+  for(var p = 0; p < 8; p++){
+    state.colors[p] = null;
+    COLORS[p] = BASE_COLORS[p];
+    PAL[p] = palFor(COLORS[p], p);
+  }
+  buildPalette();
+  save();
+  toast('기본 무지개 색으로 되돌렸어요');
 }
 
 var seqTouched = false;
@@ -3446,6 +3665,7 @@ function loadPreset(n){
   if(!PRESETS[n]) return;
   state.seqText = PRESETS[n];
   state.scale = n;
+  state.activeNotes = SCALES[n].slice();
   seqTa.value = state.seqText;
   seqTouched = false;
   try{ seqTa.selectionStart = seqTa.selectionEnd = seqTa.value.length; }catch(err){}
@@ -3806,14 +4026,17 @@ scaleSeg.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('button[data-scale]') : null;
   if(!b) return;
   var n = parseInt(b.dataset.scale, 10);
-  if((n !== 3 && n !== 5 && n !== 8) || state.scale === n) return;
+  if(n !== 3 && n !== 5 && n !== 8) return;
+  if(state.scale === n && state.activeNotes.join(',') === SCALES[n].join(',')) return;
   state.scale = n;
+  state.activeNotes = SCALES[n].slice();
   if(tl.playing) stopPlayback();
   syncScaleSeg();
   buildPalette();
   updateBadge();
   save();
 });
+colorReset.addEventListener('click', resetNoteColors);
 seqTa.addEventListener('input', onSeqEdited);
 $('btnRest').addEventListener('click', function(){ insertToken('-'); });
 $('btnBack').addEventListener('click', backspaceToken);
@@ -3954,7 +4177,33 @@ function init(){
   Object.assign(state, DEFAULTS, saved || {}, hashState || {});
   state.bpm = clamp(parseInt(state.bpm, 10) || 72, 40, 180);
   state.scale = Number(state.scale);
-  if(state.scale !== 3 && state.scale !== 5 && state.scale !== 8) state.scale = 5;
+  if(!Array.isArray(state.activeNotes) || !state.activeNotes.length){
+    state.activeNotes = (SCALES[state.scale] || SCALES[5]).slice();
+  } else {
+    var anClean = [];
+    for(var ai = 0; ai < state.activeNotes.length; ai++){
+      var ap = parseInt(state.activeNotes[ai], 10);
+      if(ap >= 0 && ap <= 7 && anClean.indexOf(ap) === -1) anClean.push(ap);
+    }
+    anClean.sort(function(a, b){ return a - b; });
+    state.activeNotes = anClean.length ? anClean : SCALES[5].slice();
+  }
+  state.scale = presetFromNotes(state.activeNotes);
+  var colClean = [null, null, null, null, null, null, null, null];
+  if(Array.isArray(state.colors)){
+    for(var ci0 = 0; ci0 < 8; ci0++){
+      var cc0 = state.colors[ci0];
+      if(typeof cc0 === 'string' && /^#[0-9a-fA-F]{6}$/.test(cc0)){
+        var up0 = cc0.toUpperCase();
+        colClean[ci0] = (up0 === BASE_COLORS[ci0].toUpperCase()) ? null : up0;
+      }
+    }
+  }
+  state.colors = colClean;
+  for(var ci1 = 0; ci1 < 8; ci1++){
+    COLORS[ci1] = state.colors[ci1] || BASE_COLORS[ci1];
+    PAL[ci1] = palFor(COLORS[ci1], ci1);
+  }
   if(state.labelMode !== 'ko' && state.labelMode !== 'en' && state.labelMode !== 'color') state.labelMode = 'ko';
   if(state.theme !== 'light' && state.theme !== 'dark') state.theme = 'light';
   state.title = String(state.title == null ? 'Rainbow Score' : state.title).slice(0, 48);
