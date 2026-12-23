@@ -1069,8 +1069,8 @@ function layout(){
   var padX = clamp(fieldW * 0.024, 8, 30);
   var innerW = fieldW - padX * 2;
   var hudH = clamp(H * 0.09, 36, 60);
-  var bottomMargin = clamp(H * 0.048, 15, 32);
-  var padH = clamp(H * 0.135, 44, 96);
+  var bottomMargin = clamp(H * 0.072, 21, 48);
+  var padH = clamp(H * 0.13, 42, 92);
   var padY = H - bottomMargin - padH;
   var gap = clamp(innerW * 0.014, 4, 16);
   var laneW = (innerW - gap * (n - 1)) / n;
@@ -1090,7 +1090,7 @@ function layout(){
     padX: padX, padY: padY, padH: padH, padW: padW, gap: gap,
     laneW: laneW, laneX: laneX, laneIndex: laneIndex,
     blockW: blockW, blockH: blockH, topY: topY, landCenterY: landCenterY,
-    pxPerBeat: pxPerBeat, floorTop: padY - clamp(H * 0.045, 10, 26),
+    pxPerBeat: pxPerBeat, floorTop: padY - clamp(H * 0.045, 10, 26), bottomMargin: bottomMargin,
     padFont: Math.min(padH * 0.46, padW * 0.52),
     blockFont: Math.min(blockH * 0.46, blockW * 0.44)
   };
@@ -1487,7 +1487,7 @@ function drawHUD(T, L, now){
   ctx.textAlign = 'right';
   ctx.fillStyle = T.inkSoft;
   ctx.globalAlpha = 0.66;
-  ctx.fillText('@ongijang', L.fieldX + L.innerW, H - clamp(H * 0.023, 7, 15));
+  ctx.fillText('@ongijang', L.fieldX + L.innerW, H - Math.max(10, L.bottomMargin * 0.30));
   ctx.globalAlpha = 1;
 
   // paused indicator
