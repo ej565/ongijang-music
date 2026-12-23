@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF6EA">
+<title>톡톡! 과일 · 온기장이 음악놀이</title>
+<meta name="description" content="온기장이(@ongijang)의 음악놀이 — 톡톡! 과일. C키 스윙 과일 동요 8곡과 함께하는 리듬 놀이. 설치 없이 브라우저에서 바로 즐겨요.">
+<meta property="og:title" content="톡톡! 과일 · 온기장이 음악놀이">
+<meta property="og:description" content="C키 스윙 과일 동요 8곡과 함께하는 리듬 놀이 — 설치 없이 브라우저에서 바로 즐겨요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ongijang.netlify.app/fruit-kit/">
+<meta property="og:image" content="https://ongijang.netlify.app/fruit/char_apple.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<style>
+:root {
+  --cream: #FFF9F1;
+  --peach: #FFE3C6;
+  --gold: #F0B958;
+  --ink: #3C2A20;
+  --ink-soft: #7B6454;
+  --card: #FFFDF9;
+  --line: #F1DFC9;
+  --shadow: 0 18px 44px rgba(146, 98, 52, 0.14);
+  --shadow-sm: 0 8px 22px rgba(146, 98, 52, 0.10);
+  --coral: #EE6A55;
+  --coral-d: #B5412E;
+  --coral-soft: #FFE4DC;
+  --orange: #F29A35;
+  --orange-d: #A85F12;
+  --orange-soft: #FFEBCF;
+  --berry: #E45683;
+  --berry-d: #A22654;
+  --berry-soft: #FFE0EA;
+  --grape: #8B67D8;
+  --grape-d: #57369F;
+  --grape-soft: #ECE4FF;
+  --gold-d: #8A5A10;
+  --gold-soft: #FFEFC6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  background:
+    radial-gradient(120% 62% at 10% -8%, #FFE1D5 0%, rgba(255, 225, 213, 0) 58%),
+    radial-gradient(110% 55% at 100% 2%, #FFEBCB 0%, rgba(255, 235, 203, 0) 60%),
+    radial-gradient(90% 46% at 50% 104%, #FFE4DE 0%, rgba(255, 228, 222, 0) 62%),
+    var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+img { max-width: 100%; }
+
+.wrap {
+  width: min(100% - 32px, 880px);
+  margin-inline: auto;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- header ---------- */
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(18px + env(safe-area-inset-top, 0px)) 0 4px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+  border-radius: 16px;
+}
+.brand:focus-visible,
+.ig-pill:focus-visible,
+.foot-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.brand-mark {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+  background: linear-gradient(145deg, #FF9A7A, #EE5E6B);
+  box-shadow: 0 6px 16px rgba(220, 90, 80, 0.30), inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-name {
+  font-weight: 900;
+  font-size: 19px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.brand-sub {
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.ig-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.82);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #8A4A2E;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+.ig-pill:hover { transform: translateY(-1px); }
+.ig-pill:active { transform: scale(0.97); }
+
+/* ---------- hero card ---------- */
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  max-width: 780px;
+  margin: 22px auto 0;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+
+.char-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 14px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, rgba(255, 226, 218, 0.95) 0%, rgba(255, 226, 218, 0) 70%),
+    radial-gradient(90% 120% at 100% 0%, rgba(236, 228, 255, 0.95) 0%, rgba(236, 228, 255, 0) 70%),
+    linear-gradient(135deg, #FFF1E6 0%, #FFF6EA 50%, #FFEFF0 100%);
+}
+
+.char-tile {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 16px rgba(146, 98, 52, 0.14);
+}
+.char-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.char-tile figcaption {
+  padding: 5px 4px 6px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.char-tile.t-apple figcaption { color: var(--coral-d); background: var(--coral-soft); }
+.char-tile.t-orange figcaption { color: var(--orange-d); background: var(--orange-soft); }
+.char-tile.t-berry figcaption { color: var(--berry-d); background: var(--berry-soft); }
+.char-tile.t-grape figcaption { color: var(--grape-d); background: var(--grape-soft); }
+
+.card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 18px 20px 22px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1.5px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #9A5A2A;
+}
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFB24E, #F0724A);
+  box-shadow: 0 0 0 2px rgba(240, 114, 74, 0.18);
+}
+
+.card-title {
+  margin: 2px 0 0;
+  font-weight: 900;
+  font-size: clamp(34px, 9vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.lede {
+  margin: 7px 0 0;
+  max-width: 34em;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+.chip-coral { color: var(--coral-d); background: var(--coral-soft); }
+.chip-orange { color: var(--orange-d); background: var(--orange-soft); }
+.chip-berry { color: var(--berry-d); background: var(--berry-soft); }
+.chip-gold { color: var(--gold-d); background: var(--gold-soft); }
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 19px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: var(--coral);
+  box-shadow: 0 5px 0 var(--coral-d), 0 10px 18px rgba(180, 74, 42, 0.25);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.card-cta:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--coral-d), 0 5px 10px rgba(180, 74, 42, 0.22);
+}
+
+.card-cta-pdf {
+  color: var(--gold-d);
+  background: #FFF6E4;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 5px 0 #EBC98E, 0 10px 16px rgba(180, 130, 52, 0.16);
+}
+.card-cta-pdf:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #EBC98E, 0 5px 10px rgba(180, 130, 52, 0.14);
+}
+
+.card-cta:focus-visible,
+.card-cta-pdf:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.card-note {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+/* ---------- notes ---------- */
+.notes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 253, 249, 0.78);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.note-ico {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+  background: linear-gradient(145deg, #FFEBC8, #FFD79E);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.note h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.note p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+/* ---------- footer ---------- */
+.site-foot {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1.5px dashed var(--line);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.site-foot p { margin: 0; }
+.foot-link {
+  font-weight: 800;
+  color: #8A4A2E;
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 74, 46, 0.35);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+/* ---------- wide screens ---------- */
+@media (min-width: 760px) {
+  .site-head { padding-top: 30px; }
+
+  .hero-card { flex-direction: row; align-items: stretch; margin-top: 32px; }
+
+  .char-strip {
+    flex: 0 0 320px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-content: center;
+    padding: 20px;
+  }
+  .char-tile figcaption { font-size: 13px; padding: 6px 4px 7px; }
+
+  .card-copy { flex: 1; justify-content: center; padding: 28px 32px 30px; }
+  .card-title { font-size: 54px; }
+  .lede { font-size: 17px; }
+
+  .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 350px) {
+  .brand-sub { font-size: 11px; }
+  .ig-pill { padding: 7px 10px; font-size: 11.5px; }
+  .char-strip { gap: 6px; padding: 10px; }
+  .char-tile figcaption { font-size: 11px; }
+  .card-copy { padding: 16px 16px 18px; }
+  .chip { font-size: 11.5px; padding: 4px 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="brand" href="./" aria-label="톡톡! 과일 안내 처음으로">
+      <span class="brand-mark" aria-hidden="true">🍓</span>
+      <span class="brand-text">
+        <span class="brand-name">온기장이</span>
+        <span class="brand-sub">음악놀이 · @ongijang</span>
+      </span>
+    </a>
+    <a class="ig-pill" href="https://www.instagram.com/ongijang/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero-card" aria-labelledby="pageTitle">
+      <div class="char-strip" aria-label="톡톡! 과일 친구들">
+        <figure class="char-tile t-apple">
+          <img src="../fruit/char_apple.jpg" alt="톡톡! 과일 사과 친구" width="512" height="512">
+          <figcaption>사과</figcaption>
+        </figure>
+        <figure class="char-tile t-orange">
+          <img src="../fruit/char_orange.jpg" alt="톡톡! 과일 오렌지 친구" width="512" height="512">
+          <figcaption>오렌지</figcaption>
+        </figure>
+        <figure class="char-tile t-berry">
+          <img src="../fruit/char_berry.jpg" alt="톡톡! 과일 딸기 친구" width="512" height="512">
+          <figcaption>딸기</figcaption>
+        </figure>
+        <figure class="char-tile t-grape">
+          <img src="../fruit/char_grape.jpg" alt="톡톡! 과일 포도 친구" width="512" height="512">
+          <figcaption>포도</figcaption>
+        </figure>
+      </div>
+
+      <div class="card-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>리듬 놀이 · 과일 편</p>
+        <h1 class="card-title" id="pageTitle">톡톡! 과일</h1>
+        <p class="lede">C키 스윙 과일 동요 8곡과 함께하는 리듬 놀이</p>
+
+        <ul class="chips" aria-label="톡톡! 과일 특징">
+          <li class="chip chip-coral">설치 ZERO</li>
+          <li class="chip chip-orange">C Major 스윙 8곡</li>
+          <li class="chip chip-berry">핸드벨·터치벨 연계</li>
+          <li class="chip chip-gold">A4 워크지 3쪽</li>
+        </ul>
+
+        <div class="card-actions">
+          <a class="card-cta" href="../fruit/">놀러 가기 <span aria-hidden="true">→</span></a>
+          <a class="card-cta card-cta-pdf" href="../fruit-worksheet.pdf" download="톡톡_과일_워크지.pdf">워크지 PDF 받기 <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="card-note">사과, 오렌지, 딸기, 포도 친구와 함께 동요에 맞춰 톡톡 달려요. 워크지 PDF는 A4 3쪽이에요. 프린트해서 놀이에 함께 써요.</p>
+      </div>
+    </section>
+
+    <section class="notes" aria-label="이용 안내">
+      <div class="note">
+        <span class="note-ico" aria-hidden="true">🍎</span>
+        <div>
+          <h3>설치 없이 바로</h3>
+          <p>링크를 열면 휴대폰·컴퓨터 브라우저에서 바로 시작돼요. 따로 설치할 것은 없어요.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="note-ico" aria-hidden="true">⭐</span>
+        <div>
+          <h3>최고 점수는 이 브라우저에</h3>
+          <p>최고 점수는 지금 쓰는 브라우저에만 조용히 저장돼요(localStorage). 다른 기기나 시크릿 창에는 남지 않아요.</p>
+        </div>
+      </div>
+      <div class="note">
+        <span class="note-ico" aria-hidden="true">🎧</span>
+        <div>
+          <h3>소리를 켜고 놀아요</h3>
+          <p>이어폰이나 스피커로 소리를 켜면 박자가 더 잘 들려요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p><a class="foot-link" href="https://www.instagram.com/ongijang/" target="_blank" rel="noopener noreferrer">Instagram @ongijang</a> · 온기장이 음악놀이</p>
+  </footer>
+</div>
+</body>
+</html>
