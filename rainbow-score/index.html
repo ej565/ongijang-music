@@ -1415,15 +1415,15 @@ function drawRunway(T, L, now){
   gl.addColorStop(0.62, dark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.30)');
   gl.addColorStop(0.76, 'rgba(255,255,255,0)');
   ctx.fillStyle = gl;
-  ctx.fillRect(leftTop, hz, rightTop - leftTop, bottomY - hz);
+  ctx.fillRect(leftBot - 4, hz, (rightBot - leftBot) + 8, bottomY - hz);
 
   // atmospheric haze at the far end of the track
-  var hazeH = ySpan * 0.30;
+  var hazeH = ySpan * 0.28;
   var hzg = ctx.createLinearGradient(0, hz, 0, hz + hazeH);
   hzg.addColorStop(0, T.haze);
   hzg.addColorStop(1, dark ? 'rgba(12,19,48,0)' : 'rgba(232,246,255,0)');
   ctx.fillStyle = hzg;
-  ctx.fillRect(leftTop, hz, rightTop - leftTop, hazeH);
+  ctx.fillRect(leftBot - 4, hz, (rightBot - leftBot) + 8, hazeH);
   ctx.restore();
 
   // runway rim
@@ -1443,7 +1443,7 @@ function drawRunway(T, L, now){
   ctx.save();
   ctx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
   var hb = ctx.createRadialGradient(cx, hz, 0, cx, hz, Math.max(60, runHalfB * m0 * 2.4));
-  hb.addColorStop(0, dark ? 'rgba(110,190,255,0.38)' : 'rgba(255,255,255,0.88)');
+  hb.addColorStop(0, dark ? 'rgba(110,190,255,0.28)' : 'rgba(255,255,255,0.80)');
   hb.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = hb;
   ctx.beginPath(); ctx.ellipse(cx, hz, Math.max(60, runHalfB * m0 * 2.4), H * 0.075, 0, 0, Math.PI * 2); ctx.fill();
