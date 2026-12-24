@@ -1304,7 +1304,7 @@ window.addEventListener('keydown', function(e){
   var isTyping = tag === 'textarea' || (tag === 'input' && el.type !== 'range' && el.type !== 'checkbox' && el.type !== 'radio' && el.type !== 'button') || (el && el.isContentEditable);
   if(isTyping) return;
   if(e.code === 'Space' || e.key === ' '){
-    if(tag === 'button' || tag === 'a') return; // let the focused button handle it
+    // Space always controls play/stop (buttons still work with Enter or click)
     e.preventDefault();
     if(e.repeat) return;
     togglePlay();
