@@ -215,7 +215,8 @@ body.record .toast{ display:none; }
 .rec-exit{ display:none; position:fixed; top:10px; right:10px; z-index:50; padding:7px 12px; border-radius:999px; border:2px solid var(--line); background:rgba(255,253,248,.92); font-size:12px; font-weight:800; color:var(--soft); cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.12); transition:opacity .35s ease; }
 body.record .rec-exit{ display:inline-flex; }
 body.record.rec-idle .rec-exit{ opacity:0; pointer-events:none; }
-body.record .app{ max-width:1040px; padding:8px 14px 16px; gap:10px; }
+body.record .app{ max-width:1040px; min-height:100vh; min-height:100dvh; padding:8px 14px 16px; gap:10px; justify-content:center; }
+body.record .slot.selected{ box-shadow:0 3px 0 rgba(75,68,62,.22), 0 7px 16px rgba(75,68,62,.08); }
 body.record .panel{ padding:10px 12px; }
 body.record .board{ gap:8px; }
 body.record .transport-panel{ background:transparent; border:0; box-shadow:none; padding:0; }
@@ -256,7 +257,7 @@ body.record .slot-pie{ max-width:104px; }
   .f-emoji{ font-size:15px; }
   .f-word{ font-size:12.5px; }
   .transport-row{ gap:8px; }
-  .play-btn{ height:50px; font-size:18px; min-width:118px; padding:0 18px; }
+  .play-btn{ height:52px; font-size:19px; min-width:118px; padding:0 18px; flex:1 1 100%; }
   .bpm-box{ padding:5px 6px; gap:5px; flex:1 1 auto; justify-content:center; }
   .bpm-range{ flex:1 1 70px; width:auto; min-width:60px; }
   .play-status{ display:none; }
@@ -274,7 +275,7 @@ body.record .slot-pie{ max-width:104px; }
   body.record .food{ padding:9px 3px 7px; }
   body.record .f-pie{ width:60%; max-width:48px; }
   body.record .f-word{ font-size:13px; }
-  body.record .play-btn{ height:54px; }
+  body.record .play-btn{ height:54px; flex:0 1 auto; width:min(340px, 100%); }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -303,7 +304,7 @@ body.record .slot-pie{ max-width:104px; }
 
   <section class="hero edit-only">
     <h1>🍕 음식 피자 리듬 <span class="hl">톡!</span></h1>
-    <p class="sub">좋아하는 음식을 박자에 맞춰 누르면 그 리듬이 바로 들려요. 피자 조각을 보며 박자를 나눠 봐요!</p>
+    <p class="sub">좋아하는 음식을 누르면 그 리듬이 바로 들려요. 피자 조각으로 박자를 나눠 봐요!</p>
   </section>
 
   <header class="rec-head">
@@ -561,7 +562,7 @@ function noteSvg(pat){
     for(i=0;i<xs.length;i++) stem(cx+xs[i], beamTop);
     sp = span(xs); beam(sp[0], sp[1], beamTop);
     for(i=0;i<xs.length;i++) notehead(cx+xs[i]);
-    s.push('<text x="'+f((sp[0]+sp[1])/2)+'" y="'+f(beamTop-0.022*nh)+'" font-family="Georgia, Times New Roman, serif" font-size="'+f(0.36*nh)+'" font-style="italic" font-weight="700" text-anchor="middle">3</text>');
+    s.push('<text x="'+f((sp[0]+sp[1])/2)+'" y="'+f(beamTop-0.022*nh)+'" font-family="Georgia, Times New Roman, serif" font-size="'+f(0.36*nh)+'" font-style="italic" font-weight="700" text-anchor="middle" aria-hidden="true">3</text>');
   } else if(pat === 'DOT' || pat === 'RDOT'){
     xs = [-0.21*nw, 0.21*nw];
     for(i=0;i<xs.length;i++) stem(cx+xs[i], beamTop);
