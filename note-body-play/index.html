@@ -388,7 +388,7 @@ body:not([data-arview="bg"]):not([data-arview="hidden"]) .cam-mini{ display:none
 .h-island{ position:absolute; height:auto; filter:drop-shadow(0 10px 12px rgba(14,70,140,.22)); animation:islandBob 6.4s ease-in-out infinite alternate; }
 @keyframes islandBob{ from{ transform:translateY(-6px); } to{ transform:translateY(9px); } }
 
-.gate{ position:absolute; left:10%; right:10%; top:23%; height:23.5%; z-index:5; --gold:#FFD23F; }
+.gate{ position:absolute; left:10%; right:10%; top:24.5%; height:23.5%; z-index:5; --gold:#FFD23F; }
 .gate-glow{ position:absolute; left:6%; right:6%; top:-8%; bottom:-6%; border-radius:40px; filter:blur(18px); opacity:.55;
   background:radial-gradient(ellipse at 50% 40%, rgba(255,232,130,.75) 0%, rgba(255,214,90,.28) 42%, rgba(255,214,90,0) 74%); transition:opacity .2s; }
 .gate-arch{ position:absolute; left:0; right:0; top:-22%; height:58%; width:100%; }
@@ -404,10 +404,11 @@ body:not([data-arview="bg"]):not([data-arview="hidden"]) .cam-mini{ display:none
 .gate-spark{ position:absolute; width:2.2cqmin; height:2.2cqmin; animation:twinkle 2.2s ease-in-out infinite; }
 .gate-spark svg{ width:100%; height:100%; }
 .gate-ribbon{ position:absolute; left:6%; right:6%; bottom:-4%; height:8px; border-radius:999px; background:var(--rb); box-shadow:0 3px 0 rgba(160,90,0,.22), inset 0 1px 0 rgba(255,255,255,.7); opacity:.95; }
-.gate-label{ position:absolute; left:50%; top:-16%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:6px; padding:4px 18px 5px; border-radius:999px;
+.gate-label{ position:absolute; left:50%; top:-30%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:6px; padding:4px 18px 5px; border-radius:999px;
   background:#fff; color:#1C5D96; font-family:var(--font-display); font-size:clamp(13px, 2.3cqmin, 20px); white-space:nowrap;
   box-shadow:0 4px 0 rgba(160,90,0,.22), 0 8px 16px rgba(20,80,150,.2); }
 .gate-label .ico{ width:1.1em; height:1.1em; }
+body.banner-on .gate-label{ opacity:0; }
 .gate.live .gate-body{ background:linear-gradient(180deg, rgba(255,246,200,.46) 0%, rgba(255,255,255,.26) 60%, rgba(255,255,255,.4) 100%); box-shadow: inset 0 0 46px rgba(255,244,190,.75), inset 0 -14px 22px rgba(255,255,255,.36); border-color:#fff; }
 .gate.live .gate-glow{ opacity:.8; }
 .gate.now .gate-body{ border-style:solid; border-color:#FFD43B; background:linear-gradient(180deg, rgba(255,232,130,.58) 0%, rgba(255,252,232,.5) 100%);
@@ -458,7 +459,7 @@ body:not([data-arview="bg"]):not([data-arview="hidden"]) .cam-mini{ display:none
 .hurrah-btn.nudge{ animation:btnNudge .3s ease; }
 @keyframes btnNudge{ 25%{ transform:translateX(-53%); } 75%{ transform:translateX(-47%); } }
 
-.praise{ position:absolute; left:50%; top:33%; z-index:14; transform:translate(-50%,-50%) scale(.4); font-family:var(--font-display); font-size:clamp(42px, 9.5cqmin, 98px); line-height:1; color:#fff; white-space:nowrap; opacity:0; pointer-events:none;
+.praise{ position:absolute; left:50%; top:35%; z-index:14; transform:translate(-50%,-50%) scale(.4); font-family:var(--font-display); font-size:clamp(42px, 9.5cqmin, 98px); line-height:1; color:#fff; white-space:nowrap; opacity:0; pointer-events:none;
   --pc:#FF8A3D; text-shadow: 0 5px 0 var(--pc), 5px 0 0 var(--pc), -5px 0 0 var(--pc), 0 -5px 0 var(--pc), 4px 4px 0 var(--pc), -4px 4px 0 var(--pc), 4px -4px 0 var(--pc), -4px -4px 0 var(--pc), 0 14px 24px rgba(10,50,110,.3); }
 .praise.go{ animation:praisePop 1.15s cubic-bezier(.2,1.5,.4,1) forwards; }
 @keyframes praisePop{ 0%{ opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(-10deg); } 18%{ opacity:1; transform:translate(-50%,-50%) scale(1.22) rotate(4deg); } 30%{ transform:translate(-50%,-50%) scale(1) rotate(-3deg); } 80%{ opacity:1; transform:translate(-50%,-56%) scale(1) rotate(0); } 100%{ opacity:0; transform:translate(-50%,-78%) scale(.94); } }
@@ -466,7 +467,7 @@ body:not([data-arview="bg"]):not([data-arview="hidden"]) .cam-mini{ display:none
   --sh:#FF7A3D; text-shadow: 0 4px 0 var(--sh), 4px 0 0 var(--sh), -4px 0 0 var(--sh), 0 -4px 0 var(--sh), 0 10px 16px rgba(10,50,110,.28); }
 .shout.go{ animation:shoutPop .72s cubic-bezier(.2,1.5,.4,1) forwards; }
 @keyframes shoutPop{ 0%{ opacity:0; transform:translate(-50%,10px) scale(.3) rotate(-8deg); } 25%{ opacity:1; transform:translate(-50%,-8px) scale(1.2) rotate(4deg); } 45%{ transform:translate(-50%,-4px) scale(1) rotate(-2deg); } 80%{ opacity:1; } 100%{ opacity:0; transform:translate(-50%,-26px) scale(.94); } }
-.float-msg{ position:absolute; left:50%; top:39%; bottom:auto; transform:translateX(-50%) translateY(6px); z-index:13; padding:6px 18px 7px; border-radius:999px;
+.float-msg{ position:absolute; left:50%; top:41%; bottom:auto; transform:translateX(-50%) translateY(6px); z-index:13; padding:6px 18px 7px; border-radius:999px;
   background:rgba(255,255,255,.97); font-family:var(--font-display); font-size:clamp(15px, 3cqmin, 23px); color:var(--ink); white-space:nowrap;
   box-shadow:0 5px 0 rgba(20,90,160,.18), 0 10px 20px rgba(20,90,160,.22); opacity:0; pointer-events:none; }
 .float-msg.show{ animation:msgUp 1.15s ease forwards; }
@@ -630,14 +631,14 @@ body.record .rec-mark{ display:block; position:absolute; left:16px; bottom:max(1
   .h-cloud1{ width:32cqmin; } .h-cloud2{ width:22cqmin; } .h-cloud3{ width:24cqmin; top:48%; } .h-cloud4{ display:none; }
   .gate{ left:5%; right:5%; top:24.5%; height:21%; }
   .gate-pillar{ width:12px; top:26%; }
-  .gate-label{ font-size:13px; padding:3px 13px 4px; top:-14%; }
+  .gate-label{ font-size:13px; padding:3px 13px 4px; top:-34%; }
   .float-bubble .note-bubble{ --bs: clamp(54px, 14cqmin, 92px); }
   .h-platform{ width:clamp(220px, 68cqmin, 380px); bottom:15%; }
   .sunny-wrap{ bottom:20%; width:clamp(108px, 29cqmin, 170px); }
   .hurrah-btn{ bottom:6.2%; height:52px; font-size:24px; min-width:min(64%, 280px); }
-  .praise{ top:33%; }
+  .praise{ top:35%; }
   .shout{ bottom:37%; }
-  .float-msg{ top:39%; }
+  .float-msg{ top:41%; }
 
   .y-fence{ bottom:24%; height:11%; }
   .y-blanket{ width:42%; height:13%; left:-8%; bottom:-6%; }
@@ -2889,10 +2890,11 @@ function updateHint(){
 function showBanner(text, ms){
   bannerText.textContent = text;
   bannerEl.hidden = false;
+  document.body.classList.add('banner-on');
   clearTimeout(bannerTimer);
-  if(ms) bannerTimer = setTimeout(() => { bannerEl.hidden = true; }, ms);
+  if(ms) bannerTimer = setTimeout(() => { bannerEl.hidden = true; document.body.classList.remove('banner-on'); }, ms);
 }
-function hideBanner(){ clearTimeout(bannerTimer); bannerEl.hidden = true; }
+function hideBanner(){ clearTimeout(bannerTimer); bannerEl.hidden = true; document.body.classList.remove('banner-on'); }
 
 /* ---------- AR view + tracker UI ---------- */
 const AR_VIEWS = ['pip', 'bg', 'hidden'];
@@ -2994,7 +2996,7 @@ function beginGame(gameId){
   state.running = true;
   state.total = state.setSize === 3 ? 5 : state.setSize;
   completeEl.hidden = true;
-  bannerEl.hidden = true;
+  hideBanner();
   showScene(state.game);
   showScreen('play');
   updateStars(false);
@@ -3110,7 +3112,7 @@ function toMenu(){
   camWorking = false;
   if(state.record) toggleRecord(false);
   completeEl.hidden = true;
-  bannerEl.hidden = true;
+  hideBanner();
   showScreen('menu');
   syncMenu();
 }
@@ -3120,7 +3122,7 @@ function toggleRecord(on){
   document.body.classList.toggle('record', state.record);
   recordBtn.setAttribute('aria-pressed', state.record ? 'true' : 'false');
   recExit.hidden = !state.record;
-  if(state.record) bannerEl.hidden = true;
+  if(state.record) hideBanner();
   try{ recExit.blur(); }catch(e){}
 }
 
