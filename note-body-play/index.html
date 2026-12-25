@@ -342,15 +342,15 @@ button:focus-visible{ outline:4px solid #FFD43B; outline-offset:3px; }
 .scene.yum .hill.h2{ right:-10%; width:52%; height:26%; background: linear-gradient(180deg,#6FE39F,#2FBA6C); }
 .flower{ position:absolute; width:2.2cqmin; height:2.2cqmin; border-radius:50%; z-index:2;
   background: radial-gradient(circle at 40% 35%, #fff 0%, #FFE27A 70%); box-shadow: 0 0 0 calc(.55cqmin) #FFB4C6; }
-.yum{ position:absolute; bottom:8.5%; left:50%; width:clamp(88px, 26cqmin, 180px); transform:translateX(-50%); z-index:6; will-change:left; }
+.yum-mascot{ position:absolute; bottom:8.5%; left:50%; width:clamp(88px, 26cqmin, 180px); transform:translateX(-50%); z-index:6; will-change:left; }
 .yum-svg{ display:block; width:100%; height:auto; filter: drop-shadow(0 10px 10px rgba(8,70,60,.28)); animation: yumIdle 2.4s ease-in-out infinite; transform-origin:50% 92%; }
 @keyframes yumIdle{ 50%{ transform:scale(1.03, .97); } }
-.yum .eyes-happy{ display:none; }
-.yum.chew .eyes-open{ display:none; }
-.yum.chew .eyes-happy{ display:block; }
-.yum.chew .yum-svg{ animation: yumChew .56s ease; }
+.yum-mascot .eyes-happy{ display:none; }
+.yum-mascot.chew .eyes-open{ display:none; }
+.yum-mascot.chew .eyes-happy{ display:block; }
+.yum-mascot.chew .yum-svg{ animation: yumChew .56s ease; }
 @keyframes yumChew{ 0%{ transform:scale(1,1); } 25%{ transform:scale(1.12,.86); } 50%{ transform:scale(.92,1.1); } 75%{ transform:scale(1.06,.94); } 100%{ transform:scale(1,1); } }
-.yum.spit .yum-svg{ animation: yumSpit .5s ease; }
+.yum-mascot.spit .yum-svg{ animation: yumSpit .5s ease; }
 @keyframes yumSpit{ 0%{ transform:scale(1); } 25%{ transform:scale(1.1,.9) rotate(-5deg); } 50%{ transform:scale(.94,1.08) rotate(4deg); } 75%{ transform:scale(1.04,.96); } 100%{ transform:scale(1); } }
 .yum-tag{ position:absolute; left:50%; top:100%; transform:translateX(-50%); margin-top:-4px; padding:1px 12px 2px; border-radius:999px;
   background: rgba(255,255,255,.94); font-family:var(--font-display); font-size:clamp(11px, 1.9cqmin, 15px); color:#1E7A4C; white-space:nowrap;
@@ -658,7 +658,7 @@ body.record .rec-mark{ display:block; position:absolute; left:16px; bottom:max(1
           <span class="flower" style="left:92%; bottom:26%;"></span>
         </div>
         <div class="bubble-layer" id="yumLayer"></div>
-        <div class="yum" id="yum">
+        <div class="yum-mascot" id="yum">
           <svg class="yum-svg" viewBox="0 0 160 150" aria-hidden="true">
             <defs>
               <radialGradient id="yumBody" cx="36%" cy="24%" r="88%">
