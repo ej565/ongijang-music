@@ -194,6 +194,9 @@ svg text{user-select:none}
   content:"";position:absolute;left:-4px;top:-8px;width:0;height:0;
   border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--blue);
 }
+.playhead-g{pointer-events:none;will-change:transform;filter:drop-shadow(0 0 4px rgba(29,155,240,.6))}
+.playhead-g rect,.playhead-g polygon{fill:var(--blue)}
+.playhead-g .ph-soft{fill:rgba(29,155,240,.16)}
 .score-foot{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted)}
 .score-foot .legend{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
 .lg-dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid rgba(15,23,42,.15)}
@@ -816,6 +819,8 @@ function buildRow(prep, o){
   } else {
     parts.push('<line x1="' + ex + '" y1="' + (lineTop - 4) + '" x2="' + ex + '" y2="' + (lineBot + 4) + '" stroke="#334155" stroke-width="1.6"/>');
   }
+  /* playhead slot (drawn underneath notes so it slides behind them) */
+  if(o.playhead) parts.push('<!--__PLAYHEAD__-->');
 
   /* notes in this row */
   var info = [];
@@ -1159,13 +1164,15 @@ function renderScore(){
   var beatW = computeBeatW(Wc);
   var row = buildRow(prep, {
     beatW: beatW, staffTop: 56, height: 196, startBeat: 0, endBeat: prep.totalBeats,
-    lead: LEAD, pad: PAD, isFirstRow: true, isLastRow: true, labelMode: state.labelMode, interactive: true,
+    lead: LEAD, pad: PAD, isFirstRow: true, isLastRow: true, showTimeSig: true, playhead: true,
+    labelMode: state.labelMode, interactive: true,
     ariaLabel: currentSong().title + ' 색깔 악보'
   });
   state.geom = { beatW: beatW, lead: LEAD, pad: PAD, staffTop: 56 };
   els.scoreInner.style.width = row.width + 'px';
   els.scoreInner.style.height = row.height + 'px';
-  els.scoreInner.innerHTML = row.svg + '<div class="playhead" id="playhead" aria-hidden="true"></div>';
+  var phHtml = '<g class="playhead-g" id="playhead" aria-hidden="true"><polygon points="-6,44 6,44 0,53"/><rect x="-2" y="44" width="4" height="112" rx="2"/></g>';
+  els.scoreInner.innerHTML = row.svg.replace('<!--__PLAYHEAD__-->', phHtml);
   noteEls = $$('.note', els.scoreInner);
   phEl = $('#playhead', els.scoreInner);
   reapplyHighlights();
@@ -1247,7 +1254,7 @@ function buildPrintSheet(){
     var isFirst = m0 === 0, isLast = endM === mcount;
     var row = buildRow(pr, {
       beatW: beatW, staffTop: 38, height: 168, startBeat: startBeat, endBeat: endBeat,
-      lead: LEAD, pad: PAD, isFirstRow: isFirst, isLastRow: isLast, labelMode: state.labelMode,
+      lead: LEAD, pad: PAD, isFirstRow: isFirst, isLastRow: isLast, showTimeSig: isFirst, labelMode: state.labelMode,
       width: 1120
     });
     rows.push(row.svg);
