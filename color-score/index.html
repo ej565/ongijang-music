@@ -1509,7 +1509,7 @@ function onBellTap(p){
       if(noteEls[target.i]) pulseClass(noteEls[target.i], 'nudge', 620);
       if(bellEls[target.p]) pulseClass(bellEls[target.p], 'hintpop', 620);
       if(bellEls[p]) pulseClass(bellEls[p], 'soft-nudge', 420);
-      setStatus('hint', '<span>그 벨은 ' + esc(lbl) + '였어요. 이번 음은 </span>' + dotHtml(target.p) + '<span>' + esc(tl) + ' 벨이에요.</span>');
+      setStatus('hint', '<span>그 벨은 ' + esc(lbl) + (lbl === '솔' ? '이었어요' : '였어요') + '. 이번 음은 </span>' + dotHtml(target.p) + '<span>' + esc(tl) + ' 벨이에요.</span>');
     }
     return;
   }
@@ -1592,6 +1592,9 @@ function setSong(id){
   stopTimers();
   state.playing = false;
   state.currentId = id;
+  if(id !== 'custom' && location.hash.indexOf('#song=') === 0){
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
   var s = currentSong();
   state.bpm = s.bpm;
   state.beat = 0;
@@ -1936,6 +1939,10 @@ function bindEvents(){
     updateBellLabels();
     renderScore();
     buildPrintSheet();
+    if(state.mode === 'follow' && state.playing && !state.followDone){
+      var tn = prep().notes[state.followIndex];
+      if(tn) setStatus('info', targetStatusHtml(tn.p));
+    }
   });
   els.bpmMinus.addEventListener('click', function(){ setBpm(state.bpm - 5); });
   els.bpmPlus.addEventListener('click', function(){ setBpm(state.bpm + 5); });
