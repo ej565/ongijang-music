@@ -781,8 +781,26 @@ function buildRow(prep, o){
   var beats = endBeat - startBeat;
   var W = o.width || Math.ceil(lead + beats * beatW + 12);
   var H = o.height;
-  function X(b){ return lead + pad + (b - startBeat) * beatW; }
   function barX(b){ return lead + (b - startBeat) * beatW; }
+  var measuresList = prep.measures;
+  function X(beat){
+    if(beat <= startBeat + 1e-9) return barX(startBeat) + pad;
+    var mm = null;
+    for(var xi = 0; xi < measuresList.length; xi++){
+      var cm = measuresList[xi];
+      if(beat >= cm.start - 1e-9 && beat < cm.end - 1e-9){ mm = cm; break; }
+    }
+    if(!mm){
+      var last = null;
+      for(var xj = 0; xj < measuresList.length; xj++){ if(measuresList[xj].end <= endBeat + 1e-9) last = measuresList[xj]; }
+      if(!last) return barX(endBeat);
+      var lspan = last.end - last.start;
+      return barX(last.start) + pad + (lspan * beatW - 2 * pad);
+    }
+    var mb = mm.end - mm.start;
+    var k = (mb * beatW - 2 * pad) / mb;
+    return barX(mm.start) + pad + (beat - mm.start) * k;
+  }
   function yOf(p){ return staffTop + 60 - 6 * p; }
   var lineTop = staffTop, lineBot = staffTop + 48;
   var parts = [];
@@ -879,7 +897,7 @@ function buildRow(prep, o){
     var r, sw, fs;
     if(it.isWhole){ r = 14.5; sw = 7; fs = 12; }
     else if(it.isHalf){ r = 13; sw = 6; fs = 11; }
-    else if(it.isEighth){ r = 10.5; sw = 0; fs = 11.5; }
+    else if(it.isEighth){ r = 10; sw = 0; fs = 11; }
     else { r = 12; sw = 0; fs = 13; }
     if(it.solid){
       head.push('<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + col + '"/>');
@@ -1153,8 +1171,7 @@ function targetStatusHtml(p){
 function computeBeatW(vpW){
   if(vpW >= 980) return 68;
   if(vpW >= 760) return 60;
-  if(vpW >= 540) return 56;
-  return 54;
+  return 58;
 }
 function renderScore(){
   var prep = state.prep || prepSong(currentSong());
@@ -1212,15 +1229,54 @@ function noteAtBeat(b){
   }
   return found;
 }
-function updatePlayhead(smooth){
+function measureSpanX(b){
+  var g = state.geom; if(!g) return 0;
+  var pr = prep(); var total = pr.totalBeats;
+  if(b <= 0) return g.lead + g.pad;
+  if(b >= total - 1e-9) return g.lead + total * g.beatW - g.pad;
+  var ms = pr.measures; var mm = null;
+  for(var i = 0; i < ms.length; i++){
+    if(b >= ms[i].start - 1e-9 && b < ms[i].end - 1e-9){ mm = ms[i]; break; }
+  }
+  if(!mm) mm = ms[ms.length - 1];
+  var mb = mm.end - mm.start;
+  var k = (mb * g.beatW - 2 * g.pad) / mb;
+  return g.lead + mm.start * g.beatW + g.pad + (b - mm.start) * k;
+}
+function sweepBeatX(b){
+  var g = state.geom; if(!g) return 0;
+  var pr = prep(); var total = pr.totalBeats;
+  if(b <= 0) return g.lead + g.pad;
+  var S = 0.12;
+  var ms = pr.measures;
+  var B = null;
+  for(var i = 1; i < ms.length; i++){
+    if(Math.abs(b - ms[i].start) < S){ B = ms[i].start; break; }
+  }
+  if(Math.abs(b - total) < S) B = total;
+  if(B == null) return measureSpanX(b);
+  var xL = measureSpanX(B - 1e-6);
+  var xR = (Math.abs(B - total) < 1e-9) ? (g.lead + total * g.beatW) : measureSpanX(B + 1e-6);
+  var t = clamp((b - (B - S)) / (2 * S), 0, 1);
+  t = t * t * (3 - 2 * t);
+  return xL + (xR - xL) * t;
+}
+function updatePlayhead(smooth, sweep){
   if(!phEl || !state.geom) return;
-  var b = clamp(state.beat, 0, prep().totalBeats);
-  var x = state.geom.lead + state.geom.pad + b * state.geom.beatW;
+  var pr = prep();
+  var b = clamp(state.beat, 0, pr.totalBeats);
+  var x;
+  if(sweep){
+    x = sweepBeatX(b);
+  } else {
+    x = measureSpanX(b);
+    if(b >= pr.totalBeats - 1e-9) x = state.geom.lead + pr.totalBeats * state.geom.beatW;
+  }
   phEl.style.transition = smooth ? 'transform .22s ease' : 'none';
   phEl.style.transform = 'translateX(' + x + 'px)';
 }
 function beatToX(b){
-  return state.geom.lead + state.geom.pad + b * state.geom.beatW;
+  return measureSpanX(clamp(b, 0, prep().totalBeats));
 }
 function scrollTargetFor(b){
   var vp = els.scoreViewport;
@@ -1398,14 +1454,14 @@ function autoTick(ts){
   if(next >= total){
     processAutoEvents(prev, total + 1e-6);
     state.beat = total;
-    updatePlayhead(false);
+    updatePlayhead(false, false);
     scrollToBeatNow(total);
     finishAuto();
     return;
   }
   processAutoEvents(prev, next);
   state.beat = next;
-  updatePlayhead(false);
+  updatePlayhead(false, true);
   els.scoreViewport.scrollLeft += (scrollTargetFor(next) - els.scoreViewport.scrollLeft) * 0.14;
   state.raf = requestAnimationFrame(autoTick);
 }
