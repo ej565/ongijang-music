@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F3F8F5">
+<title>온기 마트 리듬 계산대 — 온기장이 음악놀이 (@ongijang)</title>
+<meta name="description" content="마트 계산대에서 박자에 맞춰 띡! 음표 물건을 담는 특수교육·유아 음악 놀이. 설치 없이 브라우저에서 바로 (@ongijang · 온기장이)">
+<meta property="og:title" content="온기 마트 리듬 계산대 — 온기장이 음악놀이">
+<meta property="og:description" content="박자에 맞춰 띡! 하고 계산하고, 들리는 음표랑 같은 물건을 골라 담아요. (@ongijang · 온기장이)">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='22' cy='24' r='14' fill='%23D9A06D'/%3E%3Ccircle cx='78' cy='24' r='14' fill='%23D9A06D'/%3E%3Ccircle cx='50' cy='54' r='38' fill='%23D9A06D'/%3E%3Cellipse cx='50' cy='65' rx='20' ry='15' fill='%23FFF3E0'/%3E%3Cellipse cx='50' cy='59' rx='6' ry='4.5' fill='%233B2A20'/%3E%3Ccircle cx='36' cy='48' r='4.5' fill='%233B2A20'/%3E%3Ccircle cx='64' cy='48' r='4.5' fill='%233B2A20'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;800;900&display=swap">
+<style>
+:root{
+  --ink:#1E293B; --ink-soft:#475569; --muted:#64748B; --faint:#94A3B8;
+  --bg1:#F3F8F5; --bg2:#E4EFE8;
+  --card:#FFFFFF; --line:#D7E4DC; --line-strong:#B9CEC3;
+  --wood1:#EED7B8; --wood2:#DEC098; --wood-line:#CDA97C;
+  --coral:#FF4B5C; --coral-d:#C61C33;
+  --gold:#FFD43B; --gold-d:#C99400;
+  --ok:#1FA75D;
+  --shadow: 0 8px 22px rgba(30,41,59,.09);
+  --font-display:'Jua','Noto Sans KR','Apple SD Gothic Neo',sans-serif;
+  --font-body:'Noto Sans KR','Jua',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; height:100%; }
+html,body{ margin:0; padding:0; height:100%; }
+body{
+  font-family:var(--font-body); font-weight:500; color:var(--ink); line-height:1.35; letter-spacing:-.01em;
+  background: linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+  overflow:hidden; overscroll-behavior:none; -webkit-font-smoothing:antialiased; touch-action:manipulation;
+}
+button{ font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
+button:focus-visible{ outline:3px solid #2563EB; outline-offset:2px; }
+svg{ display:block; }
+p{ margin:0; }
+
+/* ---------- app shell ---------- */
+.app{ height:100vh; height:100dvh; display:flex; flex-direction:column; }
+.topbar{ flex:0 0 auto; display:flex; align-items:center; gap:10px; padding: 8px clamp(10px, 2vw, 18px); min-height:50px; }
+.tb-left{ display:flex; align-items:center; gap:8px; min-width:0; }
+.tb-title{ flex:1; text-align:center; font-family:var(--font-display); font-weight:400; font-size:17px; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tb-right{ display:flex; align-items:center; gap:6px; margin-left:auto; }
+.brand-pill{ display:inline-flex; align-items:center; padding:6px 13px; border-radius:999px; background:rgba(255,255,255,.85); border:2px solid var(--line); font-size:13px; font-weight:800; color:var(--ink-soft); white-space:nowrap; }
+.tb-btn{ display:inline-flex; align-items:center; justify-content:center; padding:7px 14px; border-radius:999px; border:2px solid var(--line-strong); background:#fff; font-size:13.5px; font-weight:800; color:var(--ink); cursor:pointer; box-shadow:0 2px 0 rgba(30,41,59,.08); white-space:nowrap; line-height:1.2; transition: transform .06s ease, background .12s ease; }
+.tb-btn:active{ transform:translateY(2px); box-shadow:none; }
+.tb-btn.rec-btn{ color:#B3162C; border-color:#F3C3C9; background:#FFF6F7; }
+.tb-btn.off{ color:var(--muted); background:#F1F5F4; }
+.tb-stat{ display:inline-flex; align-items:center; gap:4px; padding:6px 12px; border-radius:999px; background:#fff; border:2px solid var(--line); font-size:14px; font-weight:900; color:var(--ink); white-space:nowrap; }
+.tb-stat .star-ic{ width:17px; height:17px; }
+.tb-stat.progress{ background:#1E293B; color:#fff; border-color:#1E293B; letter-spacing:.02em; }
+
+main{ flex:1; min-height:0; position:relative; }
+.screen{ position:absolute; inset:0; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
+
+/* ---------- shared pieces ---------- */
+.mascot-badge{ display:flex; align-items:center; justify-content:center; border-radius:50%; background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #EAF5EE 70%, #DCEBE2 100%); box-shadow: inset 0 0 0 3px #fff, 0 8px 20px rgba(30,41,59,.10), 0 0 0 2px #CBE0D4; overflow:hidden; flex:0 0 auto; }
+.mascot-badge svg{ width:88%; height:88%; }
+.star-ic{ display:inline-block; }
+
+.note-pill{ position:relative; display:inline-flex; align-items:center; justify-content:center; background:var(--nc); color:#fff; font-family:var(--font-display); font-weight:400; font-size:18px; line-height:1; padding:4px 12px; border-radius:999px; border:2px solid rgba(30,41,59,.24); box-shadow: inset 0 -2px 0 rgba(0,0,0,.13), inset 0 2px 0 rgba(255,255,255,.22); vertical-align:middle; flex:0 0 auto; }
+.note-pill .np-in{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; line-height:1; }
+.note-pill .np-txt{ display:block; }
+.note-pill:not(.dark) .np-txt{ -webkit-text-stroke: 0.14em #1E293B; paint-order: stroke fill; text-shadow: 0 1px 0 rgba(30,41,59,.32); }
+.note-pill.dark{ color:#1E293B; }
+.note-pill.dark .np-txt{ text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.note-pill .high-dot{ width:0.3em; height:0.3em; min-width:5px; min-height:5px; border-radius:50%; background:#fff; box-shadow: 0 0 0 1.5px rgba(30,41,59,.65); display:block; flex:0 0 auto; }
+.note-pill.col-only{ width:1.9em; height:1.9em; padding:0; }
+.note-pill.col-only .np-in{ width:100%; height:100%; position:relative; }
+.note-pill.col-only .high-dot{ position:absolute; top:10%; left:50%; transform:translateX(-50%); box-shadow:0 0 0 1.5px rgba(30,41,59,.65), 0 0 0 3px rgba(255,255,255,.55); }
+.note-pill.pulse{ animation:pillPulse .6s ease; }
+@keyframes pillPulse{ 0%{ transform:scale(1); } 40%{ transform:scale(1.16); } 100%{ transform:scale(1); } }
+
+.grocery{ position:relative; display:inline-block; flex:0 0 auto; line-height:0; }
+.grocery .g-svg{ display:block; width:100%; height:100%; overflow:visible; }
+.g-tag{ position:absolute; right:-3%; bottom:5%; width:32%; height:24%; min-width:22px; min-height:15px; max-width:44px; max-height:26px; background:#fff; border:2px solid var(--nc); border-radius:6px; box-shadow:0 2px 4px rgba(30,41,59,.16); display:flex; align-items:flex-end; justify-content:center; gap:7%; padding:16% 12% 14%; overflow:hidden; }
+.g-tag::before{ content:""; position:absolute; left:0; right:0; top:0; height:24%; background:linear-gradient(90deg,#FF4B5C 0 15%,#FF8A3D 15% 30%,#FFD43B 30% 46%,#3DDC84 46% 61%,#2FB8FF 61% 76%,#4C6EF5 76% 88%,#9B5DE5 88% 100%); }
+.g-tag i{ display:block; width:9%; height:74%; background:var(--nc); border-radius:1px; }
+.g-tag i:nth-child(2){ width:14%; }
+.g-tag i:nth-child(4){ width:13%; }
+
+/* ---------- MENU ---------- */
+#screen-menu{ align-items:center; justify-content:center; }
+.menu-wrap{ width:min(1100px, 100%); padding: 2px clamp(12px, 2.4vw, 22px) 12px; display:flex; flex-direction:column; gap: clamp(8px, 1.7vh, 16px); }
+.menu-hero{ display:flex; align-items:center; justify-content:center; gap: clamp(12px, 2.4vw, 26px); }
+.hero-badge{ width: clamp(88px, 17vh, 128px); height: clamp(88px, 17vh, 128px); }
+.hero-text{ min-width:0; }
+.hero-text h1{ margin:0; font-family:var(--font-display); font-weight:400; font-size: clamp(34px, 4.4vw, 56px); line-height:1.06; letter-spacing:-.02em; color:var(--ink); word-break:keep-all; }
+.hero-text .sub{ margin-top: 6px; font-size: clamp(13px, 1.45vw, 17px); font-weight:700; color:var(--ink-soft); word-break:keep-all; }
+
+.mode-cards{ display:grid; grid-template-columns:1fr 1fr; gap: clamp(10px, 1.5vw, 18px); }
+.mode-card{ position:relative; display:flex; align-items:center; gap: clamp(10px, 1.4vw, 18px); text-align:left; padding: clamp(10px, 1.5vh, 15px) clamp(14px, 1.8vw, 22px); background:var(--card); border:3px solid var(--line); border-radius:26px; cursor:pointer; box-shadow:var(--shadow); transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; min-width:0; }
+.mode-card:hover{ transform:translateY(-2px); }
+.mode-card[aria-pressed="true"]{ border-color:var(--ink); box-shadow: 0 0 0 4px rgba(255,212,59,.6), 0 10px 24px rgba(30,41,59,.12); }
+.mc-ic{ flex:0 0 auto; width: clamp(58px, 11.5vh, 92px); height: clamp(58px, 11.5vh, 92px); }
+.mc-ic svg{ width:100%; height:100%; }
+.mc-body{ display:flex; flex-direction:column; gap:3px; min-width:0; }
+.mc-title{ font-family:var(--font-display); font-weight:400; font-size: clamp(22px, 2.5vw, 32px); line-height:1.08; letter-spacing:-.01em; }
+.mc-desc{ font-size: clamp(12px, 1.3vw, 15.5px); font-weight:700; color:var(--ink-soft); word-break:keep-all; line-height:1.35; }
+.mc-check{ position:absolute; top:10px; right:10px; width:28px; height:28px; border-radius:50%; border:2.5px solid var(--line-strong); background:#fff; display:flex; align-items:center; justify-content:center; }
+.mc-check svg{ width:17px; height:17px; opacity:0; }
+.mode-card[aria-pressed="true"] .mc-check{ background:var(--ok); border-color:var(--ok); }
+.mode-card[aria-pressed="true"] .mc-check svg{ opacity:1; }
+
+.options{ background:rgba(255,255,255,.84); border:2px solid var(--line); border-radius:24px; padding: clamp(8px, 1.3vh, 14px) clamp(12px, 1.7vw, 20px); display:grid; grid-template-columns:1fr 1fr; gap: clamp(6px, 1.1vh, 10px) clamp(12px, 2vw, 28px); box-shadow: 0 4px 14px rgba(30,41,59,.05); }
+.opt-group{ display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap; }
+.opt-label{ flex:0 0 auto; font-size: clamp(12px, 1.2vw, 14px); font-weight:900; color:var(--muted); letter-spacing:.01em; white-space:nowrap; }
+.opt-label small{ font-weight:700; font-size:.86em; color:var(--faint); margin-left:3px; }
+.opt-pills{ display:flex; flex-wrap:wrap; gap:6px; }
+.opt-pill{ padding:6px 12px; border-radius:999px; border:2px solid var(--line-strong); background:#fff; font-size: clamp(12px, 1.25vw, 14.5px); font-weight:800; color:var(--ink-soft); cursor:pointer; line-height:1.2; transition: background .1s, color .1s, border-color .1s; }
+.opt-pill[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; box-shadow: 0 2px 0 rgba(30,41,59,.2); }
+
+.start-row{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+.btn-start{ font-family:var(--font-display); font-weight:400; font-size: clamp(24px, 2.9vw, 34px); color:#fff; padding: clamp(9px, 1.7vh, 16px) clamp(36px, 6vw, 76px); border-radius:999px; border:0; background:linear-gradient(180deg,#FF6B78 0%,#F53A4E 100%); box-shadow: 0 6px 0 var(--coral-d), 0 14px 26px rgba(245,58,78,.30); cursor:pointer; letter-spacing:.01em; line-height:1.1; text-shadow: 0 2px 0 rgba(140,10,25,.35); transition: transform .07s ease, box-shadow .07s ease; }
+.btn-start:active{ transform:translateY(5px); box-shadow: 0 1px 0 var(--coral-d), 0 6px 14px rgba(245,58,78,.25); }
+.start-note{ font-size:12.5px; font-weight:700; color:var(--muted); text-align:center; }
+
+/* ---------- PLAY VIEWS ---------- */
+.play-view{ height:100%; min-height:0; display:flex; flex-direction:column; padding: clamp(4px, 1vh, 10px) clamp(10px, 2vw, 22px) clamp(8px, 1.3vh, 14px); }
+.play-view[hidden]{ display:none; }
+
+.bubble-row{ display:flex; align-items:center; gap:10px; min-height:44px; }
+.mini-bear{ width: clamp(40px, 7.4vh, 54px); height: clamp(40px, 7.4vh, 54px); }
+.speech{ flex:1; min-width:0; background:#fff; border:2px solid var(--line); border-radius:18px; padding: 8px 14px; font-size: clamp(14px, 1.65vw, 19px); font-weight:800; color:var(--ink); box-shadow: 0 3px 10px rgba(30,41,59,.06); position:relative; word-break:keep-all; }
+.speech::before{ content:""; position:absolute; left:-8px; top:50%; width:13px; height:13px; background:#fff; border-left:2px solid var(--line); border-bottom:2px solid var(--line); transform:translateY(-50%) rotate(45deg); border-radius:0 0 0 4px; }
+.speech.good{ border-color:#9ADBB8; background:#F2FCF6; }
+.speech.wait{ border-color:#F3D48A; background:#FFFBEB; }
+
+.rhythm-grid{ flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 258px; gap:14px; }
+.stage-col{ display:flex; flex-direction:column; min-width:0; min-height:0; gap: clamp(6px, 1.1vh, 10px); }
+.scene{ position:relative; flex:1; min-height:210px; border-radius:26px; overflow:hidden; background:linear-gradient(180deg,#F6FAF7 0%,#EAF3EE 66%,#E3EFE8 66.2%,#E3EFE8 100%); box-shadow: inset 0 0 0 2px #D5E5DC, 0 8px 22px rgba(30,41,59,.07); }
+.mart-sign{ position:absolute; left:14px; top:12px; z-index:1; font-family:var(--font-display); font-size:15px; color:#6C8C7E; background:rgba(255,255,255,.72); padding:2px 12px; border-radius:999px; border:2px solid #D5E5DC; }
+.counter{ position:absolute; left:0; right:0; bottom:0; height:22%; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:4px solid var(--wood-line); }
+.counter::after{ content:""; position:absolute; inset:0; background:repeating-linear-gradient(180deg, rgba(180,135,85,.14) 0 2px, transparent 2px 26px); }
+.belt{ position:absolute; left:3%; right:3%; top:38%; height:42%; border-radius:22px; background:#D3E1DA; box-shadow: inset 0 0 0 3px #B7CCC2, inset 0 6px 0 rgba(255,255,255,.35), 0 6px 10px rgba(30,41,59,.08); overflow:hidden; }
+.belt-surface{ position:absolute; inset:10px 13px; border-radius:14px; background-color:#CBDAD3; background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.6) 0 14px, rgba(255,255,255,0) 14px 34px); background-size:78px 100%; animation:beltMove var(--stripe-dur, 520ms) linear infinite; }
+@keyframes beltMove{ from{ background-position-x:0; } to{ background-position-x:78px; } }
+.items-layer{ position:absolute; inset:0; z-index:2; pointer-events:none; }
+.belt-item{ position:absolute; left:-8%; bottom:24%; transform:translateX(-50%); width:88px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; pointer-events:auto; transition:opacity .25s ease; }
+.belt-item .grocery{ width:88px; height:88px; }
+.belt-item .note-pill{ font-size:14px; padding:3px 10px; }
+.belt-item.missed{ opacity:.5; }
+.belt-item.missed .grocery{ filter:saturate(.55); }
+.scan-zone{ position:absolute; left:48%; top:26%; width:28%; bottom:22%; z-index:3; pointer-events:none; }
+.scan-ring{ position:absolute; inset:0; border-radius:24px; border:4px dashed #E7B900; background:rgba(255,244,190,.30); box-shadow: 0 0 0 4px rgba(255,255,255,.45), inset 0 0 18px rgba(255,212,59,.26); transition: box-shadow .14s ease, background .14s ease, border-color .14s ease; }
+.scan-zone.hot .scan-ring{ border-style:solid; border-color:#FFB800; background:rgba(255,235,150,.46); box-shadow: 0 0 0 5px rgba(255,212,59,.45), 0 0 26px rgba(255,183,0,.55); }
+.scan-zone.boing .scan-ring{ animation:ringBoing .38s ease; }
+@keyframes ringBoing{ 0%{ transform:scale(1); } 40%{ transform:scale(1.06); } 100%{ transform:scale(1); } }
+.scan-label{ position:absolute; top:-15px; left:50%; transform:translateX(-50%); font-family:var(--font-display); font-size: clamp(15px, 1.7vw, 21px); line-height:1.1; background:var(--gold); color:var(--ink); border-radius:12px; padding:2px 12px; box-shadow: 0 3px 0 var(--gold-d); white-space:nowrap; }
+.scan-zone.hot .scan-label{ background:#FFB800; }
+.basket{ position:absolute; right:2.5%; bottom:26%; width: clamp(70px, 8.4vw, 100px); z-index:4; pointer-events:none; filter:drop-shadow(0 4px 5px rgba(30,41,59,.16)); }
+.basket svg{ width:100%; height:auto; }
+.basket.bump{ animation:basketBump .4s ease; }
+@keyframes basketBump{ 0%{ transform:scale(1); } 35%{ transform:scale(1.13) rotate(-3deg); } 70%{ transform:scale(.97) rotate(1.5deg); } 100%{ transform:scale(1); } }
+.scan-btn{ flex:0 0 auto; width:min(620px, 100%); align-self:center; height: clamp(64px, 12vh, 94px); border:0; border-radius:26px; background:linear-gradient(180deg,#33445E 0%,#1E293B 100%); color:#fff; font-family:var(--font-display); font-weight:400; font-size: clamp(28px, 3.7vw, 42px); letter-spacing:.01em; cursor:pointer; box-shadow: 0 6px 0 #0E1729, 0 12px 22px rgba(30,41,59,.25); display:flex; align-items:center; justify-content:center; gap:10px; transition: transform .06s ease, box-shadow .06s ease; user-select:none; -webkit-user-select:none; }
+.scan-btn:active, .scan-btn.press{ transform:translateY(5px); box-shadow: 0 1px 0 #0E1729, 0 4px 10px rgba(30,41,59,.2); }
+.scan-btn .sb-ic{ width: clamp(30px, 5vh, 40px); height: clamp(30px, 5vh, 40px); flex:0 0 auto; }
+.hint{ text-align:center; font-size:12.5px; font-weight:700; color:var(--muted); }
+
+.receipt-mini{ display:flex; flex-direction:column; min-height:0; background:#fff; border:2px solid var(--line); border-radius:24px; padding:12px 12px 10px; box-shadow:var(--shadow); }
+.mini-slot{ display:flex; min-height:0; min-width:0; }
+.mini-slot .receipt-mini{ flex:1; min-width:0; }
+.rm-head{ font-family:var(--font-display); font-weight:400; font-size:19px; line-height:1.2; }
+.rm-sub{ font-size:11.5px; font-weight:700; color:var(--muted); margin:2px 0 8px; border-bottom:2px dashed var(--line); padding-bottom:8px; }
+.rm-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; overflow-y:auto; flex:1; min-height:0; }
+.rm-row{ display:flex; align-items:center; gap:8px; padding:5px 8px; border-radius:12px; background:#F5FAF7; animation:rowIn .28s ease; flex:0 0 auto; }
+@keyframes rowIn{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+.rm-row .rm-pill{ font-size:12px; padding:2px 8px; }
+.rm-row .rm-nm{ font-weight:800; font-size:14px; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rm-row .star-ic{ width:18px; height:18px; flex:0 0 auto; }
+.rm-empty{ font-size:12.5px; font-weight:700; color:var(--faint); text-align:center; padding:16px 4px; }
+
+/* listen */
+.listen-grid{ flex:1; min-height:0; display:grid; grid-template-columns:minmax(0,1fr) 258px; gap:14px; }
+.listen-main{ display:flex; flex-direction:column; min-width:0; min-height:0; gap: clamp(8px, 1.5vh, 14px); }
+.order-card{ display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:10px 12px; background:#fff; border:2px solid var(--line); border-radius:24px; padding:10px 14px; box-shadow:var(--shadow); }
+.order-bear{ width: clamp(52px, 8.4vh, 76px); height: clamp(52px, 8.4vh, 76px); }
+.order-bear.speak{ animation:bearSpeak .55s ease; }
+@keyframes bearSpeak{ 0%{ transform:rotate(0); } 30%{ transform:rotate(-5deg) scale(1.05); } 65%{ transform:rotate(4deg); } 100%{ transform:rotate(0); } }
+.order-main{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+.bubble{ display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size: clamp(16px, 1.9vw, 22px); font-weight:800; line-height:1.25; word-break:keep-all; }
+.bubble .tg-pill{ font-size: clamp(18px, 2.1vw, 24px); padding:5px 14px; }
+.order-sub{ font-size: clamp(12px, 1.25vw, 14px); font-weight:700; color:var(--muted); word-break:keep-all; }
+.order-sub.good{ color:#157F49; }
+.order-sub.warn{ color:#9A6700; }
+.replay-btn{ display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border-radius:16px; border:0; background:var(--ink); color:#fff; font-size: clamp(13px, 1.35vw, 15px); font-weight:800; cursor:pointer; box-shadow: 0 4px 0 #0E1729; white-space:nowrap; }
+.replay-btn:active{ transform:translateY(3px); box-shadow: 0 1px 0 #0E1729; }
+.replay-btn svg{ width:18px; height:18px; flex:0 0 auto; }
+.listen-basket{ position:static; width: clamp(52px, 8vh, 68px); flex:0 0 auto; }
+.cards-row{ flex:1; min-height:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap: clamp(8px, 1.4vw, 18px); align-items:stretch; }
+.pick-card{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: clamp(4px, 1vh, 10px); padding: clamp(8px, 1.6vh, 16px) 8px; background:#fff; border:3px solid var(--line); border-radius:28px; cursor:pointer; box-shadow: 0 5px 0 #DCE8E1, 0 10px 20px rgba(30,41,59,.08); transition: transform .1s ease, border-color .1s ease, box-shadow .1s ease; min-width:0; }
+.pick-card:hover{ transform:translateY(-2px); }
+.pick-card:active{ transform:translateY(2px); box-shadow: 0 2px 0 #DCE8E1; }
+.pick-card .grocery{ width: clamp(84px, 17vh, 140px); height: clamp(84px, 17vh, 140px); }
+.pc-name{ font-family:var(--font-display); font-weight:400; font-size: clamp(20px, 2.5vw, 30px); line-height:1.1; }
+.pick-card .pc-pill{ font-size: clamp(16px, 1.8vw, 22px); padding:5px 14px; }
+.pc-check{ position:absolute; top:10px; right:10px; width: clamp(28px, 4.4vh, 40px); height: clamp(28px, 4.4vh, 40px); border-radius:50%; background:var(--ok); display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(.4); transition: opacity .15s ease, transform .2s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 2px 0 #147A43; }
+.pc-check svg{ width:62%; height:62%; }
+.pick-card.ok{ border-color:var(--ok); box-shadow: 0 0 0 4px rgba(61,220,132,.35), 0 5px 0 #A9DCC2; }
+.pick-card.ok .pc-check{ opacity:1; transform:scale(1); }
+.pick-card.ok .grocery{ animation:happyPop .35s ease; }
+.pick-card.wobble{ animation:wobble .45s ease; border-color:#F3C97B; }
+@keyframes wobble{ 0%,100%{ transform:rotate(0); } 20%{ transform:rotate(-3.2deg); } 40%{ transform:rotate(3.2deg); } 60%{ transform:rotate(-2deg); } 80%{ transform:rotate(2deg); } }
+@keyframes happyPop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.12); } 100%{ transform:scale(1); } }
+
+/* flying item + floating +1 */
+.fly-item{ position:fixed; z-index:80; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center; transition: transform .48s cubic-bezier(.3,.7,.35,1), opacity .48s ease; transform-origin:center; }
+.fly-item .grocery{ width:100%; height:auto; aspect-ratio:1/1; }
+.float-plus{ position:fixed; z-index:81; pointer-events:none; display:flex; align-items:center; gap:3px; transform:translate(-50%,0); font-family:var(--font-display); font-size:26px; color:#B8860B; text-shadow:0 1px 0 #fff, 0 0 6px #fff; animation:floatUp .9s ease forwards; white-space:nowrap; }
+.float-plus .star-ic{ width:24px; height:24px; }
+@keyframes floatUp{ 0%{ opacity:0; transform:translate(-50%,6px) scale(.7); } 18%{ opacity:1; transform:translate(-50%,-4px) scale(1.08); } 100%{ opacity:0; transform:translate(-50%,-46px) scale(1); } }
+
+/* ---------- RECEIPT ---------- */
+#screen-receipt{ align-items:center; justify-content:center; }
+.receipt-wrap{ width:min(980px, 100%); display:grid; grid-template-columns:300px auto; grid-template-areas:"head card" "actions card"; align-items:center; justify-content:center; column-gap: clamp(24px, 4vw, 56px); row-gap:14px; padding: 6px 20px; }
+.receipt-head{ grid-area:head; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; }
+.receipt-bear{ width: clamp(90px, 20vh, 138px); height: clamp(90px, 20vh, 138px); }
+.receipt-headline h2{ margin:0; font-family:var(--font-display); font-weight:400; font-size: clamp(32px, 3.8vw, 46px); color:var(--ink); line-height:1.1; }
+.receipt-headline p{ margin-top:5px; font-size:15px; font-weight:700; color:var(--ink-soft); }
+.receipt-shell{ grid-area:card; justify-self:center; filter:drop-shadow(0 14px 24px rgba(30,41,59,.16)); }
+.receipt-card{ background:#fff; width:min(420px, 80vw); padding: clamp(14px, 2.3vh, 22px) clamp(16px, 2vw, 26px) clamp(12px, 2vh, 18px); display:flex; flex-direction:column; border-radius:10px 10px 0 0; }
+.rc-zig{ width:100%; height:15px; margin-top:-1px; }
+.rc-brand{ font-family:var(--font-display); font-weight:400; font-size: clamp(19px, 2vw, 24px); text-align:center; letter-spacing:.02em; }
+.rc-meta{ text-align:center; font-size:12px; font-weight:700; color:var(--muted); margin-top:3px; }
+.rc-rule{ border-top:2px dashed #C9D6CF; margin:10px 0 8px; }
+.rc-rule.dashed{ margin:8px 0 8px; }
+.rc-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; }
+.rc-row{ display:flex; align-items:center; gap:10px; padding:4px 4px; border-radius:10px; }
+.rc-row.missed{ opacity:.62; }
+.rc-row .rc-pill{ font-size:14px; padding:3px 10px; }
+.rc-name{ flex:1; min-width:0; font-size: clamp(15px, 1.6vw, 19px); font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.rc-status{ display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; }
+.rc-status .star-ic{ width:22px; height:22px; }
+.rc-skip{ font-size:11px; font-weight:800; color:var(--faint); }
+.rc-total{ display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:900; color:var(--ink-soft); padding:0 4px; }
+.rc-stars{ display:inline-flex; align-items:center; gap:5px; font-size:17px; color:var(--ink); }
+.rc-stars .star-ic{ width:21px; height:21px; }
+.rc-stars b{ font-size:20px; }
+.rc-msg{ text-align:center; font-size:13.5px; font-weight:800; color:var(--ink-soft); margin-top:6px; word-break:keep-all; }
+.receipt-actions{ grid-area:actions; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:18px; padding:13px 22px; font-family:var(--font-body); font-size:17px; font-weight:900; cursor:pointer; white-space:nowrap; transition: transform .06s ease, box-shadow .06s ease; }
+.btn.primary{ border:0; background:linear-gradient(180deg,#FF6B78,#F53A4E); color:#fff; box-shadow:0 5px 0 var(--coral-d); text-shadow:0 1px 0 rgba(140,10,25,.3); }
+.btn.ghost{ background:#fff; color:var(--ink); border:2px solid var(--line-strong); box-shadow:0 4px 0 #D7E4DC; }
+.btn:active{ transform:translateY(3px); box-shadow:none; }
+
+/* ---------- RECORD MODE ---------- */
+.rec-watermark{ display:none; position:fixed; right:14px; bottom:10px; z-index:45; font-weight:800; font-size:12.5px; letter-spacing:.02em; color:var(--ink); opacity:.42; pointer-events:none; }
+.rec-exit{ display:none; position:fixed; top:12px; right:12px; z-index:46; width:38px; height:38px; border-radius:50%; border:2px solid rgba(30,41,59,.25); background:rgba(255,255,255,.82); color:var(--ink); font-size:15px; font-weight:800; cursor:pointer; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.08); opacity:.6; transition:opacity .2s ease; }
+.rec-exit:hover, .rec-exit:focus-visible{ opacity:1; }
+body.record .topbar{ display:none; }
+body.record .no-rec{ display:none !important; }
+body.record .rec-exit{ display:inline-flex; }
+body.record .rec-watermark{ display:block; }
+body.record .play-view{ padding-top: 10px; }
+body.record .mart-sign{ display:none; }
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 900px){
+  .tb-title{ display:none; }
+}
+@media (max-width: 760px){
+  .topbar{ padding:6px 10px; min-height:44px; gap:6px; }
+  .tb-left{ gap:5px; }
+  .brand-pill{ font-size:11.5px; padding:5px 10px; }
+  .tb-right{ gap:4px; }
+  .tb-btn{ font-size:11.5px; padding:5px 9px; }
+  .tb-stat{ font-size:12px; padding:5px 8px; gap:3px; }
+  .tb-stat .star-ic{ width:14px; height:14px; }
+
+  .menu-wrap{ padding:2px 12px 10px; gap:10px; }
+  .menu-hero{ gap:10px; }
+  .hero-badge{ width:78px; height:78px; }
+  .hero-text h1{ font-size:30px; }
+  .hero-text .sub{ font-size:12px; margin-top:3px; }
+  .mode-cards{ gap:8px; }
+  .mode-card{ flex-direction:column; align-items:center; text-align:center; gap:4px; padding:10px 8px 9px; border-radius:20px; }
+  .mc-ic{ width:46px; height:46px; }
+  .mc-title{ font-size:20px; }
+  .mc-desc{ font-size:11.5px; line-height:1.3; }
+  .mc-check{ width:22px; height:22px; top:6px; right:6px; }
+  .mc-check svg{ width:13px; height:13px; }
+  .options{ grid-template-columns:1fr; gap:6px; padding:9px 10px; border-radius:18px; }
+  .opt-group{ gap:6px; }
+  .opt-label{ font-size:12px; min-width:0; }
+  .opt-pill{ font-size:11.5px; padding:5px 9px; }
+  .btn-start{ font-size:27px; padding:12px 44px; }
+  .start-note{ font-size:11px; }
+
+  .play-view{ padding:4px 10px 8px; }
+  .rhythm-grid, .listen-grid{ display:flex; flex-direction:column; justify-content:center; gap:8px; }
+  .stage-col{ flex:0 0 auto; gap:7px; }
+  .bubble-row{ min-height:36px; gap:8px; }
+  .mini-bear{ width:38px; height:38px; }
+  .speech{ font-size:13.5px; padding:6px 10px; border-radius:14px; }
+  .scene{ flex:0 0 auto; height: clamp(230px, 39vh, 330px); min-height:230px; border-radius:22px; }
+  .mart-sign{ font-size:12px; padding:1px 9px; left:10px; top:9px; }
+  .belt-item{ width:62px; bottom:25%; }
+  .belt-item .grocery{ width:62px; height:62px; }
+  .belt-item .note-pill{ font-size:11px; padding:2px 7px; }
+  .scan-label{ font-size:14px; top:-12px; }
+  .basket{ width:60px; right:2%; bottom:26%; }
+  .scan-btn{ height:62px; font-size:27px; border-radius:22px; width:100%; }
+  .hint{ font-size:11px; }
+  .receipt-mini{ padding:8px 10px; border-radius:18px; }
+  .rm-head{ font-size:15px; }
+  .rm-sub{ display:none; }
+  .rm-list{ flex-direction:row; overflow-x:auto; overflow-y:hidden; gap:6px; padding-bottom:2px; }
+  .rm-row{ padding:4px 8px; gap:5px; }
+  .rm-row .rm-nm{ font-size:12.5px; flex:0 0 auto; }
+  .rm-row .star-ic{ width:15px; height:15px; }
+  .rm-empty{ padding:8px 4px; font-size:11.5px; }
+  .mini-slot{ flex:0 0 auto; }
+
+  .listen-main{ flex:0 0 auto; gap:8px; }
+  .order-card{ grid-template-columns:auto minmax(0,1fr) auto; gap:7px 9px; padding:8px 10px; border-radius:20px; }
+  .order-bear{ width:44px; height:44px; }
+  .bubble{ font-size:14px; gap:5px; }
+  .bubble .tg-pill{ font-size:16px; padding:4px 11px; }
+  .order-sub{ font-size:11.5px; }
+  .replay-btn{ grid-column:1 / 3; grid-row:2; padding:8px 12px; font-size:12.5px; border-radius:13px; }
+  .listen-basket{ grid-column:3; grid-row:2; width:44px; }
+  .cards-row{ flex:0 0 auto; height: clamp(210px, 36vh, 310px); gap:8px; }
+  .pick-card{ border-radius:22px; gap:5px; padding:8px 4px; }
+  .pick-card .grocery{ width:84px; height:84px; }
+  .pc-name{ font-size:19px; }
+  .pick-card .pc-pill{ font-size:14px; padding:4px 10px; }
+  .pc-check{ width:24px; height:24px; top:6px; right:6px; }
+
+  #screen-receipt{ justify-content:center; }
+  .receipt-wrap{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:4px 14px 12px; width:100%; }
+  .receipt-head{ flex-direction:row; gap:10px; text-align:left; }
+  .receipt-bear{ width:70px; height:70px; }
+  .receipt-headline h2{ font-size:28px; }
+  .receipt-headline p{ font-size:12.5px; margin-top:2px; }
+  .receipt-card{ width:min(340px, 90vw); padding:13px 16px 10px; border-radius:9px 9px 0 0; }
+  .rc-brand{ font-size:19px; }
+  .rc-meta{ font-size:11px; }
+  .rc-rule{ margin:8px 0 6px; }
+  .rc-list{ gap:4px; }
+  .rc-row{ padding:3px 2px; gap:8px; }
+  .rc-row .rc-pill{ font-size:12.5px; padding:2px 9px; }
+  .rc-name{ font-size:15px; }
+  .rc-status .star-ic{ width:19px; height:19px; }
+  .rc-stars{ font-size:15px; }
+  .rc-stars b{ font-size:18px; }
+  .rc-msg{ font-size:12.5px; margin-top:4px; }
+  .receipt-actions{ width:100%; gap:8px; }
+  .btn{ padding:10px 16px; font-size:14.5px; border-radius:15px; }
+}
+@media (max-height: 620px) and (min-width: 761px){
+  .hero-badge{ width:76px; height:76px; }
+  .hero-text h1{ font-size:34px; }
+  .mc-ic{ width:52px; height:52px; }
+  .mc-title{ font-size:22px; }
+  .mc-desc{ font-size:12px; }
+  .btn-start{ padding:8px 48px; font-size:24px; }
+  .start-note{ display:none; }
+}
+</style>
+</head>
+<body data-screen="menu" data-mode="scan">
+
+<svg id="svg-defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="gBear" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F2C493"/><stop offset="0.55" stop-color="#D9A06D"/><stop offset="1" stop-color="#BE8048"/></linearGradient>
+  <linearGradient id="gApron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF1"/><stop offset="1" stop-color="#F1E1C2"/></linearGradient>
+  <linearGradient id="gRainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4B5C"/><stop offset="0.18" stop-color="#FF8A3D"/><stop offset="0.36" stop-color="#FFD43B"/><stop offset="0.54" stop-color="#3DDC84"/><stop offset="0.72" stop-color="#2FB8FF"/><stop offset="0.86" stop-color="#4C6EF5"/><stop offset="1" stop-color="#9B5DE5"/></linearGradient>
+  <linearGradient id="gDo" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FF8A93"/><stop offset="0.5" stop-color="#F44055"/><stop offset="1" stop-color="#D21E39"/></linearGradient>
+  <linearGradient id="gRe" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFC17E"/><stop offset="0.55" stop-color="#FF9A45"/><stop offset="1" stop-color="#E67A1F"/></linearGradient>
+  <linearGradient id="gMi" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFEE8C"/><stop offset="0.55" stop-color="#FFD43B"/><stop offset="1" stop-color="#E8B400"/></linearGradient>
+  <linearGradient id="gFa" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#7BF0B4"/><stop offset="0.55" stop-color="#3DDC84"/><stop offset="1" stop-color="#1FA75D"/></linearGradient>
+  <linearGradient id="gSol" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#7FD4FF"/><stop offset="0.55" stop-color="#2FB8FF"/><stop offset="1" stop-color="#0E8FD4"/></linearGradient>
+  <linearGradient id="gLa" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#8099FF"/><stop offset="0.55" stop-color="#4C6EF5"/><stop offset="1" stop-color="#2C47C4"/></linearGradient>
+  <linearGradient id="gSi" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#C098FF"/><stop offset="0.55" stop-color="#9B5DE5"/><stop offset="1" stop-color="#6E33B8"/></linearGradient>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BE08F"/><stop offset="1" stop-color="#1F9A53"/></linearGradient>
+  <linearGradient id="gBasket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7BE"/><stop offset="1" stop-color="#E3B877"/></linearGradient>
+</defs>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar" id="topbar">
+    <div class="tb-left">
+      <button class="tb-btn back" id="btnHome" type="button" hidden>&lt; 홈</button>
+      <span class="brand-pill" id="brandPill">@ongijang · 온기장이</span>
+    </div>
+    <div class="tb-title" id="tbTitle" hidden>온기 마트 리듬 계산대</div>
+    <div class="tb-right">
+      <span class="tb-stat progress" id="progressPill" hidden>1 / 5</span>
+      <span class="tb-stat star-stat" id="starPill" hidden><svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFD43B" stroke="#B8860B" stroke-width="1.8" stroke-linejoin="round"/></svg><b id="starCount">0</b></span>
+      <button class="tb-btn" id="btnSound" type="button" aria-pressed="true">소리 ON</button>
+      <button class="tb-btn rec-btn" id="btnRec" type="button">● 녹화</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- MENU -->
+    <section class="screen" id="screen-menu" aria-label="메뉴">
+      <div class="menu-wrap">
+        <div class="menu-hero">
+          <div class="mascot-badge hero-badge" id="menuBear"></div>
+          <div class="hero-text">
+            <h1>온기 마트 리듬 계산대</h1>
+            <p class="sub">박자에 맞춰 띡! 하고 계산하는 신나는 음악 놀이</p>
+          </div>
+        </div>
+
+        <div class="mode-cards" role="group" aria-label="놀이 모드">
+          <button class="mode-card" type="button" data-mode="scan" aria-pressed="true">
+            <span class="mc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="mc-ic"><svg viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="10" y="86" width="100" height="14" rx="7" fill="#CFE0D8" stroke="#8FAEA0" stroke-width="3"/>
+              <circle cx="30" cy="100" r="6" fill="#fff" stroke="#8FAEA0" stroke-width="3"/>
+              <circle cx="90" cy="100" r="6" fill="#fff" stroke="#8FAEA0" stroke-width="3"/>
+              <rect x="34" y="18" width="52" height="67" rx="14" fill="#FFF7D6" stroke="#E0B100" stroke-width="3.5" stroke-dasharray="9 7"/>
+              <circle cx="60" cy="46" r="15" fill="url(#gDo)" stroke="#A8172E" stroke-width="2.6"/>
+              <path d="M60 32 C 58 27, 60 23, 64 20" stroke="#7A4A25" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M65 26 C 71 18, 82 19, 83 25 C 77 31, 69 30, 65 26 Z" fill="url(#gLeaf)" stroke="#1F8F4C" stroke-width="1.6"/>
+              <ellipse cx="53" cy="42" rx="3.5" ry="6" transform="rotate(-28 53 42)" fill="#fff" opacity=".55"/>
+              <path d="M96 28 l8 -5 M100 43 h10 M96 58 l8 5" stroke="#FFB800" stroke-width="4.5" stroke-linecap="round"/>
+            </svg></span>
+            <span class="mc-body">
+              <span class="mc-title">박자 스캔</span>
+              <span class="mc-desc">물건이 스캔 칸에 올 때 박자 맞춰 띡! 눌러 계산해요!</span>
+            </span>
+          </button>
+          <button class="mode-card" type="button" data-mode="listen" aria-pressed="false">
+            <span class="mc-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="mc-ic"><svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="58" cy="62" r="46" fill="#EAF4FF" stroke="#BFD9F2" stroke-width="3"/>
+              <path d="M34 54 L 48 54 L 66 38 L 66 86 L 48 70 L 34 70 Z" fill="url(#gSol)" stroke="#0C74AE" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M76 48 C 85 56, 85 68, 76 76" stroke="#1E293B" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M86 40 C 98 54, 98 70, 86 84" stroke="#1E293B" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+              <circle cx="92" cy="30" r="9" fill="#FF4B5C" stroke="#1E293B" stroke-width="2.5"/>
+            </svg></span>
+            <span class="mc-body">
+              <span class="mc-title">듣고 고르기</span>
+              <span class="mc-desc">들리는 음표랑 같은 물건을 골라 담아요!</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="options" aria-label="놀이 설정">
+          <div class="opt-group">
+            <span class="opt-label">음 개수</span>
+            <div class="opt-pills" role="group" aria-label="음 개수">
+              <button class="opt-pill" type="button" data-group="count" data-value="3" aria-pressed="false">3음 (도·미·솔)</button>
+              <button class="opt-pill" type="button" data-group="count" data-value="5" aria-pressed="false">5음 (도·레·미·솔·라)</button>
+              <button class="opt-pill" type="button" data-group="count" data-value="8" aria-pressed="false">8음 (도~도)</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">표기</span>
+            <div class="opt-pills" role="group" aria-label="표기">
+              <button class="opt-pill" type="button" data-group="notation" data-value="ko" aria-pressed="false">한글</button>
+              <button class="opt-pill" type="button" data-group="notation" data-value="en" aria-pressed="false">English</button>
+              <button class="opt-pill" type="button" data-group="notation" data-value="color" aria-pressed="false">색깔만</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">빠르기<small>박자 스캔</small></span>
+            <div class="opt-pills" role="group" aria-label="빠르기">
+              <button class="opt-pill" type="button" data-group="bpm" data-value="65" aria-pressed="false">느리게 (65)</button>
+              <button class="opt-pill" type="button" data-group="bpm" data-value="80" aria-pressed="false">보통 (80)</button>
+              <button class="opt-pill" type="button" data-group="bpm" data-value="98" aria-pressed="false">빠르게 (98)</button>
+            </div>
+          </div>
+          <div class="opt-group">
+            <span class="opt-label">문제 수</span>
+            <div class="opt-pills" role="group" aria-label="문제 수">
+              <button class="opt-pill" type="button" data-group="problems" data-value="5" aria-pressed="false">5개</button>
+              <button class="opt-pill" type="button" data-group="problems" data-value="8" aria-pressed="false">8개</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-row">
+          <button class="btn-start" id="btnStart" type="button">계산 시작!</button>
+          <div class="start-note">고른 설정은 이 기기에 기억돼요 · 언제든 다시 바꿀 수 있어요</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY -->
+    <section class="screen" id="screen-play" hidden aria-label="놀이 화면">
+      <div class="play-view" id="view-rhythm" hidden>
+        <div class="rhythm-grid">
+          <div class="stage-col">
+            <div class="bubble-row">
+              <div class="mascot-badge mini-bear" id="bearRhythm"></div>
+              <div class="speech" id="rhythmSpeech" aria-live="polite">물건이 스캔 칸에 들어오면 띡! 눌러요!</div>
+            </div>
+            <div class="scene" id="scene">
+              <div class="mart-sign" aria-hidden="true">온기 마트</div>
+              <div class="counter" aria-hidden="true"></div>
+              <div class="belt" id="belt" aria-hidden="true"><div class="belt-surface"></div></div>
+              <div class="items-layer" id="itemsLayer"></div>
+              <div class="scan-zone" id="scanZone" aria-hidden="true">
+                <div class="scan-ring"></div>
+                <div class="scan-label">스캔!</div>
+              </div>
+              <div class="basket" id="basketRhythm" aria-hidden="true">
+                <svg viewBox="0 0 140 120" focusable="false">
+                  <ellipse cx="70" cy="111" rx="48" ry="7" fill="#1E293B" opacity=".12"/>
+                  <path d="M44 40 C 44 12, 96 12, 96 40" stroke="#B98B4E" stroke-width="8" fill="none" stroke-linecap="round"/>
+                  <path d="M24 44 L 116 44 L 106 100 C 105 105, 101 107, 96 107 L 44 107 C 39 107, 35 105, 34 100 Z" fill="url(#gBasket)" stroke="#A9793B" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M31 64 H 109 M35 84 H 105" stroke="#C99A57" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M52 48 L 56 104 M70 48 L 70 104 M88 48 L 84 104" stroke="#C99A57" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+                  <rect x="16" y="34" width="108" height="16" rx="8" fill="#FFE9C4" stroke="#A9793B" stroke-width="3"/>
+                  <circle cx="60" cy="76" r="5" fill="#FF4B5C"/><circle cx="72" cy="76" r="5" fill="#FFD43B"/><circle cx="84" cy="76" r="5" fill="#2FB8FF"/>
+                </svg>
+              </div>
+            </div>
+            <button class="scan-btn" id="btnScan" type="button">
+              <svg class="sb-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="4" width="20" height="30" rx="6" fill="#FFD43B"/><rect x="18" y="9" width="3" height="20" rx="1.5" fill="#1E293B"/><rect x="23" y="9" width="5" height="20" rx="1.5" fill="#1E293B"/><rect x="30" y="9" width="2.5" height="20" rx="1.25" fill="#1E293B"/><path d="M8 42 H 40" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+              <span>띡! 스캔</span>
+            </button>
+            <p class="hint no-rec">스캔 칸 안에 물건이 들어오면 눌러요 · 스페이스 키로도 돼요</p>
+          </div>
+          <div class="mini-slot" id="miniSlotRhythm"></div>
+        </div>
+      </div>
+
+      <div class="play-view" id="view-listen" hidden>
+        <div class="listen-grid">
+          <div class="listen-main">
+            <div class="order-card">
+              <div class="mascot-badge order-bear" id="orderBear"></div>
+              <div class="order-main">
+                <div class="bubble" id="listenBubble" aria-live="polite">들려오는 소리와 같은 물건을 골라요!</div>
+                <div class="order-sub" id="listenHint" aria-live="polite">같은 음표 물건을 골라 담아요.</div>
+              </div>
+              <button class="replay-btn" id="btnReplay" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#FFD43B"/><path d="M16 8.5c1.4 1.5 1.4 5.5 0 7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M18.6 6.2c2.6 2.7 2.6 8.9 0 11.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+                <span>눌러서 다시 듣기</span>
+              </button>
+              <div class="basket listen-basket" id="basketListen" aria-hidden="true">
+                <svg viewBox="0 0 140 120" focusable="false">
+                  <ellipse cx="70" cy="111" rx="48" ry="7" fill="#1E293B" opacity=".12"/>
+                  <path d="M44 40 C 44 12, 96 12, 96 40" stroke="#B98B4E" stroke-width="8" fill="none" stroke-linecap="round"/>
+                  <path d="M24 44 L 116 44 L 106 100 C 105 105, 101 107, 96 107 L 44 107 C 39 107, 35 105, 34 100 Z" fill="url(#gBasket)" stroke="#A9793B" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M31 64 H 109 M35 84 H 105" stroke="#C99A57" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M52 48 L 56 104 M70 48 L 70 104 M88 48 L 84 104" stroke="#C99A57" stroke-width="3.2" stroke-linecap="round" opacity=".85"/>
+                  <rect x="16" y="34" width="108" height="16" rx="8" fill="#FFE9C4" stroke="#A9793B" stroke-width="3"/>
+                  <circle cx="60" cy="76" r="5" fill="#FF4B5C"/><circle cx="72" cy="76" r="5" fill="#FFD43B"/><circle cx="84" cy="76" r="5" fill="#2FB8FF"/>
+                </svg>
+              </div>
+            </div>
+            <div class="cards-row" id="cardsRow"></div>
+          </div>
+          <div class="mini-slot" id="miniSlotListen"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECEIPT -->
+    <section class="screen" id="screen-receipt" hidden aria-label="계산 완료">
+      <div class="receipt-wrap">
+        <div class="receipt-head">
+          <div class="mascot-badge receipt-bear" id="bearReceipt"></div>
+          <div class="receipt-headline">
+            <h2>계산 완료!</h2>
+            <p>온기곰이 계산을 마쳤어요!</p>
+          </div>
+        </div>
+        <div class="receipt-shell">
+          <div class="receipt-card">
+            <div class="rc-brand">온기 마트 영수증</div>
+            <div class="rc-meta" id="receiptMeta"></div>
+            <div class="rc-rule"></div>
+            <ul class="rc-list" id="receiptList"></ul>
+            <div class="rc-rule dashed"></div>
+            <div class="rc-total"><span>모은 별</span><span class="rc-stars" id="receiptStars"></span></div>
+            <div class="rc-msg" id="receiptMsg"></div>
+          </div>
+          <svg class="rc-zig" viewBox="0 0 400 15" preserveAspectRatio="none" aria-hidden="true"><path id="zigPath" fill="#FFFFFF" d=""/></svg>
+        </div>
+        <div class="receipt-actions no-rec">
+          <button class="btn primary" id="btnAgain" type="button">다시 계산하기</button>
+          <button class="btn ghost" id="btnMenu" type="button">처음으로</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="receipt-mini" id="receiptMini" aria-label="지금까지 담은 영수증">
+      <div class="rm-head">온기 마트 영수증</div>
+      <div class="rm-sub">지금까지 담은 물건</div>
+      <ul class="rm-list" id="rmList"></ul>
+      <div class="rm-empty" id="rmEmpty">아직 비어 있어요</div>
+    </aside>
+  </main>
+</div>
+
+<button class="rec-exit" id="btnExitRec" type="button" aria-label="녹화 화면 나가기">✕</button>
+<div class="rec-watermark" aria-hidden="true">@ongijang · 온기장이</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- diagnostics (tests read window.__om) ---------- */
+  window.__om = { errors: [], version: '1.0.0', ready: false };
+  window.addEventListener('error', function(e){ try { window.__om.errors.push(String((e && e.message) || e)); } catch(_){} });
+  window.addEventListener('unhandledrejection', function(e){ try { window.__om.errors.push('rejection: ' + String(e && e.reason)); } catch(_){} });
+  try {
+    var __cerr = console.error.bind(console);
+    console.error = function(){ try { window.__om.errors.push(Array.prototype.map.call(arguments, String).join(' ')); } catch(_){} __cerr.apply(null, arguments); };
+  } catch(_){}
+
+  /* ---------- note data ---------- */
+  var NOTES = [
+    { id:'do',  ko:'도', en:'C', freq:261.63, color:'#FF4B5C', dark:false, high:false, item:'사과' },
+    { id:'re',  ko:'레', en:'D', freq:293.66, color:'#FF8A3D', dark:false, high:false, item:'빵' },
+    { id:'mi',  ko:'미', en:'E', freq:329.63, color:'#FFD43B', dark:true,  high:false, item:'바나나' },
+    { id:'fa',  ko:'파', en:'F', freq:349.23, color:'#3DDC84', dark:true,  high:false, item:'우유' },
+    { id:'sol', ko:'솔', en:'G', freq:392.00, color:'#2FB8FF', dark:false, high:false, item:'주스' },
+    { id:'la',  ko:'라', en:'A', freq:440.00, color:'#4C6EF5', dark:false, high:false, item:'블루베리' },
+    { id:'si',  ko:'시', en:'B', freq:493.88, color:'#9B5DE5', dark:false, high:false, item:'포도' },
+    { id:'do5', ko:'도', en:'C', freq:523.25, color:'#FF4B5C', dark:false, high:true,  item:'딸기' }
+  ];
+  var SETS = { '3':[0,2,4], '5':[0,1,2,4,5], '8':[0,1,2,3,4,5,6,7] };
+
+  /* ---------- grocery SVG art ---------- */
+  var GROCERY_SVG = {
+    do: ''
+      + '<ellipse cx="60" cy="108" rx="33" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M60 36 C 46 20, 18 28, 19 58 C 20 86, 42 104, 60 99 C 78 104, 100 86, 101 58 C 102 28, 74 20, 60 36 Z" fill="url(#gDo)" stroke="#A8172E" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M60 36 C 58 28, 60 20, 66 15" stroke="#7A4A25" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M67 24 C 76 11, 95 13, 97 23 C 86 33, 73 32, 67 24 Z" fill="url(#gLeaf)" stroke="#1F8F4C" stroke-width="2" stroke-linejoin="round"/>'
+      + '<ellipse cx="40" cy="48" rx="6" ry="11" transform="rotate(-28 40 48)" fill="#fff" opacity=".55"/>'
+      + '<circle cx="32" cy="63" r="3.2" fill="#fff" opacity=".5"/>',
+    re: ''
+      + '<ellipse cx="60" cy="108" rx="36" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M18 78 C 12 48, 30 24, 60 24 C 90 24, 108 48, 102 78 C 100 96, 86 102, 60 102 C 34 102, 20 96, 18 78 Z" fill="url(#gRe)" stroke="#B85E16" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M32 62 C 44 53, 76 53, 88 62" stroke="#FFE8C4" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M40 78 C 50 71, 70 71, 80 78" stroke="#FFE8C4" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="44" cy="42" rx="12" ry="5" transform="rotate(-18 44 42)" fill="#fff" opacity=".45"/>',
+    mi: ''
+      + '<ellipse cx="60" cy="108" rx="36" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M38 24 C 46 58, 70 82, 104 80 C 110 80, 110 72, 104 71 C 76 72, 54 54, 50 26 Z" fill="#FFE680" stroke="#C98A00" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<path d="M22 36 C 30 74, 58 98, 96 94 C 102 93, 102 85, 96 85 C 66 85, 44 66, 38 36 C 36 29, 24 29, 22 36 Z" fill="url(#gMi)" stroke="#C98A00" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M35 42 C 41 72, 64 89, 94 89" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".55"/>'
+      + '<path d="M24 34 C 22 26, 28 20, 36 22" stroke="#8A5A2B" stroke-width="6" fill="none" stroke-linecap="round"/>'
+      + '<ellipse cx="97" cy="89" rx="4.5" ry="3.6" fill="#8A5A2B"/>',
+    fa: ''
+      + '<ellipse cx="60" cy="108" rx="32" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M34 42 L 60 20 L 86 42 L 86 101 C 86 104.5, 83 106, 80 106 L 40 106 C 37 106, 34 104.5, 34 101 Z" fill="#FFFFFF" stroke="#9DB3A8" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M34 42 L 60 20 L 86 42 Z" fill="#EAF7F0" stroke="#9DB3A8" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<rect x="34" y="58" width="52" height="26" fill="url(#gFa)"/>'
+      + '<path d="M34 58 H 86" stroke="#1FA75D" stroke-width="2.4"/>'
+      + '<path d="M34 84 H 86" stroke="#1FA75D" stroke-width="2.4"/>'
+      + '<path d="M60 61 C 53 69, 51 76, 60 80 C 69 76, 67 69, 60 61 Z" fill="#fff"/>'
+      + '<rect x="69" y="11" width="17" height="14" rx="4.5" fill="url(#gFa)" stroke="#148F4E" stroke-width="2.2"/>'
+      + '<path d="M41 50 L 41 98" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+    sol: ''
+      + '<ellipse cx="60" cy="108" rx="32" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M75 16 L 64 40" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round"/>'
+      + '<path d="M75 16 L 88 11" stroke="#FF8A3D" stroke-width="6" stroke-linecap="round"/>'
+      + '<rect x="48" y="34" width="24" height="13" rx="5" fill="#1678B8" stroke="#0C5E92" stroke-width="2.2"/>'
+      + '<rect x="52" y="46" width="16" height="10" fill="#E8F7FF" stroke="#7EC8EE" stroke-width="2"/>'
+      + '<path d="M52 54 C 38 62, 32 74, 32 86 C 32 98, 42 106, 60 106 C 78 106, 88 98, 88 86 C 88 74, 82 62, 68 54 Z" fill="url(#gSol)" stroke="#0C74AE" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<rect x="41" y="72" width="38" height="19" rx="8" fill="#FFFFFF" opacity=".95"/>'
+      + '<path d="M48 82 C 52 76, 56 86, 60 80 C 64 76, 68 86, 72 80" stroke="#2FB8FF" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M42 64 C 38 72, 38 88, 43 96" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".55"/>',
+    la: ''
+      + '<ellipse cx="60" cy="108" rx="36" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<circle cx="40" cy="56" r="14" fill="url(#gLa)" stroke="#2A3AB0" stroke-width="2.4"/>'
+      + '<circle cx="80" cy="56" r="14" fill="url(#gLa)" stroke="#2A3AB0" stroke-width="2.4"/>'
+      + '<circle cx="60" cy="46" r="16" fill="url(#gLa)" stroke="#2A3AB0" stroke-width="2.4"/>'
+      + '<circle cx="36" cy="74" r="12" fill="url(#gLa)" stroke="#2A3AB0" stroke-width="2.4"/>'
+      + '<circle cx="84" cy="74" r="12" fill="url(#gLa)" stroke="#2A3AB0" stroke-width="2.4"/>'
+      + '<circle cx="60" cy="72" r="14" fill="url(#gLa)" stroke="#2A3AB0" stroke-width="2.4"/>'
+      + '<path d="M30 78 L 90 78 C 88 94, 78 104, 60 104 C 42 104, 32 94, 30 78 Z" fill="#EEF4FF" stroke="#7B93D6" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M36 86 H 84" stroke="#C9D8F5" stroke-width="3" stroke-linecap="round"/>'
+      + '<ellipse cx="54" cy="40" rx="5" ry="3.4" transform="rotate(-25 54 40)" fill="#fff" opacity=".6"/>'
+      + '<ellipse cx="34" cy="51" rx="4" ry="2.8" transform="rotate(-25 34 51)" fill="#fff" opacity=".55"/>'
+      + '<ellipse cx="75" cy="50" rx="4" ry="2.8" transform="rotate(-25 75 50)" fill="#fff" opacity=".55"/>'
+      + '<path d="M60 36 l2.5 3.5 4.3 -.8 -1.7 4 1.7 3.7 -4.3 -.8 -2.5 3.4 -2.5 -3.4 -4.3 .8 1.7 -3.7 -1.7 -4 4.3 .8z" fill="#2A3AB0" opacity=".5"/>',
+    si: ''
+      + '<ellipse cx="60" cy="108" rx="30" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M60 32 C 60 22, 62 16, 68 11" stroke="#7A4A25" stroke-width="5" fill="none" stroke-linecap="round"/>'
+      + '<path d="M63 25 C 75 12, 96 14, 98 26 C 87 35, 71 33, 63 25 Z" fill="url(#gLeaf)" stroke="#1F8F4C" stroke-width="2" stroke-linejoin="round"/>'
+      + '<circle cx="48" cy="42" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="60" cy="40" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="72" cy="42" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="42" cy="58" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="54" cy="56" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="66" cy="56" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="78" cy="58" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="48" cy="73" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="60" cy="72" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="72" cy="73" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="54" cy="88" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="66" cy="88" r="11.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<circle cx="60" cy="99" r="10.5" fill="url(#gSi)" stroke="#5E2AA6" stroke-width="2.3"/>'
+      + '<ellipse cx="44" cy="53" rx="4" ry="3" transform="rotate(-25 44 53)" fill="#fff" opacity=".55"/>'
+      + '<ellipse cx="56" cy="36" rx="4" ry="3" transform="rotate(-25 56 36)" fill="#fff" opacity=".55"/>'
+      + '<ellipse cx="70" cy="84" rx="4" ry="3" transform="rotate(-25 70 84)" fill="#fff" opacity=".5"/>',
+    do5: ''
+      + '<ellipse cx="60" cy="108" rx="32" ry="6.5" fill="#1E293B" opacity=".10"/>'
+      + '<path d="M60 36 C 84 36, 100 52, 100 68 C 100 88, 78 106, 60 106 C 42 106, 20 88, 20 68 C 20 52, 36 36, 60 36 Z" fill="url(#gDo)" stroke="#A8172E" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<path d="M60 40 C 52 30, 42 28, 36 32 C 44 36, 50 40, 60 44 C 70 40, 76 36, 84 32 C 78 28, 68 30, 60 40 Z" fill="url(#gLeaf)" stroke="#1F8F4C" stroke-width="2" stroke-linejoin="round"/>'
+      + '<path d="M60 36 L 62 24" stroke="#7A4A25" stroke-width="5" stroke-linecap="round"/>'
+      + '<ellipse cx="40" cy="54" rx="6" ry="10" transform="rotate(-24 40 54)" fill="#fff" opacity=".55"/>'
+      + '<ellipse cx="46" cy="64" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="60" cy="60" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="74" cy="64" rx="2.2" ry="3.4" fill="#FFE9B8"/>'
+      + '<ellipse cx="38" cy="78" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="54" cy="80" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="70" cy="80" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="86" cy="78" rx="2.2" ry="3.4" fill="#FFE9B8"/>'
+      + '<ellipse cx="60" cy="95" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="48" cy="92" rx="2.2" ry="3.4" fill="#FFE9B8"/><ellipse cx="72" cy="92" rx="2.2" ry="3.4" fill="#FFE9B8"/>'
+  };
+
+  var STAR_SVG = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#FFD43B" stroke="#B8860B" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var STAR_HOLLOW_SVG = '<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#EEF2F2" stroke="#A9B8B2" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  /* ---------- bear mascot (온기곰) ---------- */
+  function bearHTML(mood){
+    var cheer = mood === 'cheer';
+    var eyes = cheer
+      ? '<path d="M78 78 Q 88 67 98 78" stroke="#3B2A20" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M122 78 Q 132 67 142 78" stroke="#3B2A20" stroke-width="5.5" fill="none" stroke-linecap="round"/>'
+      : '<circle cx="88" cy="74" r="7" fill="#3B2A20"/><circle cx="132" cy="74" r="7" fill="#3B2A20"/><circle cx="85.5" cy="71.5" r="2.2" fill="#fff"/><circle cx="129.5" cy="71.5" r="2.2" fill="#fff"/>';
+    var mouth = cheer
+      ? '<path d="M95 95 Q 110 116 125 95 Z" fill="#8A3B32" stroke="#3B2A20" stroke-width="3" stroke-linejoin="round"/><ellipse cx="110" cy="106" rx="8" ry="4.5" fill="#FF9E9E"/>'
+      : '<path d="M110 93 Q 110 103 99 102" stroke="#3B2A20" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M110 93 Q 110 103 121 102" stroke="#3B2A20" stroke-width="3.6" fill="none" stroke-linecap="round"/>';
+    var arms = cheer
+      ? '<path d="M70 152 C 46 144, 28 118, 40 102 C 50 90, 68 98, 64 114 C 61 127, 72 138, 88 142 Z" fill="url(#gBear)" stroke="#9A6236" stroke-width="3" stroke-linejoin="round"/><circle cx="46" cy="106" r="7" fill="#FFF1DD"/><path d="M150 152 C 174 144, 192 118, 180 102 C 170 90, 152 98, 156 114 C 159 127, 148 138, 132 142 Z" fill="url(#gBear)" stroke="#9A6236" stroke-width="3" stroke-linejoin="round"/><circle cx="174" cy="106" r="7" fill="#FFF1DD"/>'
+      : '<path d="M64 148 C 42 152, 30 170, 38 186 C 44 198, 62 194, 62 180 C 62 168, 70 156, 80 152 Z" fill="url(#gBear)" stroke="#9A6236" stroke-width="3" stroke-linejoin="round"/><path d="M152 148 C 176 142, 192 122, 182 106 C 174 94, 158 100, 160 114 C 162 128, 152 136, 140 142 Z" fill="url(#gBear)" stroke="#9A6236" stroke-width="3" stroke-linejoin="round"/><circle cx="177" cy="108" r="7" fill="#FFF1DD"/>';
+    return '<svg viewBox="0 0 220 220" aria-hidden="true" focusable="false">'
+      + '<ellipse cx="110" cy="205" rx="64" ry="10" fill="#1E293B" opacity=".12"/>'
+      + '<circle cx="56" cy="35" r="22" fill="url(#gBear)" stroke="#9A6236" stroke-width="3"/><circle cx="56" cy="35" r="11" fill="#F3C7A2"/>'
+      + '<circle cx="164" cy="35" r="22" fill="url(#gBear)" stroke="#9A6236" stroke-width="3"/><circle cx="164" cy="35" r="11" fill="#F3C7A2"/>'
+      + '<path d="M56 198 C 42 168, 50 128, 110 124 C 170 128, 178 168, 164 198 C 152 212, 68 212, 56 198 Z" fill="url(#gBear)" stroke="#9A6236" stroke-width="3" stroke-linejoin="round"/>'
+      + '<ellipse cx="86" cy="201" rx="19" ry="10" fill="#F0C493" stroke="#9A6236" stroke-width="2.6"/><ellipse cx="134" cy="201" rx="19" ry="10" fill="#F0C493" stroke="#9A6236" stroke-width="2.6"/>'
+      + '<path d="M88 130 L 78 116" stroke="#E9D6B0" stroke-width="8" stroke-linecap="round"/><path d="M132 130 L 142 116" stroke="#E9D6B0" stroke-width="8" stroke-linecap="round"/>'
+      + '<path d="M86 132 C 94 122, 126 122, 134 132 L 150 194 C 138 204, 82 204, 70 194 Z" fill="url(#gApron)" stroke="#C9A86A" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<rect x="92" y="158" width="36" height="26" rx="9" fill="#FFFDF6" stroke="#D9C293" stroke-width="2.4"/>'
+      + '<circle cx="110" cy="144" r="9" fill="#fff" stroke="#C9A86A" stroke-width="2.2"/><circle cx="110" cy="144" r="6.4" fill="url(#gRainbow)"/>'
+      + arms
+      + '<ellipse cx="110" cy="78" rx="58" ry="52" fill="url(#gBear)" stroke="#9A6236" stroke-width="3"/>'
+      + '<ellipse cx="82" cy="42" rx="14" ry="7" transform="rotate(-24 82 42)" fill="#fff" opacity=".25"/>'
+      + '<ellipse cx="76" cy="94" rx="10" ry="6" fill="#FF9E9E" opacity=".5"/><ellipse cx="144" cy="94" rx="10" ry="6" fill="#FF9E9E" opacity=".5"/>'
+      + '<ellipse cx="110" cy="96" rx="30" ry="23" fill="#FFF3E0"/>'
+      + '<ellipse cx="110" cy="88" rx="9" ry="7" fill="#3B2A20"/><ellipse cx="107" cy="85.5" rx="3" ry="2" fill="#fff" opacity=".35"/>'
+      + mouth + eyes
+      + '</svg>';
+  }
+
+  /* ---------- DOM helpers ---------- */
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  /* ---------- state ---------- */
+  var state = {
+    screen: 'menu',
+    mode: 'scan',
+    settings: { count: 5, notation: 'ko', bpm: 80, problems: 5 },
+    soundOn: true,
+    record: false,
+    result: null
+  };
+  var timers = [];
+  function schedule(fn, ms){
+    var id = setTimeout(function(){
+      var k = timers.indexOf(id); if (k >= 0) timers.splice(k, 1);
+      try { fn(); } catch(e){ try { window.__om.errors.push('timer: ' + String(e)); } catch(_){ } }
+    }, ms);
+    timers.push(id);
+    return id;
+  }
+  function clearTimers(){ timers.forEach(function(id){ clearTimeout(id); }); timers = []; }
+
+  var settingsKey = 'ongimart-rhythm-v1';
+  function loadSettings(){
+    try {
+      var raw = localStorage.getItem(settingsKey);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return;
+      if ([3,5,8].indexOf(o.count) >= 0) state.settings.count = o.count;
+      if (['ko','en','color'].indexOf(o.notation) >= 0) state.settings.notation = o.notation;
+      if ([65,80,98].indexOf(o.bpm) >= 0) state.settings.bpm = o.bpm;
+      if ([5,8].indexOf(o.problems) >= 0) state.settings.problems = o.problems;
+      if (typeof o.soundOn === 'boolean') state.soundOn = o.soundOn;
+    } catch(_){}
+  }
+  function saveSettings(){
+    try { localStorage.setItem(settingsKey, JSON.stringify({ count: state.settings.count, notation: state.settings.notation, bpm: state.settings.bpm, problems: state.settings.problems, soundOn: state.soundOn })); } catch(_){}
+  }
+
+  /* ---------- audio: warm marimba/bell chime, pure C-key tones ---------- */
+  var AC = null, master = null;
+  function ensureAudio(){
+    try {
+      if (AC) { if (AC.state === 'suspended') AC.resume().catch(function(){}); return AC; }
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return null;
+      AC = new Ctor();
+      master = AC.createGain();
+      master.gain.value = 0.9;
+      master.connect(AC.destination);
+      if (AC.state === 'suspended') AC.resume().catch(function(){});
+    } catch(_){ AC = null; }
+    return AC;
+  }
+  function playChime(freq, opt){
+    if (!state.soundOn) return;
+    var ac = ensureAudio(); if (!ac) return;
+    opt = opt || {};
+    var t0 = ac.currentTime + (opt.when || 0);
+    var dur = opt.dur || 0.9;
+    var vol = opt.vol == null ? 0.28 : opt.vol;
+    var parts = [[1, 1.0, dur], [2, 0.2, dur * 0.6], [3, 0.055, dur * 0.45], [4, 0.1, dur * 0.3]];
+    try {
+      parts.forEach(function(p){
+        var o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq * p[0];
+        var g = ac.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(vol * p[1], t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[2]);
+        o.connect(g); g.connect(master);
+        o.start(t0); o.stop(t0 + p[2] + 0.05);
+      });
+      var o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq;
+      var g2 = ac.createGain();
+      g2.gain.setValueAtTime(0.0001, t0);
+      g2.gain.linearRampToValueAtTime(vol * 0.2, t0 + 0.02);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.5);
+      o2.connect(g2); g2.connect(master);
+      o2.start(t0); o2.stop(t0 + dur * 0.5 + 0.05);
+    } catch(_){}
+  }
+  function playScan(freq){
+    if (!state.soundOn) return;
+    playChime(freq, { dur: 0.85, vol: 0.31 });
+    var ac = ensureAudio(); if (!ac) return;
+    try {
+      var t0 = ac.currentTime;
+      var o = ac.createOscillator(); o.type = 'sine'; o.frequency.value = freq * 6;
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.055, t0 + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.12);
+    } catch(_){}
+  }
+  function playTick(accent){
+    if (!state.soundOn) return;
+    var ac = ensureAudio(); if (!ac) return;
+    try {
+      var t0 = ac.currentTime;
+      var o = ac.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(accent ? 1180 : 900, t0);
+      o.frequency.exponentialRampToValueAtTime(accent ? 760 : 620, t0 + 0.05);
+      var g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(accent ? 0.11 : 0.07, t0 + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.09);
+    } catch(_){}
+  }
+  function playFanfare(){
+    if (!state.soundOn) return;
+    [0, 2, 4, 7].forEach(function(ni, i){
+      playChime(NOTES[ni].freq, { when: i * 0.14, dur: 1.05, vol: 0.25 });
+    });
+  }
+
+  /* ---------- turns ---------- */
+  function shuffled(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function buildSequence(set, n){
+    var out = [], bag = [];
+    while (out.length < n){
+      if (!bag.length){
+        bag = shuffled(set);
+        if (out.length && bag.length > 1 && bag[0] === out[out.length - 1]){ var t = bag[0]; bag[0] = bag[1]; bag[1] = t; }
+      }
+      out.push(bag.shift());
+    }
+    return out;
+  }
+
+  /* ---------- text helpers ---------- */
+  function hasBatchim(w){ var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return false; return ((c - 0xAC00) % 28) !== 0; }
+  function objJosa(w){ return hasBatchim(w) ? '을' : '를'; }
+  function copula(w){ return hasBatchim(w) ? '이에요' : '예요'; }
+  function plainNote(i){
+    var n = NOTES[i];
+    if (state.settings.notation === 'color') return '';
+    return state.settings.notation === 'en' ? n.en : n.ko;
+  }
+  function noteAria(i){
+    var n = NOTES[i];
+    if (state.settings.notation === 'color') return '색';
+    var lab = state.settings.notation === 'en' ? n.en : n.ko;
+    return n.high ? '높은 ' + lab : lab;
+  }
+  function bpmLabel(v){ return v === 65 ? '느리게 (65)' : v === 98 ? '빠르게 (98)' : '보통 (80)'; }
+  function countLabel(c){ return c === 3 ? '3음' : c === 8 ? '8음' : '5음'; }
+  function todayText(){
+    try {
+      var d = new Date();
+      var mm = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+      return d.getFullYear() + '.' + mm + '.' + dd;
+    } catch(_){ return ''; }
+  }
+  function metaText(result){
+    var s = state.settings;
+    var modeTxt = result.mode === 'scan' ? '박자 스캔' : '듣고 고르기';
+    var out = modeTxt + ' · ' + countLabel(s.count);
+    if (result.mode === 'scan') out += ' · ' + bpmLabel(s.bpm);
+    out += ' · ' + todayText();
+    return out;
+  }
+
+  /* ---------- component html ---------- */
+  function groceryHTML(noteIdx){
+    var n = NOTES[noteIdx];
+    return '<span class="grocery" style="--nc:' + n.color + '">'
+      + '<svg class="g-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GROCERY_SVG[n.id] + '</svg>'
+      + '<span class="g-tag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
+      + '</span>';
+  }
+  function notePillHTML(noteIdx, extra){
+    var n = NOTES[noteIdx];
+    var not = state.settings.notation;
+    var cls = 'note-pill' + (n.dark ? ' dark' : '') + (n.high ? ' high' : '') + (not === 'color' ? ' col-only' : '') + (extra ? ' ' + extra : '');
+    var inner = '';
+    if (not !== 'color'){
+      if (n.high) inner += '<span class="high-dot" aria-hidden="true"></span>';
+      inner += '<span class="np-txt">' + (not === 'en' ? n.en : n.ko) + '</span>';
+    } else if (n.high){
+      inner += '<span class="high-dot" aria-hidden="true"></span>';
+    }
+    return '<span class="' + cls + '" style="--nc:' + n.color + '"><span class="np-in">' + inner + '</span></span>';
+  }
+
+  /* ---------- topbar / screen chrome ---------- */
+  var progressPill, starPill, starCountEl, btnHome, brandPill, tbTitle, btnSound, btnRec;
+  function setProgress(cur, total){
+    if (progressPill) progressPill.textContent = cur + ' / ' + total;
+  }
+  function setStars(n){
+    if (starCountEl) starCountEl.textContent = String(n);
+  }
+  function updateChrome(){
+    var menu = state.screen === 'menu';
+    var play = state.screen === 'play';
+    btnHome.hidden = menu;
+    brandPill.hidden = !menu;
+    tbTitle.hidden = menu;
+    progressPill.hidden = !play;
+    starPill.hidden = menu;
+  }
+  function updateSoundUI(){
+    btnSound.textContent = state.soundOn ? '소리 ON' : '소리 OFF';
+    btnSound.setAttribute('aria-pressed', state.soundOn ? 'true' : 'false');
+    btnSound.classList.toggle('off', !state.soundOn);
+  }
+
+  /* ---------- mini receipt ---------- */
+  var receiptMini, rmList, rmEmpty;
+  function placeMini(where){
+    var slot = where === 'rhythm' ? $('#miniSlotRhythm') : $('#miniSlotListen');
+    if (slot && receiptMini.parentNode !== slot) slot.appendChild(receiptMini);
+  }
+  function miniReset(){ rmList.innerHTML = ''; rmEmpty.hidden = false; }
+  function addMiniRow(noteIdx){
+    rmEmpty.hidden = true;
+    var li = document.createElement('li');
+    li.className = 'rm-row';
+    li.innerHTML = notePillHTML(noteIdx, 'rm-pill') + '<span class="rm-nm">' + NOTES[noteIdx].item + '</span>' + STAR_SVG;
+    rmList.appendChild(li);
+    try { rmList.scrollTop = rmList.scrollHeight; } catch(_){}
+  }
+
+  /* ---------- flying items / floating +1 ---------- */
+  function spawnFlyHTML(html, from, to){
+    try {
+      var fly = document.createElement('div');
+      fly.className = 'fly-item';
+      fly.innerHTML = html;
+      var w = from.width, h = from.height;
+      fly.style.width = w + 'px';
+      fly.style.height = 'auto';
+      fly.style.left = from.left + 'px';
+      fly.style.top = from.top + 'px';
+      document.body.appendChild(fly);
+      var tx = (to.left + to.width / 2) - (from.left + w / 2);
+      var ty = (to.top + to.height * 0.42) - (from.top + h / 2);
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          fly.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(.26) rotate(16deg)';
+          fly.style.opacity = '0.2';
+        });
+      });
+      setTimeout(function(){ if (fly.parentNode) fly.parentNode.removeChild(fly); }, 580);
+    } catch(_){}
+  }
+  function floatPlus(rect){
+    try {
+      var f = document.createElement('div');
+      f.className = 'float-plus';
+      f.innerHTML = '+1 ' + STAR_SVG;
+      f.style.left = (rect.left + rect.width / 2) + 'px';
+      f.style.top = (rect.top + rect.height * 0.12) + 'px';
+      document.body.appendChild(f);
+      setTimeout(function(){ if (f.parentNode) f.parentNode.removeChild(f); }, 950);
+    } catch(_){}
+  }
+  function bumpBasket(id){
+    var b = document.getElementById(id); if (!b) return;
+    b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    setTimeout(function(){ if (b) b.classList.remove('bump'); }, 450);
+  }
+  function clearFlies(){
+    $all('.fly-item, .float-plus').forEach(function(el){ if (el.parentNode) el.parentNode.removeChild(el); });
+  }
+
+  /* ============================================================
+     MODE 1: 박자 스캔 (conveyor belt rhythm)
+     ============================================================ */
+  var itemsLayer, scanZone, beltEl, scanBtn, speechEl, basketRhythm;
+  var scan = null;
+  var ZONE_IN = 48, ZONE_OUT = 76, ZONE_CENTER = 62;
+  var SPEED = 70 / 3; /* % per beat: -8% -> 62% over 3 beats */
+
+  function scanX(i, now){
+    var t0 = scan.arrivals[i] - 3 * scan.beat;
+    return -8 + ((now - t0) / (3 * scan.beat)) * 70;
+  }
+  function setSpeech(text, cls){
+    if (!speechEl) return;
+    speechEl.textContent = text;
+    speechEl.className = 'speech' + (cls ? ' ' + cls : '');
+  }
+  function scheduleBelt(beat){
+    try { beltEl.style.setProperty('--stripe-dur', Math.max(120, Math.round(beat * 0.335)) + 'ms'); } catch(_){}
+  }
+  function startScanRound(){
+    var s = state.settings;
+    var seq = buildSequence(SETS[String(s.count)], s.problems);
+    var beat = 60000 / s.bpm;
+    var now = performance.now();
+    var enter0 = now + 450;
+    var arrivals = seq.map(function(_, i){ return enter0 + 3 * beat + i * 2 * beat; });
+    scan = {
+      seq: seq, beat: beat, enter0: enter0, arrivals: arrivals,
+      resolved: seq.map(function(){ return null; }),
+      els: [], stars: 0, lastBeat: -1, lastNow: now,
+      finishAt: arrivals[arrivals.length - 1] + 1.55 * beat,
+      running: true, raf: 0
+    };
+    itemsLayer.innerHTML = '';
+    scanZone.classList.remove('hot', 'boing');
+    miniReset(); setStars(0); setProgress(1, seq.length);
+    scheduleBelt(beat);
+    seq.forEach(function(noteIdx, i){
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'belt-item';
+      el.hidden = true;
+      el.dataset.i = String(i);
+      el.setAttribute('aria-label', NOTES[noteIdx].item + ' ' + noteAria(noteIdx) + ' 음');
+      el.innerHTML = groceryHTML(noteIdx) + notePillHTML(noteIdx, 'bi-pill');
+      el.addEventListener('click', function(ev){ ev.preventDefault(); doScanPress(); });
+      itemsLayer.appendChild(el);
+      scan.els.push(el);
+    });
+    setSpeech('물건이 스캔 칸에 들어오면 띡! 눌러요!', '');
+    scan.raf = requestAnimationFrame(scanFrame);
+  }
+  function shiftScan(delta){
+    if (!scan) return;
+    scan.enter0 += delta;
+    scan.arrivals = scan.arrivals.map(function(a){ return a + delta; });
+    scan.finishAt += delta;
+  }
+  function scanFrame(){
+    if (!scan || !scan.running) return;
+    var now = performance.now();
+    var gap = now - scan.lastNow;
+    if (gap > 1200) shiftScan(gap - 80);
+    scan.lastNow = now;
+    var beat = scan.beat;
+    var inZone = false, firstUnresolved = -1;
+    for (var i = 0; i < scan.seq.length; i++){
+      var res = scan.resolved[i];
+      var el = scan.els[i];
+      if (res === 'hit'){ if (!el.hidden) el.hidden = true; continue; }
+      var x = scanX(i, now);
+      if (res === null){
+        if (x >= ZONE_IN && x <= ZONE_OUT) inZone = true;
+        if (x > ZONE_OUT){
+          scan.resolved[i] = 'miss';
+          el.classList.add('missed');
+          setSpeech('다음 물건을 찍어요!', 'wait');
+        }
+      }
+      if (x < -10 || x > 108){
+        if (!el.hidden) el.hidden = true;
+      } else {
+        if (el.hidden) el.hidden = false;
+        el.style.left = x.toFixed(2) + '%';
+      }
+      if (firstUnresolved < 0 && scan.resolved[i] === null) firstUnresolved = i;
+    }
+    scanZone.classList.toggle('hot', inZone);
+    setProgress(firstUnresolved >= 0 ? firstUnresolved + 1 : scan.seq.length, scan.seq.length);
+    if (now >= scan.enter0){
+      var bi = Math.floor((now - scan.enter0) / beat);
+      if (bi - scan.lastBeat > 4) scan.lastBeat = bi - 1;
+      while (scan.lastBeat < bi){
+        scan.lastBeat++;
+        if (now <= scan.finishAt) playTick(scan.lastBeat % 2 === 1 && scan.lastBeat >= 3);
+      }
+    }
+    if (now >= scan.finishAt){ finishScan(); return; }
+    scan.raf = requestAnimationFrame(scanFrame);
+  }
+  function doScanPress(){
+    if (state.screen !== 'play' || state.mode !== 'scan' || !scan) return;
+    ensureAudio();
+    scanBtn.classList.remove('press'); void scanBtn.offsetWidth; scanBtn.classList.add('press');
+    setTimeout(function(){ if (scanBtn) scanBtn.classList.remove('press'); }, 140);
+    tryScan();
+  }
+  function tryScan(){
+    if (!scan || !scan.running) return;
+    var now = performance.now();
+    var hit = -1, best = 999, upcoming = false;
+    for (var i = 0; i < scan.seq.length; i++){
+      if (scan.resolved[i]) continue;
+      var x = scanX(i, now);
+      if (x >= ZONE_IN && x <= ZONE_OUT){
+        var d = Math.abs(x - ZONE_CENTER);
+        if (d < best){ best = d; hit = i; }
+      } else if (x > -12 && x < ZONE_IN){
+        upcoming = true;
+      }
+    }
+    if (hit >= 0){ hitScanItem(hit); return; }
+    if (upcoming) setSpeech('조금 기다려요!', 'wait');
+    else setSpeech('다음 물건을 찍어요!', 'wait');
+  }
+  function hitScanItem(i){
+    var el = scan.els[i];
+    var noteIdx = scan.seq[i];
+    var n = NOTES[noteIdx];
+    scan.resolved[i] = 'hit';
+    scan.stars++;
+    var rect = el.getBoundingClientRect();
+    var bRect = basketRhythm.getBoundingClientRect();
+    spawnFlyHTML(el.innerHTML, rect, bRect);
+    el.hidden = true;
+    playScan(n.freq);
+    scanZone.classList.remove('boing'); void scanZone.offsetWidth; scanZone.classList.add('boing');
+    bumpBasket('basketRhythm');
+    floatPlus(rect);
+    addMiniRow(noteIdx);
+    setStars(scan.stars);
+    var pn = plainNote(noteIdx);
+    setSpeech('띡! ' + (pn ? pn + ' ' : '') + n.item + ' 담았어요!', 'good');
+    var fu = -1;
+    for (var k = 0; k < scan.seq.length; k++){ if (scan.resolved[k] === null){ fu = k; break; } }
+    setProgress(fu >= 0 ? fu + 1 : scan.seq.length, scan.seq.length);
+  }
+  function finishScan(){
+    if (!scan) return;
+    scan.running = false;
+    if (scan.raf) cancelAnimationFrame(scan.raf);
+    var items = scan.seq.map(function(noteIdx, i){ return { noteIdx: noteIdx, ok: scan.resolved[i] === 'hit' }; });
+    scanZone.classList.remove('hot');
+    scan = null;
+    var stars = items.filter(function(it){ return it.ok; }).length;
+    showReceipt({ mode: 'scan', items: items, stars: stars, total: items.length });
+  }
+
+  /* ============================================================
+     MODE 2: 듣고 고르기 (listen & pick)
+     ============================================================ */
+  var cardsRow, bubbleEl, listenHintEl, orderBear, basketListen;
+  var listen = null;
+
+  function setListenHint(text, cls){
+    if (!listenHintEl) return;
+    listenHintEl.textContent = text;
+    listenHintEl.className = 'order-sub' + (cls ? ' ' + cls : '');
+  }
+  function startListenRound(){
+    var s = state.settings;
+    var seq = buildSequence(SETS[String(s.count)], s.problems);
+    listen = { seq: seq, idx: 0, stars: 0, results: [], locked: false };
+    miniReset(); setStars(0);
+    renderListenProblem();
+    schedule(function(){ playTarget(); pulseTarget(); }, 420);
+  }
+  function renderListenProblem(){
+    var ls = listen; if (!ls) return;
+    var target = ls.seq[ls.idx];
+    var set = SETS[String(state.settings.count)];
+    var others = shuffled(set.filter(function(i){ return i !== target; })).slice(0, 2);
+    var cards = shuffled([target].concat(others));
+    var not = state.settings.notation;
+    var pillHtml = notePillHTML(target, 'tg-pill');
+    bubbleEl.innerHTML = '<span>들려오는</span> ' + pillHtml + '<span>' + (not === 'color' ? '소리와 같은 색 물건을 골라요!' : '소리와 같은 물건을 골라요!') + '</span>';
+    setListenHint('같은 음표 물건을 골라 담아요.', '');
+    cardsRow.innerHTML = '';
+    cards.forEach(function(ni){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pick-card';
+      b.dataset.note = String(ni);
+      b.setAttribute('aria-label', NOTES[ni].item + ' ' + noteAria(ni) + ' 음');
+      b.innerHTML = '<span class="pc-check" aria-hidden="true">' + CHECK_SVG + '</span>'
+        + groceryHTML(ni)
+        + '<span class="pc-name">' + NOTES[ni].item + '</span>'
+        + notePillHTML(ni, 'pc-pill');
+      b.addEventListener('click', function(){ handlePick(ni, b); });
+      cardsRow.appendChild(b);
+    });
+    setProgress(ls.idx + 1, ls.seq.length);
+    ls.locked = false;
+  }
+  function playTarget(){
+    if (!listen) return;
+    var n = NOTES[listen.seq[listen.idx]];
+    playChime(n.freq, { dur: 1.15, vol: 0.3 });
+  }
+  function pulseTarget(){
+    var p = $('#listenBubble .tg-pill');
+    if (p){ p.classList.remove('pulse'); void p.offsetWidth; p.classList.add('pulse'); }
+    if (orderBear){ orderBear.classList.remove('speak'); void orderBear.offsetWidth; orderBear.classList.add('speak'); }
+  }
+  function handlePick(ni, cardEl){
+    var ls = listen; if (!ls || ls.locked) return;
+    ensureAudio();
+    var target = ls.seq[ls.idx];
+    if (ni === target){
+      ls.locked = true;
+      var n = NOTES[target];
+      playScan(n.freq);
+      cardEl.classList.remove('wobble');
+      cardEl.classList.add('ok');
+      var g = cardEl.querySelector('.grocery');
+      var from = cardEl.getBoundingClientRect();
+      spawnFlyHTML(g ? g.outerHTML : groceryHTML(target), from, basketListen.getBoundingClientRect());
+      bumpBasket('basketListen');
+      floatPlus(g ? g.getBoundingClientRect() : from);
+      ls.stars++;
+      ls.results.push({ noteIdx: target, ok: true });
+      addMiniRow(target); setStars(ls.stars);
+      var pn = plainNote(target);
+      setListenHint('딱 맞았어요! ' + (pn ? pn + ' ' : '') + n.item + ' 담았어요!', 'good');
+      schedule(function(){
+        if (!listen) return;
+        listen.idx++;
+        if (listen.idx >= listen.seq.length){ finishListen(); return; }
+        renderListenProblem();
+        schedule(function(){ playTarget(); pulseTarget(); }, 480);
+      }, 900);
+    } else {
+      playChime(NOTES[ni].freq, { dur: 0.62, vol: 0.15 });
+      cardEl.classList.remove('wobble'); void cardEl.offsetWidth; cardEl.classList.add('wobble');
+      schedule(function(){ if (cardEl) cardEl.classList.remove('wobble'); }, 520);
+      var not = state.settings.notation;
+      if (not === 'color'){
+        setListenHint('그건 다른 색 물건' + copula('건') + '. 같은 색 물건을 골라요!', 'warn');
+      } else {
+        setListenHint('그건 ' + plainNote(ni) + ' ' + NOTES[ni].item + copula(NOTES[ni].item) + '. ' + plainNote(target) + ' ' + NOTES[target].item + objJosa(NOTES[target].item) + ' 골라요!', 'warn');
+      }
+    }
+  }
+  function finishListen(){
+    var items = listen.results.slice();
+    var total = listen.seq.length;
+    listen = null;
+    showReceipt({ mode: 'listen', items: items, stars: items.length, total: total });
+  }
+
+  /* ============================================================
+     RECEIPT
+     ============================================================ */
+  var receiptMetaEl, receiptList, receiptStars, receiptMsg, receiptBear;
+  function showReceipt(result){
+    clearTimers();
+    if (scan){ scan.running = false; if (scan.raf) cancelAnimationFrame(scan.raf); scan = null; }
+    listen = null;
+    clearFlies();
+    if (itemsLayer) itemsLayer.innerHTML = '';
+    if (scanZone) scanZone.classList.remove('hot', 'boing');
+    state.result = result;
+    state.screen = 'receipt';
+    document.body.dataset.screen = 'receipt';
+    $all('.screen').forEach(function(el){ el.hidden = true; });
+    $('#screen-receipt').hidden = false;
+    updateChrome();
+    receiptMetaEl.textContent = metaText(result);
+    receiptList.innerHTML = '';
+    result.items.forEach(function(it){
+      var n = NOTES[it.noteIdx];
+      var li = document.createElement('li');
+      li.className = 'rc-row' + (it.ok ? '' : ' missed');
+      var status = it.ok ? STAR_SVG : (STAR_HOLLOW_SVG + '<span class="rc-skip">건너뜀</span>');
+      li.innerHTML = notePillHTML(it.noteIdx, 'rc-pill') + '<span class="rc-name">' + n.item + '</span>' + '<span class="rc-status">' + status + '</span>';
+      receiptList.appendChild(li);
+    });
+    receiptStars.innerHTML = STAR_SVG + ' <b>' + result.stars + '</b> / ' + result.total;
+    var msg;
+    if (result.stars === result.total) msg = '모두 계산했어요! 최고예요!';
+    else if (result.stars > 0) msg = result.stars + '개를 계산했어요! 잘했어요!';
+    else msg = '천천히 다시 해 봐요!';
+    receiptMsg.textContent = msg;
+    setStars(result.stars);
+    playFanfare();
+    window.__om.lastResult = { mode: result.mode, stars: result.stars, total: result.total, items: result.items.length };
+  }
+
+  /* ============================================================
+     SCREEN SWITCHING
+     ============================================================ */
+  function stopActiveRound(){
+    clearTimers();
+    if (scan){ scan.running = false; if (scan.raf) cancelAnimationFrame(scan.raf); scan = null; }
+    listen = null;
+    clearFlies();
+    if (itemsLayer) itemsLayer.innerHTML = '';
+    if (scanZone) scanZone.classList.remove('hot', 'boing');
+    ['basketRhythm', 'basketListen'].forEach(function(id){
+      var b = document.getElementById(id); if (b) b.classList.remove('bump');
+    });
+  }
+  function showScreen(name){
+    stopActiveRound();
+    $all('.screen').forEach(function(el){ el.hidden = true; });
+    if (name === 'menu') $('#screen-menu').hidden = false;
+    else if (name === 'receipt') $('#screen-receipt').hidden = false;
+    state.screen = name;
+    document.body.dataset.screen = name;
+    updateChrome();
+    if (name === 'menu'){
+      state.result = null;
+      setStars(0);
+    }
+  }
+  function startGame(mode){
+    ensureAudio();
+    state.mode = mode;
+    state.result = null;
+    clearTimers();
+    if (scan){ scan.running = false; if (scan.raf) cancelAnimationFrame(scan.raf); scan = null; }
+    listen = null;
+    clearFlies();
+    $all('.screen').forEach(function(el){ el.hidden = true; });
+    $('#screen-play').hidden = false;
+    $('#view-rhythm').hidden = mode !== 'scan';
+    $('#view-listen').hidden = mode !== 'listen';
+    state.screen = 'play';
+    document.body.dataset.screen = 'play';
+    document.body.dataset.mode = mode;
+    updateChrome();
+    if (mode === 'scan'){ placeMini('rhythm'); startScanRound(); }
+    else { placeMini('listen'); startListenRound(); }
+    window.__om.lastStart = { mode: mode, settings: JSON.parse(JSON.stringify(state.settings)) };
+  }
+
+  /* ---------- record mode ---------- */
+  function enterRecord(){
+    state.record = true;
+    document.body.classList.add('record');
+    window.__om.record = true;
+  }
+  function exitRecord(){
+    state.record = false;
+    document.body.classList.remove('record');
+    window.__om.record = false;
+  }
+
+  /* ---------- menu sync ---------- */
+  function syncMenuUI(){
+    $all('.mode-card').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false'); });
+    $all('.opt-pill').forEach(function(b){
+      var g = b.dataset.group;
+      var cur = state.settings[g];
+      b.setAttribute('aria-pressed', String(cur) === b.dataset.value ? 'true' : 'false');
+    });
+    updateSoundUI();
+  }
+
+  /* ---------- init ---------- */
+  function buildZigzag(){
+    var pts = ['M0 0', 'H400'];
+    for (var x = 400; x > 0; x -= 16){
+      pts.push('L' + (x - 8) + ' 14');
+      if (x - 16 >= 0) pts.push('L' + (x - 16) + ' 0');
+    }
+    pts.push('Z');
+    var zp = $('#zigPath'); if (zp) zp.setAttribute('d', pts.join(' '));
+  }
+
+  function init(){
+    progressPill = $('#progressPill');
+    starPill = $('#starPill');
+    starCountEl = $('#starCount');
+    btnHome = $('#btnHome');
+    brandPill = $('#brandPill');
+    tbTitle = $('#tbTitle');
+    btnSound = $('#btnSound');
+    btnRec = $('#btnRec');
+    itemsLayer = $('#itemsLayer');
+    scanZone = $('#scanZone');
+    beltEl = $('#belt');
+    scanBtn = $('#btnScan');
+    speechEl = $('#rhythmSpeech');
+    basketRhythm = $('#basketRhythm');
+    cardsRow = $('#cardsRow');
+    bubbleEl = $('#listenBubble');
+    listenHintEl = $('#listenHint');
+    orderBear = $('#orderBear');
+    basketListen = $('#basketListen');
+    receiptMini = $('#receiptMini');
+    rmList = $('#rmList');
+    rmEmpty = $('#rmEmpty');
+    receiptMetaEl = $('#receiptMeta');
+    receiptList = $('#receiptList');
+    receiptStars = $('#receiptStars');
+    receiptMsg = $('#receiptMsg');
+    receiptBear = $('#bearReceipt');
+
+    // mascots
+    $('#menuBear').innerHTML = bearHTML('smile');
+    $('#bearRhythm').innerHTML = bearHTML('smile');
+    orderBear.innerHTML = bearHTML('smile');
+    receiptBear.innerHTML = bearHTML('cheer');
+
+    loadSettings();
+    syncMenuUI();
+    updateChrome();
+    buildZigzag();
+    setStars(0);
+    miniReset();
+    placeMini('rhythm');
+
+    // mode cards
+    $all('.mode-card').forEach(function(b){
+      b.addEventListener('click', function(){
+        ensureAudio();
+        state.mode = b.dataset.mode;
+        syncMenuUI();
+      });
+    });
+    // option pills
+    $all('.opt-pill').forEach(function(b){
+      b.addEventListener('click', function(){
+        ensureAudio();
+        var g = b.dataset.group, v = b.dataset.value;
+        state.settings[g] = g === 'notation' ? v : parseInt(v, 10);
+        syncMenuUI();
+        saveSettings();
+      });
+    });
+    $('#btnStart').addEventListener('click', function(){ startGame(state.mode); });
+    btnHome.addEventListener('click', function(){ showScreen('menu'); });
+    btnSound.addEventListener('click', function(){
+      state.soundOn = !state.soundOn;
+      updateSoundUI();
+      saveSettings();
+      if (state.soundOn){ ensureAudio(); playTick(false); }
+    });
+    btnRec.addEventListener('click', function(){ enterRecord(); });
+    $('#btnExitRec').addEventListener('click', function(){ exitRecord(); });
+    scanBtn.addEventListener('click', function(ev){ ev.preventDefault(); doScanPress(); });
+    $('#btnReplay').addEventListener('click', function(){ ensureAudio(); playTarget(); pulseTarget(); });
+    $('#btnAgain').addEventListener('click', function(){
+      var m = state.result && state.result.mode ? state.result.mode : state.mode;
+      startGame(m);
+    });
+    $('#btnMenu').addEventListener('click', function(){ showScreen('menu'); });
+
+    // first gesture unlocks audio
+    document.addEventListener('pointerdown', function(){ ensureAudio(); }, { once: true, capture: true });
+
+    // keyboard
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' || e.key === 'Esc'){
+        if (state.record){ e.preventDefault(); exitRecord(); }
+        return;
+      }
+      if (e.code === 'Space' || e.key === ' '){
+        if (state.screen === 'play' && state.mode === 'scan'){
+          var ae = document.activeElement;
+          if (ae && (ae.tagName === 'BUTTON' || ae.tagName === 'A' || ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+          e.preventDefault();
+          if (!e.repeat) doScanPress();
+        }
+      }
+    });
+
+    // tab sleep: shift scan timeline on return
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden){ if (scan && scan.running) scan.hiddenAt = performance.now(); }
+      else if (scan && scan.running){
+        scan.lastNow = performance.now();
+        if (scan.hiddenAt){ shiftScan(Math.max(0, performance.now() - scan.hiddenAt) + 100); scan.hiddenAt = 0; }
+      }
+    });
+
+    window.__om.snapshot = function(){
+      return {
+        screen: state.screen, mode: state.mode, record: state.record, soundOn: state.soundOn,
+        settings: JSON.parse(JSON.stringify(state.settings)),
+        stars: starCountEl ? starCountEl.textContent : '0',
+        progress: progressPill ? progressPill.textContent : '',
+        scan: scan ? { total: scan.seq.length, resolved: scan.resolved.slice(), hot: scanZone.classList.contains('hot') } : null,
+        listen: listen ? { idx: listen.idx, total: listen.seq.length, stars: listen.stars, locked: listen.locked } : null,
+        result: state.result ? { mode: state.result.mode, stars: state.result.stars, total: state.result.total } : null,
+        overflowX: document.documentElement.scrollWidth - window.innerWidth,
+        overflowY: document.documentElement.scrollHeight - window.innerHeight
+      };
+    };
+    window.__om.ready = true;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
