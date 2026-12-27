@@ -231,6 +231,48 @@
     border-color: var(--gold-light);
   }
 
+  /* Downloadable composer guide & worksheet PDF */
+  .pdf-dl-line {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(180deg, #1b3a30, #152e26);
+    color: var(--gold-light);
+    font-family: "Hahmlet", serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.28), inset 0 0 0 1.5px rgba(237,214,164,0.16);
+  }
+  .pdf-dl-line:active { transform: scale(0.96); }
+  .pdf-dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 42px;
+    margin: 10px 0 2px;
+    padding: 0 11px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold);
+    background: linear-gradient(180deg, #fdf7ea, #e9d8b5);
+    color: var(--ink);
+    font-family: "Hahmlet", serif;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.2), inset 0 0 0 1.5px rgba(255,255,255,0.5);
+  }
+  .pdf-dl-btn:active { transform: scale(0.96); }
+
   /* HUD */
   .hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .hud-box {
@@ -725,6 +767,8 @@
     <div class="best-line" id="bestLine">✦ 최고 기록에 도전해 보세요! ✦</div>
   </section>
 
+  <a class="pdf-dl-line" href="classical-composers-guide-and-worksheet.pdf" download="클래식_작곡가_도감_워크지.pdf">도감·워크지 PDF 받기 <span aria-hidden="true">↓</span></a>
+
   <main class="board easy" id="board" aria-label="카드 뒤집기 보드"></main>
 </div>
 
@@ -797,6 +841,7 @@
     <span class="modal-badge">✦ 14명의 클래식 거장 ✦</span>
     <h2 class="modal-title">작곡가 음악 도감</h2>
     <p class="brand-sub" style="margin-top:4px;">버튼을 눌러 대표 멜로디를 듣거나, YouTube 링크로 전곡 명연주를 감상할 수 있어요.</p>
+    <a class="pdf-dl-btn" href="classical-composers-guide-and-worksheet.pdf" download="클래식_작곡가_도감_워크지.pdf">도감·워크지 PDF 받기 <span aria-hidden="true">↓</span></a>
     <div class="library-list" id="libraryList">
       <div class="lib-item" data-cid="beethoven">
         <div class="lib-thumb"><img src="assets/beethoven.jpg" alt="베토벤"></div>
