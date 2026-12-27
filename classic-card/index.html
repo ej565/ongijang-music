@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="온기장이(@ongijang)의 클래식 카드 뒤집기 — 작곡가와 대표곡을 짝지어 맞추는 무료 음악 수업 놀이.">
+<title>온기 클래식 카드 뒤집기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    --bg-top: #f4f7fb;
+    --bg-bottom: #f7f4ee;
+    --surface: #ffffff;
+    --line: #e5ebf2;
+    --line-soft: #edf1f6;
+    --tint: #f6f8fb;
+    --ink: #1f2430;
+    --ink-2: #3a4354;
+    --ink-soft: #515c6c;
+    --ink-faint: #6b7787;
+    --blue: #1466b0;
+    --blue-soft: #eaf5ff;
+    --green: #34c759;
+    --do: #ef5350;
+    --re: #fb8c00;
+    --mi: #fdd835;
+    --pa: #43a047;
+    --sol: #29b6f6;
+    --la: #5c6bc0;
+    --si: #ab47bc;
+    --charcoal: #1f2430;
+    --shadow: 0 10px 28px rgba(31, 36, 48, 0.06);
+    --shadow-sm: 0 4px 12px rgba(31, 36, 48, 0.05);
+    --radius: 22px;
+    --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg-bottom);
+    background-image:
+      radial-gradient(55% 30% at 6% -6%, rgba(41, 182, 246, 0.13) 0%, rgba(41, 182, 246, 0) 70%),
+      radial-gradient(50% 28% at 100% 0%, rgba(253, 216, 53, 0.17) 0%, rgba(253, 216, 53, 0) 70%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  button { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  .app { width: min(100% - 24px, 1040px); margin: 0 auto; }
+
+  /* ---------- header ---------- */
+  .site-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: calc(16px + env(safe-area-inset-top, 0px)) 2px 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    position: relative;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: -2.5px;
+    border-radius: 50%;
+    background: conic-gradient(var(--do) 0 14.28%, var(--re) 0 28.56%, var(--mi) 0 42.84%, var(--pa) 0 57.12%, var(--sol) 0 71.4%, var(--la) 0 85.68%, var(--si) 0 100%);
+    z-index: 0;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #fff;
+    z-index: 1;
+  }
+  .brand-mark svg { position: relative; z-index: 2; width: 23px; height: 23px; color: var(--charcoal); display: block; }
+  .brand-text { display: flex; flex-direction: column; min-width: 0; }
+  .brand-kicker { font-size: 12px; font-weight: 700; color: var(--ink-soft); line-height: 1.25; letter-spacing: 0.01em; }
+  .brand-title { margin: 0; font-size: clamp(19px, 4.8vw, 25px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+
+  .head-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .pill-btn:active { transform: scale(0.96); }
+  .pill-btn .ico { width: 17px; height: 17px; flex: 0 0 auto; display: block; }
+  .pill-btn .ico-off { display: none; }
+  .pill-btn.is-off { color: var(--ink-faint); background: var(--tint); }
+  .pill-btn.is-off .ico-on { display: none; }
+  .pill-btn.is-off .ico-off { display: block; }
+
+  /* ---------- control card ---------- */
+  .control-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px;
+    background: #f1f5fa;
+    border: 1px solid var(--line-soft);
+    border-radius: 17px;
+  }
+  .mode-btn {
+    min-height: 44px;
+    padding: 0 3px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: clamp(11.5px, 3.05vw, 13.5px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  }
+  .mode-btn:active { transform: scale(0.97); }
+  .mode-btn.active { background: var(--charcoal); color: #fff; box-shadow: 0 6px 14px rgba(31, 36, 48, 0.22); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stat {
+    background: var(--tint);
+    border: 1px solid var(--line-soft);
+    border-radius: 15px;
+    padding: 7px 5px 8px;
+    text-align: center;
+    min-width: 0;
+  }
+  .stat-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.3; }
+  .stat-val {
+    display: block;
+    font-size: clamp(15px, 4vw, 19px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-val small { font-size: 0.66em; font-weight: 700; color: var(--ink-soft); margin-left: 1px; letter-spacing: -0.03em; }
+  .stat-val.is-empty { color: var(--ink-faint); font-weight: 800; }
+
+  .player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    background: var(--tint);
+    border: 1px solid var(--line-soft);
+    border-radius: 17px;
+    padding: 8px 10px;
+  }
+  .player-thumb {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: linear-gradient(145deg, #ffffff, #eaf3fc);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: var(--ink-faint);
+  }
+  .player-thumb svg { width: 21px; height: 21px; display: block; }
+  .player-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+  .player.is-playing .player-thumb { animation: thumbPulse 1.5s ease-in-out infinite; }
+  @keyframes thumbPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(41, 182, 246, 0.0); }
+    50% { box-shadow: 0 0 0 5px rgba(41, 182, 246, 0.22); }
+  }
+  .player-info { flex: 1; min-width: 0; }
+  .player-title { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-desc { font-size: 11.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .play-toggle {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 13px;
+    background: var(--charcoal);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+  }
+  .play-toggle:active { transform: scale(0.96); }
+  .play-toggle:disabled { opacity: 0.36; cursor: default; }
+  .play-toggle.is-playing { background: #333c4f; }
+
+  @media (min-width: 880px) {
+    .control-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      grid-template-areas: "tabs player" "stats player";
+      align-items: center;
+      column-gap: 18px;
+      row-gap: 10px;
+      padding: 16px 18px;
+    }
+    .mode-tabs { grid-area: tabs; }
+    .stats { grid-area: stats; }
+    .player { grid-area: player; }
+  }
+
+  /* ---------- board & cards ---------- */
+  .board { display: grid; gap: 10px; perspective: 1200px; --cw: 120px; }
+  .board.m-s1, .board.m-s2, .board.m-s3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board.m-all { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+
+  .card {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: inherit;
+    font-family: inherit;
+    cursor: pointer;
+    perspective: 900px;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    animation: dealIn 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+  @keyframes dealIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  .card:focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; border-radius: 14px; }
+
+  .card-inner {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 0.46s cubic-bezier(0.22, 0.82, 0.26, 1.06);
+    will-change: transform;
+  }
+  .card.flipped .card-inner, .card.matched .card-inner { transform: rotateY(180deg); }
+
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: max(11px, calc(var(--cw) * 0.105));
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* card back: soft ivory-white + pastel border + 7 rainbow dots + note/number badge */
+  .card-back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #ffffff 0%, #fbf8f1 100%);
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 8px 18px rgba(31, 36, 48, 0.07), inset 0 1px 0 #ffffff;
+  }
+  .back-dots {
+    position: absolute;
+    top: calc(var(--cw) * 0.085);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: max(3px, calc(var(--cw) * 0.03));
+  }
+  .back-dots i {
+    display: block;
+    width: max(4px, calc(var(--cw) * 0.05));
+    height: max(4px, calc(var(--cw) * 0.05));
+    border-radius: 50%;
+  }
+  .back-badge {
+    width: 52%;
+    min-width: 32px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    background: #ffffff;
+    border: 1.5px solid var(--line);
+    box-shadow: 0 4px 10px rgba(31, 36, 48, 0.06);
+    margin-top: 5%;
+  }
+  .back-note {
+    font-size: max(12px, calc(var(--cw) * 0.175));
+    font-weight: 900;
+    line-height: 1;
+    color: var(--la);
+    background: linear-gradient(135deg, var(--do) 0%, var(--re) 20%, var(--pa) 48%, var(--sol) 68%, var(--la) 84%, var(--si) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .back-num {
+    font-size: max(11px, calc(var(--cw) * 0.155));
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* card front: clean white + portrait or rainbow desk-bell + name/piece */
+  .card-front {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 8px 18px rgba(31, 36, 48, 0.08);
+    padding: calc(var(--cw) * 0.055);
+    text-align: center;
+  }
+  .kind {
+    align-self: flex-start;
+    flex: 0 0 auto;
+    font-size: max(8px, calc(var(--cw) * 0.062));
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    padding: max(2px, calc(var(--cw) * 0.024)) max(6px, calc(var(--cw) * 0.052));
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .kind-composer { background: #e6f3fd; color: var(--blue); }
+  .kind-piece { background: #fff3d6; color: #8f5a00; }
+
+  .art {
+    position: relative;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: max(3px, calc(var(--cw) * 0.035));
+    border-radius: max(8px, calc(var(--cw) * 0.075));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .art-photo { background: #faf3e2; }
+  .art-photo img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
+  .art-bell { background: linear-gradient(180deg, #ffffff 0%, var(--bell-soft, #eef5fc) 100%); border: 1px solid var(--line-soft); }
+  .art-bell svg { width: 72%; max-width: 104px; aspect-ratio: 1 / 1; height: auto; display: block; color: var(--bell, var(--sol)); }
+
+  .front-text { width: 100%; flex: 0 0 auto; margin-top: max(4px, calc(var(--cw) * 0.045)); min-width: 0; }
+  .ftitle {
+    font-size: clamp(11px, calc(var(--cw) * 0.15), 19px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .front-piece .ftitle {
+    font-size: clamp(10px, calc(var(--cw) * 0.125), 17px);
+    line-height: 1.2;
+    -webkit-line-clamp: 3;
+  }
+  .fsub {
+    margin-top: 2px;
+    font-size: clamp(8px, calc(var(--cw) * 0.085), 11.5px);
+    font-weight: 600;
+    color: var(--ink-faint);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .check {
+    position: absolute;
+    top: max(5px, calc(var(--cw) * 0.05));
+    right: max(5px, calc(var(--cw) * 0.05));
+    z-index: 4;
+    width: max(18px, calc(var(--cw) * 0.165));
+    height: max(18px, calc(var(--cw) * 0.165));
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 2px 6px rgba(52, 199, 89, 0.42), 0 0 0 2px #ffffff;
+    display: none;
+    place-items: center;
+  }
+  .check svg { width: 62%; height: 62%; display: block; }
+  .card.matched .check { display: grid; animation: popIn 0.34s cubic-bezier(0.2, 1.4, 0.4, 1); }
+  @keyframes popIn { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .card.matched { cursor: default; }
+  .card.matched .card-front { box-shadow: 0 10px 22px rgba(31, 36, 48, 0.1); }
+  .card.matched .card-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 3px;
+    pointer-events: none;
+    background: conic-gradient(from 0deg, var(--do), var(--re), var(--mi), var(--pa), var(--sol), var(--la), var(--si), var(--do));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  .card.playing .card-front { animation: cardPulse 1.5s ease-in-out infinite; }
+  @keyframes cardPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(41, 182, 246, 0.32), 0 8px 18px rgba(31, 36, 48, 0.08); }
+    50% { box-shadow: 0 0 0 6px rgba(41, 182, 246, 0.2), 0 12px 26px rgba(41, 182, 246, 0.34); }
+  }
+
+  .card.wrong .card-front { animation: cardShake 0.36s ease; }
+  @keyframes cardShake {
+    0%, 100% { transform: rotateY(180deg) translateX(0); }
+    25% { transform: rotateY(180deg) translateX(-5px); }
+    75% { transform: rotateY(180deg) translateX(5px); }
+  }
+
+  @media (max-width: 799px) {
+    .board.m-all .kind { display: none; }
+    .board.m-all .fsub { display: none; }
+    .board.m-all .front-text { margin-top: max(3px, calc(var(--cw) * 0.04)); }
+    .board.m-all .ftitle { font-size: clamp(9.5px, calc(var(--cw) * 0.135), 15px); letter-spacing: -0.04em; }
+    .board.m-all .front-piece .ftitle { font-size: clamp(9px, calc(var(--cw) * 0.118), 14px); }
+    .board.m-all .card-front { padding: calc(var(--cw) * 0.04); }
+  }
+  @media (min-width: 560px) {
+    .board.m-s1 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .board.m-s2, .board.m-s3 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .board.m-all { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  }
+  @media (min-width: 800px) {
+    .board.m-s1, .board.m-s2, .board.m-s3 { gap: 14px; }
+    .board.m-all { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+  }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 22px 8px 4px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+  .foot-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 800; text-decoration: none; }
+  .foot-link:active { opacity: 0.7; }
+
+  /* ---------- modals ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    background: rgba(31, 36, 48, 0.42);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .modal-card {
+    width: 100%;
+    max-width: 430px;
+    max-height: 86vh;
+    max-height: 86dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(31, 36, 48, 0.25);
+    padding: 18px 16px 16px;
+    text-align: center;
+  }
+  .modal-card.modal-wide { max-width: 600px; }
+
+  .modal-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .modal-title { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.2; color: var(--ink); }
+  .modal-sub { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--ink-soft); word-break: keep-all; }
+
+  .story-head { display: flex; align-items: center; gap: 13px; text-align: left; margin-bottom: 10px; }
+  .story-portrait {
+    flex: 0 0 92px;
+    width: 92px;
+    height: 104px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #faf3e2;
+    border: 1.5px solid var(--line);
+  }
+  .story-portrait img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; }
+  .story-meta { flex: 1; min-width: 0; }
+  .modal-life { margin-top: 2px; font-size: 12px; font-weight: 700; color: var(--ink-faint); }
+  .modal-piece { margin-top: 4px; font-size: 15px; font-weight: 900; color: var(--blue); line-height: 1.3; word-break: keep-all; }
+  .modal-artist { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.35; }
+
+  .yt-row { margin: 2px 0 10px; }
+  .yt-static-link {
+    display: none;
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 12.5px;
+    text-decoration: none;
+    border: 1.5px solid #cfe6fa;
+    background: #f2f9ff;
+    border-radius: 999px;
+    padding: 10px 15px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .yt-static-link.active { display: inline-block; }
+  .yt-static-link:active { transform: scale(0.97); }
+  .yt-note { display: block; margin-top: 5px; font-size: 11px; font-weight: 600; color: var(--ink-faint); }
+
+  .story-box {
+    text-align: left;
+    background: var(--tint);
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .story-box strong { display: block; font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 3px; }
+
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+  .btn-row > button { flex: 1; min-width: 0; }
+  .btn-dark, .btn-ghost {
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .btn-dark { background: var(--charcoal); color: #fff; border: 0; box-shadow: 0 6px 14px rgba(31, 36, 48, 0.18); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-dark:active, .btn-ghost:active { transform: scale(0.97); }
+  .btn-dark:disabled, .btn-ghost:disabled { opacity: 0.36; cursor: default; }
+
+  .win-rainbow { display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; }
+  .win-rainbow i { display: block; width: 9px; height: 9px; border-radius: 50%; }
+  .win-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 8px; }
+  .win-stat { background: var(--tint); border: 1px solid var(--line-soft); border-radius: 16px; padding: 11px 8px; }
+  .win-stat strong { display: block; font-size: 22px; font-weight: 900; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .win-stat span { font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+  .win-best { font-size: 12.5px; font-weight: 800; color: var(--blue); margin-bottom: 2px; }
+
+  .library-list { display: flex; flex-direction: column; gap: 8px; text-align: left; margin: 12px 0 12px; }
+  .lib-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: #f9fbfd;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: 9px 10px;
+  }
+  .lib-thumb {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 58px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #faf3e2;
+    border: 1px solid var(--line-soft);
+  }
+  .lib-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .lib-meta { flex: 1; min-width: 0; }
+  .lib-meta strong { display: block; font-size: 14.5px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+  .lib-life { font-size: 11px; font-weight: 700; color: var(--ink-faint); margin-left: 4px; letter-spacing: 0; }
+  .lib-piece { font-size: 12px; font-weight: 800; color: var(--blue); margin-top: 1px; line-height: 1.35; }
+  .lib-fact { font-size: 11.5px; color: var(--ink-soft); line-height: 1.5; margin-top: 3px; }
+  .lib-links { font-size: 10.5px; color: var(--ink-faint); margin-top: 4px; line-height: 1.4; }
+  .lib-links a { color: var(--blue); font-weight: 800; text-decoration: none; }
+  .lib-play {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    border: 0;
+    background: var(--charcoal);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .lib-play:active { transform: scale(0.95); }
+  .lib-play.is-playing { background: #2f7fc7; }
+
+  .cc-by-credits {
+    text-align: left;
+    background: #f9fbfd;
+    border: 1px solid var(--line-soft);
+    border-radius: 16px;
+    padding: 11px 13px;
+    margin: 0 0 12px;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .cc-by-credits strong { display: block; font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+  .cc-by-credits ul { margin: 0; padding-left: 15px; }
+  .cc-by-credits li { margin: 0 0 4px; }
+  .cc-by-credits li:last-child { margin-bottom: 0; }
+
+  @media (max-width: 560px) {
+    .site-head { align-items: flex-start; }
+    .head-actions { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .head-actions .pill-btn { padding: 0 6px; font-size: 13px; }
+  }
+  @media (min-width: 800px) {
+    .app { width: min(100% - 48px, 1040px); }
+    .site-head { padding-top: calc(22px + env(safe-area-inset-top, 0px)); padding-bottom: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card-inner, .card-front, .player-thumb, .check { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="site-head">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </span>
+      <div class="brand-text">
+        <span class="brand-kicker">온기장이 · @ongijang</span>
+        <h1 class="brand-title">온기 클래식 카드 뒤집기</h1>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="pill-btn" id="openLibBtn" type="button">14명 도감</button>
+      <button class="pill-btn" id="newGameBtn" type="button">새 게임</button>
+      <button class="pill-btn" id="soundBtn" type="button" aria-pressed="true">
+        <svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+        <span id="soundLabel">소리 ON</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="control-card" aria-label="단계 선택과 기록">
+    <div class="mode-tabs" role="tablist" aria-label="단계 선택">
+      <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="s1">1단계 · 4쌍</button>
+      <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="s2">2단계 · 5쌍</button>
+      <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="s3">3단계 · 5쌍</button>
+      <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="all">전체 · 14쌍</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">뒤집기</span><strong class="stat-val" id="hudMoves">0회</strong></div>
+      <div class="stat"><span class="stat-label">맞춘 쌍</span><strong class="stat-val" id="hudPairs">0 / 4</strong></div>
+      <div class="stat"><span class="stat-label">최고 기록</span><strong class="stat-val is-empty" id="hudBest" title="1단계 최고 기록이 아직 없어요">–</strong></div>
+    </div>
+    <div class="player" id="player">
+      <div class="player-thumb" id="playerThumb" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </div>
+      <div class="player-info" aria-live="polite">
+        <div class="player-title" id="playerTitle">카드를 뒤집어 짝을 맞춰 보세요</div>
+        <div class="player-desc" id="playerDesc">짝을 맞추면 대표 멜로디가 흘러나와요</div>
+      </div>
+      <button class="play-toggle" id="playerToggleBtn" type="button" disabled>▶ 다시 듣기</button>
+    </div>
+  </section>
+
+  <main class="board m-s1" id="board" aria-label="카드 뒤집기 보드"></main>
+
+  <footer class="site-foot">
+    <span class="foot-credit">@ongijang · 온기장이 무료 나눔 음악 수업 자료</span>
+    <span class="foot-links">
+      <a class="foot-link" href="https://ej565.github.io/ongijang-music/" target="_blank" rel="noopener">온기장이 음악놀이 홈 ↗</a>
+      <a class="foot-link" href="https://www.instagram.com/ongijang/" target="_blank" rel="noopener">Instagram @ongijang ↗</a>
+    </span>
+  </footer>
+</div>
+
+<!-- Match story modal -->
+<div class="modal-backdrop hidden" id="matchModal" role="dialog" aria-modal="true" aria-labelledby="storyName">
+  <div class="modal-card">
+    <span class="modal-badge">정답! 짝을 맞췄어요</span>
+    <div class="story-head">
+      <div class="story-portrait"><img id="storyImg" src="" alt=""></div>
+      <div class="story-meta">
+        <h2 class="modal-title" id="storyName"></h2>
+        <div class="modal-life" id="storyLife"></div>
+        <div class="modal-piece" id="storyPiece"></div>
+        <div class="modal-artist" id="storyArtist"></div>
+      </div>
+    </div>
+    <div class="yt-row">
+      <a class="yt-static-link" data-cid="beethoven" href="https://www.youtube.com/watch?v=GwcyH-aWUc8" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="mozart" href="https://www.youtube.com/watch?v=zFVChb_p_OA" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="bach" href="https://www.youtube.com/watch?v=X7nOOFCGCDg" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="chopin" href="https://www.youtube.com/watch?v=UtkIWqISreY" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="vivaldi" href="https://www.youtube.com/watch?v=AG2U_i_6jg4" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="tchaikovsky" href="https://www.youtube.com/watch?v=gFjveJ5sgeQ" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="schubert" href="https://www.youtube.com/watch?v=1hZ5yo179gE" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="brahms" href="https://www.youtube.com/watch?v=glJ24gJEsbg" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="debussy" href="https://www.youtube.com/watch?v=U3u4pQ4WKOk" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="liszt" href="https://www.youtube.com/watch?v=b5bA6ok-F3g" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="haydn" href="https://www.youtube.com/watch?v=ydh8yp1pkg0" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="wagner" href="https://www.youtube.com/watch?v=L3SlyHmgh9c" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="handel" href="https://www.youtube.com/watch?v=MfTMr7YQNyk" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <a class="yt-static-link" data-cid="salieri" href="https://www.youtube.com/watch?v=9a_MmcGuYpM" target="_blank" rel="noopener">YouTube에서 명연주 더 듣기 ↗</a>
+      <span class="yt-note">내장 대표 멜로디로 듣고, 명연주는 YouTube에서 더 들어요</span>
+    </div>
+    <div class="story-box"><strong>어떤 작곡가일까요?</strong><span id="storyBio"></span></div>
+    <div class="story-box"><strong>이 음악은 어떤 곡일까요?</strong><span id="storyMusic"></span></div>
+    <div class="btn-row">
+      <button class="btn-ghost" id="storyToggleBtn" type="button">▶ 다시 듣기</button>
+      <button class="btn-dark" id="storyNextBtn" type="button">계속 찾기 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Win modal -->
+<div class="modal-backdrop hidden" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="modal-card">
+    <div class="win-rainbow" aria-hidden="true">
+      <i style="background:#ef5350"></i><i style="background:#fb8c00"></i><i style="background:#fdd835"></i><i style="background:#43a047"></i><i style="background:#29b6f6"></i><i style="background:#5c6bc0"></i><i style="background:#ab47bc"></i>
+    </div>
+    <span class="modal-badge">모두 맞췄어요</span>
+    <h2 class="modal-title" id="winTitle">브라보! 모두 맞췄어요!</h2>
+    <p class="modal-sub" id="winSub"></p>
+    <div class="win-stats">
+      <div class="win-stat"><strong id="winMoves">0회</strong><span>뒤집기</span></div>
+      <div class="win-stat"><strong id="winTime">0초</strong><span>걸린 시간</span></div>
+    </div>
+    <div class="win-best" id="winBest"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" id="winLibBtn" type="button">14명 도감 보기</button>
+      <button class="btn-dark" id="winAgainBtn" type="button">다시 한 판!</button>
+    </div>
+  </div>
+</div>
+
+<!-- 14-composer library modal -->
+<div class="modal-backdrop hidden" id="libModal" role="dialog" aria-modal="true" aria-labelledby="libTitle">
+  <div class="modal-card modal-wide">
+    <span class="modal-badge">14명의 클래식 거장</span>
+    <h2 class="modal-title" id="libTitle">작곡가 음악 도감</h2>
+    <p class="modal-sub">버튼을 눌러 대표 멜로디를 듣거나, YouTube 링크로 전곡 명연주를 감상할 수 있어요.</p>
+    <div class="library-list" id="libraryList">
+      <div class="lib-item" data-cid="beethoven">
+        <div class="lib-thumb"><img src="assets/beethoven.jpg" alt="베토벤" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>베토벤 <span class="lib-life">1770–1827</span></strong>
+          <div class="lib-piece">엘리제를 위하여</div>
+          <div class="lib-fact">귀가 잘 들리지 않는 큰 어려움 속에서도 마음속 소리로 멋진 음악을 끝까지 만든 독일의 대작곡가예요.<br>피아노를 배우는 친구들이 가장 먼저 만나는 명곡! ‘띠리띠리띠’ 하는 첫 선율이 한 번 들으면 절대 안 잊혀요.</div>
+          <div class="lib-links">Lang Lang (Piano) · <a href="https://www.youtube.com/watch?v=GwcyH-aWUc8" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="beethoven" aria-label="베토벤 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="mozart">
+        <div class="lib-thumb"><img src="assets/mozart.jpg" alt="모차르트" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>모차르트 <span class="lib-life">1756–1791</span></strong>
+          <div class="lib-piece">아이네 클라이네 1악장</div>
+          <div class="lib-fact">다섯 살 때부터 곡을 쓴 오스트리아의 천재 음악가로, 35년의 짧은 삶 동안 600곡이 넘는 명곡을 남겼어요.<br>‘작은 밤의 음악’이라는 뜻처럼 밝고 경쾌해요. 현악기들이 서로 인사하듯 반짝이는 선율이 이어져요.</div>
+          <div class="lib-links">Berliner Philharmoniker & H. von Karajan · <a href="https://www.youtube.com/watch?v=zFVChb_p_OA" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="mozart" aria-label="모차르트 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="bach">
+        <div class="lib-thumb"><img src="assets/bach.jpg" alt="바흐" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>바흐 <span class="lib-life">1685–1750</span></strong>
+          <div class="lib-piece">미뉴에트 G장조</div>
+          <div class="lib-fact">여러 멜로디를 정교하게 엮어 후대 모든 작곡가의 모범이 된 ‘음악의 아버지’예요.<br>세 박자 리듬에 맞춰 춤추듯 가볍고 우아한 곡이에요. 피아노 첫걸음 책에서도 꼭 만나는 반가운 음악이죠.</div>
+          <div class="lib-links">BachScholar (Piano) · <a href="https://www.youtube.com/watch?v=X7nOOFCGCDg" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="bach" aria-label="바흐 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="chopin">
+        <div class="lib-thumb"><img src="assets/chopin.jpg" alt="쇼팽" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>쇼팽 <span class="lib-life">1810–1849</span></strong>
+          <div class="lib-piece">녹턴 2번</div>
+          <div class="lib-fact">거의 모든 곡을 피아노로만 아름답게 써 내려가 ‘피아노의 시인’이라고 불리는 폴란드 작곡가예요.<br>‘밤의 음악’이라는 뜻의 곡이에요. 별이 반짝이는 조용한 밤하늘처럼 포근하고 서정적인 피아노 선율이에요.</div>
+          <div class="lib-links">Arthur Rubinstein (Piano) · <a href="https://www.youtube.com/watch?v=UtkIWqISreY" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="chopin" aria-label="쇼팽 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="vivaldi">
+        <div class="lib-thumb"><img src="assets/vivaldi.jpg" alt="비발디" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>비발디 <span class="lib-life">1678–1741</span></strong>
+          <div class="lib-piece">사계 중 ‘봄’</div>
+          <div class="lib-fact">붉은 머리색 덕분에 ‘붉은 사제’라 불린 이탈리아의 바이올린 명인이자 500곡 넘는 협주곡의 주인이에요.<br>새들이 짹짹 노래하고 시냇물이 졸졸 흐르는 따스한 봄 풍경을 바이올린 소리로 생생하게 그려 냈어요.</div>
+          <div class="lib-links">Christian Li & Melbourne Symphony Orchestra · <a href="https://www.youtube.com/watch?v=AG2U_i_6jg4" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="vivaldi" aria-label="비발디 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="tchaikovsky">
+        <div class="lib-thumb"><img src="assets/tchaikovsky.jpg" alt="차이코프스키" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>차이코프스키 <span class="lib-life">1840–1893</span></strong>
+          <div class="lib-piece">사탕요정의 춤</div>
+          <div class="lib-fact">동화처럼 아름답고 감성적인 발레 음악을 많이 만든 러시아 작곡가예요. 《백조의 호수》도 이분의 곡이에요!<br>‘첼레스타’라는 반짝이는 건반악기로 연주해요. 영롱한 소리 덕분에 사탕요정이 춤추는 듯한 기분이 들어요.</div>
+          <div class="lib-links">Simon Rattle & Berliner Philharmoniker · <a href="https://www.youtube.com/watch?v=gFjveJ5sgeQ" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="tchaikovsky" aria-label="차이코프스키 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="schubert">
+        <div class="lib-thumb"><img src="assets/schubert.jpg" alt="슈베르트" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>슈베르트 <span class="lib-life">1797–1828</span></strong>
+          <div class="lib-piece">송어 오중주 1악장</div>
+          <div class="lib-fact">짧은 생애 동안 600곡 넘는 노래를 만들어 ‘가곡의 왕’이라고 불리는 다정한 오스트리아 작곡가예요.<br>맑은 시냇물에서 송어가 톡톡 뛰어오르는 모습을 닮아 통통 튀고 활기찬 멜로디가 정말 기분 좋아요.</div>
+          <div class="lib-links">Alfred Brendel & Cleveland Quartet · <a href="https://www.youtube.com/watch?v=1hZ5yo179gE" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="schubert" aria-label="슈베르트 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="brahms">
+        <div class="lib-thumb"><img src="assets/brahms.jpg" alt="브람스" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>브람스 <span class="lib-life">1833–1897</span></strong>
+          <div class="lib-piece">자장가</div>
+          <div class="lib-fact">따뜻하고 깊은 감성을 담아 교향곡과 실내악을 쓴 독일의 낭만파 작곡가예요.<br>전 세계 아기들이 잠들 때 듣는 가장 유명한 자장가예요. 포근하게 토닥여 주는 듯한 따뜻한 리듬이에요.</div>
+          <div class="lib-links">Duo Hornig (Cello & Piano) · <a href="https://www.youtube.com/watch?v=glJ24gJEsbg" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="brahms" aria-label="브람스 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="debussy">
+        <div class="lib-thumb"><img src="assets/debussy.jpg" alt="드뷔시" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>드뷔시 <span class="lib-life">1862–1918</span></strong>
+          <div class="lib-piece">달빛</div>
+          <div class="lib-fact">소리만으로 그림을 그리듯 몽환적이고 부드러운 분위기를 만든 프랑스의 인상주의 작곡가예요.<br>잔잔한 호수 위에 은빛 달빛이 살포시 내려앉은 듯 신비롭고 고요하게 흘러가는 아름다운 피아노 곡이에요.</div>
+          <div class="lib-links">조성진 Seong-Jin Cho (Piano) · <a href="https://www.youtube.com/watch?v=U3u4pQ4WKOk" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="debussy" aria-label="드뷔시 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="liszt">
+        <div class="lib-thumb"><img src="assets/liszt.jpg" alt="리스트" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>리스트 <span class="lib-life">1811–1886</span></strong>
+          <div class="lib-piece">사랑의 꿈 3번</div>
+          <div class="lib-fact">손가락이 보이지 않을 만큼 화려하게 연주해 ‘피아노의 마법사’라고 불린 헝가리 출신 작곡가예요.<br>달콤한 노래처럼 부드럽게 시작해서 점점 크고 웅장한 물결처럼 펼쳐지는 로맨틱한 명곡이에요.</div>
+          <div class="lib-links">Martin James Bartlett (Piano) · <a href="https://www.youtube.com/watch?v=b5bA6ok-F3g" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="liszt" aria-label="리스트 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="haydn">
+        <div class="lib-thumb"><img src="assets/haydn.jpg" alt="하이든" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>하이든 <span class="lib-life">1732–1809</span></strong>
+          <div class="lib-piece">놀람 교향곡 2악장</div>
+          <div class="lib-fact">교향곡의 틀을 멋지게 완성해 ‘교향곡의 아버지’라 불리며, 음악에 재치 있는 장난을 자주 넣었어요.<br>조용하고 나른하게 흐르다가 갑자기 ‘쾅!’ 하고 큰 북소리가 터져요. 졸고 있던 관객을 깨우려던 장난이에요!</div>
+          <div class="lib-links">Berliner Philharmoniker & H. von Karajan · <a href="https://www.youtube.com/watch?v=ydh8yp1pkg0" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="haydn" aria-label="하이든 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="wagner">
+        <div class="lib-thumb"><img src="assets/wagner.jpg" alt="바그너" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>바그너 <span class="lib-life">1813–1883</span></strong>
+          <div class="lib-piece">결혼 행진곡</div>
+          <div class="lib-fact">웅장한 신화 이야기와 무대, 음악을 하나로 묶은 거대한 오페라로 유명한 독일 작곡가예요.<br>‘딴따다단~’ 하면 누구나 떠올리는 바로 그 결혼 행진곡! 오페라 《로엔그린》에서 나오는 축하 음악이에요.</div>
+          <div class="lib-links">Daniel Barenboim & Staatskapelle Berlin · <a href="https://www.youtube.com/watch?v=L3SlyHmgh9c" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="wagner" aria-label="바그너 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="handel">
+        <div class="lib-thumb"><img src="assets/handel.jpg" alt="헨델" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>헨델 <span class="lib-life">1685–1759</span></strong>
+          <div class="lib-piece">수상 음악 ‘혼파이프’</div>
+          <div class="lib-fact">바흐가 ‘음악의 아버지’라면, 헨델은 ‘음악의 어머니’로 불리는 독일 태생의 영국 바로크 거장이에요.<br>템스강 배 위에서 왕을 위해 연주했던 신나는 축제의 음악이에요. 금관악기의 당당하고 화려한 소리가 멋져요!</div>
+          <div class="lib-links">Academy of Ancient Music & C. Hogwood · <a href="https://www.youtube.com/watch?v=MfTMr7YQNyk" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="handel" aria-label="헨델 연주 듣기">▶</button>
+      </div>
+      <div class="lib-item" data-cid="salieri">
+        <div class="lib-thumb"><img src="assets/salieri.jpg" alt="살리에리" loading="lazy"></div>
+        <div class="lib-meta">
+          <strong>살리에리 <span class="lib-life">1750–1825</span></strong>
+          <div class="lib-piece">플루트·오보에 협주곡 C장조</div>
+          <div class="lib-fact">오스트리아 빈 궁정의 최고 지휘자로 활동하며 베토벤·슈베르트·리스트 같은 멋진 제자들을 길러 낸 스승이에요.<br>밝은 플루트와 다정한 오보에가 서로 즐겁게 대화를 나누는 듯한 경쾌하고 우아한 궁정 음악이에요.</div>
+          <div class="lib-links">Aurèle Nicolet, Heinz Holliger & ASMF · <a href="https://www.youtube.com/watch?v=9a_MmcGuYpM" target="_blank" rel="noopener">YouTube ↗</a></div>
+        </div>
+        <button class="lib-play" type="button" data-cid="salieri" aria-label="살리에리 연주 듣기">▶</button>
+      </div>
+    </div>
+    <div class="cc-by-credits" id="ccByCredits" aria-label="교체된 내장 멜로디 출처 표기">
+    <strong>♪ 공유마당(CC BY 4.0) 음원 출처</strong>
+    <ul>
+    <li>엘리제를 위하여(For Elise ver.1) by L. van Beethoven / Piano 김지은 · E.Bass 이필원 · Drum 김현종, 한국저작권위원회 공유마당, CC BY 4.0</li>
+    <li>녹턴 2번(Nocturne Op.9-2_녹턴 작품번호 9-2_smooth jazz) by Chopin / 한국저작권위원회 · 공동저작자 주식회사유앤피플 · 기여 여주대학교 실용음악과 김민기, 김중희 교수, 한국저작권위원회 공유마당, CC BY 4.0</li>
+    <li>사계 중 ‘봄’(Four Season Spring 1mov. Allegro) by A. Vivaldi / 김민기, 한국저작권위원회 공유마당, CC BY 4.0</li>
+    <li>자장가(국악연주곡_브람스 자장가) by 한국저작권위원회, 한국저작권위원회 공유마당, CC BY 4.0</li>
+    <li>송어(국악연주곡_슈베르트 송어_해금) by 한국저작권위원회, 한국저작권위원회 공유마당, CC BY 4.0</li>
+    </ul>
+    </div>
+    <button class="btn-dark" id="closeLibBtn" type="button" style="width:100%;">닫기</button>
+  </div>
+</div>
+
+<audio id="melodyAudio" preload="none"></audio>
+
+<script>
+(function () {
+  "use strict";
+
+  var BELL_COLORS = ["#ef5350", "#fb8c00", "#fdd835", "#43a047", "#29b6f6", "#5c6bc0", "#ab47bc"];
+  var BELL_SOFT = ["#fdecea", "#fff0df", "#fff8d6", "#e6f5e7", "#e3f4fd", "#eaeefb", "#f5e9fa"];
+  var NOTE_FREQ = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77];
+  var BEST_KEYS = { s1: "ongijang_cc_best_s1", s2: "ongijang_cc_best_s2", s3: "ongijang_cc_best_s3", all: "ongijang_cc_best_all" };
+  var SOUND_KEY = "ongijang_cc_sound";
+  var STAGE_LABEL = { s1: "1단계", s2: "2단계", s3: "3단계", all: "전체" };
+
+  var COMPOSERS = [
+    {
+      id: "beethoven", stage: "s1", name: "베토벤", en: "L. van Beethoven", life: "1770–1827",
+      piece: "엘리제를 위하여", pieceEn: "Für Elise, WoO 59", artist: "Lang Lang (Piano)",
+      trackUrl: "https://www.youtube.com/watch?v=GwcyH-aWUc8",
+      bio: "귀가 잘 들리지 않는 큰 어려움 속에서도 마음속 소리로 멋진 음악을 끝까지 만든 독일의 대작곡가예요.",
+      music: "누구나 한 번쯤 들어 본 ‘따라라라라~’ 선율이 부드럽고 신비롭게 반복되는 가장 유명한 피아노 소품이에요.",
+      img: "assets/beethoven.jpg"
+    },
+    {
+      id: "mozart", stage: "s1", name: "모차르트", en: "W. A. Mozart", life: "1756–1791",
+      piece: "아이네 클라이네 1악장", pieceEn: "Eine kleine Nachtmusik", artist: "Berliner Philharmoniker & H. von Karajan",
+      trackUrl: "https://www.youtube.com/watch?v=zFVChb_p_OA",
+      bio: "다섯 살 때부터 곡을 쓴 오스트리아의 천재 음악가로, 35년의 짧은 삶 동안 600곡이 넘는 명곡을 남겼어요.",
+      music: "‘작은 밤의 음악’이라는 뜻처럼 밝고 경쾌한 바이올린·첼로 합주가 신나게 춤추듯 흐르는 곡이에요.",
+      img: "assets/mozart.jpg"
+    },
+    {
+      id: "bach", stage: "s1", name: "바흐", en: "J. S. Bach", life: "1685–1750",
+      piece: "미뉴에트 G장조", pieceEn: "Minuet in G, BWV 114", artist: "BachScholar (Piano)",
+      trackUrl: "https://www.youtube.com/watch?v=X7nOOFCGCDg",
+      bio: "여러 멜로디를 정교하게 엮어 후대 모든 작곡가의 모범이 된 ‘음악의 아버지’예요.",
+      music: "옛날 유럽 궁전에서 우아하게 인사하며 춤추던 단정하고 기분 좋은 세 박자 춤곡이에요.",
+      img: "assets/bach.jpg"
+    },
+    {
+      id: "chopin", stage: "s1", name: "쇼팽", en: "F. Chopin", life: "1810–1849",
+      piece: "녹턴 2번", pieceEn: "Nocturne Op. 9 No. 2", artist: "Arthur Rubinstein (Piano)",
+      trackUrl: "https://www.youtube.com/watch?v=UtkIWqISreY",
+      bio: "거의 모든 곡을 피아노로만 아름답게 써 내려가 ‘피아노의 시인’이라고 불리는 폴란드 작곡가예요.",
+      music: "고요한 밤에 촛불을 켜고 듣기 좋은, 노래하듯 부드럽고 달콤한 피아노 야상곡이에요.",
+      img: "assets/chopin.jpg"
+    },
+    {
+      id: "vivaldi", stage: "s2", name: "비발디", en: "A. Vivaldi", life: "1678–1741",
+      piece: "사계 중 ‘봄’", pieceEn: "The Four Seasons: Spring", artist: "Christian Li & Melbourne Symphony Orchestra",
+      trackUrl: "https://www.youtube.com/watch?v=AG2U_i_6jg4",
+      bio: "붉은 머리색 덕분에 ‘붉은 사제’라 불린 이탈리아의 바이올린 명인이자 500곡 넘는 협주곡의 주인이에요.",
+      music: "봄날 작은 새들이 지저귀고 따뜻한 시냇물이 흐르는 풍경을 신나는 바이올린으로 표현했어요.",
+      img: "assets/vivaldi.jpg"
+    },
+    {
+      id: "tchaikovsky", stage: "s2", name: "차이코프스키", en: "P. I. Tchaikovsky", life: "1840–1893",
+      piece: "사탕요정의 춤", pieceEn: "Dance of the Sugar Plum Fairy", artist: "Simon Rattle & Berliner Philharmoniker",
+      trackUrl: "https://www.youtube.com/watch?v=gFjveJ5sgeQ",
+      bio: "동화처럼 아름답고 감성적인 발레 음악을 많이 만든 러시아 작곡가예요. 《백조의 호수》도 이분의 곡이에요!",
+      music: "크리스마스 발레 《호두까기 인형》 속에서 첼레스타가 유리구슬처럼 반짝이며 춤추는 유명한 곡이에요.",
+      img: "assets/tchaikovsky.jpg"
+    },
+    {
+      id: "schubert", stage: "s2", name: "슈베르트", en: "F. Schubert", life: "1797–1828",
+      piece: "송어 오중주 1악장", pieceEn: "Trout Quintet, D. 667", artist: "Alfred Brendel & Cleveland Quartet",
+      trackUrl: "https://www.youtube.com/watch?v=1hZ5yo179gE",
+      bio: "짧은 생애 동안 600곡 넘는 노래를 만들어 ‘가곡의 왕’이라고 불리는 다정한 오스트리아 작곡가예요.",
+      music: "맑은 시냇물 속을 톡톡 튀며 헤엄치는 송어처럼 피아노와 현악기가 반짝이게 어우러지는 곡이에요.",
+      img: "assets/schubert.jpg"
+    },
+    {
+      id: "brahms", stage: "s2", name: "브람스", en: "J. Brahms", life: "1833–1897",
+      piece: "자장가", pieceEn: "Wiegenlied, Op. 49 No. 4", artist: "Duo Hornig (Cello & Piano)",
+      trackUrl: "https://www.youtube.com/watch?v=glJ24gJEsbg",
+      bio: "따뜻하고 깊은 감성을 담아 교향곡과 실내악을 쓴 독일의 낭만파 작곡가예요.",
+      music: "첼로와 피아노가 아기 요람을 살살 흔들어 주듯 포근하게 감싸 안아 주는 자장가예요.",
+      img: "assets/brahms.jpg"
+    },
+    {
+      id: "debussy", stage: "s2", name: "드뷔시", en: "C. Debussy", life: "1862–1918",
+      piece: "달빛", pieceEn: "Clair de Lune", artist: "조성진 Seong-Jin Cho (Piano)",
+      trackUrl: "https://www.youtube.com/watch?v=U3u4pQ4WKOk",
+      bio: "소리만으로 그림을 그리듯 몽환적이고 부드러운 분위기를 만든 프랑스의 인상주의 작곡가예요.",
+      music: "조용한 밤, 은빛 달빛이 물결 위에 살며시 내려앉는 모습을 피아노 선율로 포근하게 들려줘요.",
+      img: "assets/debussy.jpg"
+    },
+    {
+      id: "liszt", stage: "s3", name: "리스트", en: "F. Liszt", life: "1811–1886",
+      piece: "사랑의 꿈 3번", pieceEn: "Liebestraum No. 3", artist: "Martin James Bartlett (Piano)",
+      trackUrl: "https://www.youtube.com/watch?v=b5bA6ok-F3g",
+      bio: "손가락이 보이지 않을 만큼 화려하게 연주해 ‘피아노의 마법사’라고 불린 헝가리 출신 작곡가예요.",
+      music: "종소리처럼 반짝이는 높은 음과 웅장하게 퍼지는 화음이 마음을 설레게 하는 낭만적인 피아노곡이에요.",
+      img: "assets/liszt.jpg"
+    },
+    {
+      id: "haydn", stage: "s3", name: "하이든", en: "J. Haydn", life: "1732–1809",
+      piece: "놀람 교향곡 2악장", pieceEn: "Surprise Symphony", artist: "Berliner Philharmoniker & H. von Karajan",
+      trackUrl: "https://www.youtube.com/watch?v=ydh8yp1pkg0",
+      bio: "교향곡의 틀을 멋지게 완성해 ‘교향곡의 아버지’라 불리며, 음악에 재치 있는 장난을 자주 넣었어요.",
+      music: "조용하고 얌전하게 흐르다가 갑자기 큰북과 오케스트라가 ‘쾅!’ 하고 깜짝 놀라게 하는 재미있는 곡이에요!",
+      img: "assets/haydn.jpg"
+    },
+    {
+      id: "wagner", stage: "s3", name: "바그너", en: "R. Wagner", life: "1813–1883",
+      piece: "결혼 행진곡", pieceEn: "Bridal Chorus (Lohengrin)", artist: "Daniel Barenboim & Staatskapelle Berlin",
+      trackUrl: "https://www.youtube.com/watch?v=L3SlyHmgh9c",
+      bio: "웅장한 신화 이야기와 무대, 음악을 하나로 묶은 거대한 오페라로 유명한 독일 작곡가예요.",
+      music: "결혼식에서 신부가 입장할 때 들리는 그 유명한 ‘딴~ 딴 따~단!’ 선율의 오페라 합창곡이에요.",
+      img: "assets/wagner.jpg"
+    },
+    {
+      id: "handel", stage: "s3", name: "헨델", en: "G. F. Handel", life: "1685–1759",
+      piece: "수상 음악 ‘혼파이프’", pieceEn: "Water Music: Alla Hornpipe", artist: "Academy of Ancient Music & C. Hogwood",
+      trackUrl: "https://www.youtube.com/watch?v=MfTMr7YQNyk",
+      bio: "바흐가 ‘음악의 아버지’라면, 헨델은 ‘음악의 어머니’로 불리는 독일 태생의 영국 바로크 거장이에요.",
+      music: "영국 왕이 강 위 배에서 뱃놀이를 즐길 때 트럼펫과 호른이 씩씩하게 울려 퍼지도록 만든 화려한 축젯날 음악이에요!",
+      img: "assets/handel.jpg"
+    },
+    {
+      id: "salieri", stage: "s3", name: "살리에리", en: "A. Salieri", life: "1750–1825",
+      piece: "플루트·오보에 협주곡 C장조", pieceEn: "Concerto for Flute & Oboe", artist: "Aurèle Nicolet, Heinz Holliger & ASMF",
+      trackUrl: "https://www.youtube.com/watch?v=9a_MmcGuYpM",
+      bio: "오스트리아 빈 궁정의 최고 지휘자로 활동하며 베토벤·슈베르트·리스트 같은 멋진 제자들을 길러 낸 스승이에요.",
+      music: "플루트와 오보에가 서로 대화를 나누듯 맑고 우아하게 어우러지는 고전풍 궁정 협주곡이에요.",
+      img: "assets/salieri.jpg"
+    }
+  ];
+
+  var BELL_SVG = '<svg class="bell-svg" viewBox="0 0 100 100" aria-hidden="true">' +
+    '<circle cx="50" cy="14" r="6" fill="currentColor"/>' +
+    '<path d="M50 21c-18 0-30 19-33 45h66C80 40 68 21 50 21z" fill="currentColor"/>' +
+    '<rect x="11" y="64" width="78" height="9" rx="4.5" fill="currentColor"/>' +
+    '<ellipse cx="37" cy="39" rx="7" ry="11" transform="rotate(-28 37 39)" fill="#fff" opacity=".3"/>' +
+    '<ellipse cx="40" cy="57" rx="8" ry="6" transform="rotate(-20 40 57)" fill="#fff"/>' +
+    '<rect x="45.6" y="33" width="4.6" height="24" rx="1" fill="#fff"/>' +
+    '<path d="M50.2 33c6 3.4 9.4 9.2 8 16.4-1.8-5.4-4.4-8.6-8-10.4z" fill="#fff"/>' +
+    '</svg>';
+
+  var CHECK_SVG = '<span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var NOTE_ICON = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function findComposer(cid) {
+    for (var i = 0; i < COMPOSERS.length; i++) {
+      if (COMPOSERS[i].id === cid) return COMPOSERS[i];
+    }
+    return null;
+  }
+
+  var boardEl = document.getElementById("board");
+  var hudMovesEl = document.getElementById("hudMoves");
+  var hudPairsEl = document.getElementById("hudPairs");
+  var hudBestEl = document.getElementById("hudBest");
+  var playerEl = document.getElementById("player");
+  var playerThumbEl = document.getElementById("playerThumb");
+  var playerTitleEl = document.getElementById("playerTitle");
+  var playerDescEl = document.getElementById("playerDesc");
+  var playerToggleBtn = document.getElementById("playerToggleBtn");
+  var storyToggleBtn = document.getElementById("storyToggleBtn");
+  var storyNextBtn = document.getElementById("storyNextBtn");
+  var matchModal = document.getElementById("matchModal");
+  var winModal = document.getElementById("winModal");
+  var libModal = document.getElementById("libModal");
+  var audioEl = document.getElementById("melodyAudio");
+  var soundBtn = document.getElementById("soundBtn");
+  var soundLabel = document.getElementById("soundLabel");
+  var libList = document.getElementById("libraryList");
+
+  var mode = "s1";
+  var firstCard = null;
+  var lockBoard = false;
+  var matchedCount = 0;
+  var totalPairs = 4;
+  var moves = 0;
+  var seconds = 0;
+  var timerId = null;
+  var timerStarted = false;
+  var currentComposer = null;
+  var isPlaying = false;
+  var endedFlag = false;
+  var pendingWin = false;
+  var soundOn = true;
+  var audioCtx = null;
+
+  /* sound preference: read at load, written only when the user toggles */
+  try { soundOn = localStorage.getItem(SOUND_KEY) !== "off"; } catch (e) {}
+
+  function persistSound() {
+    try { localStorage.setItem(SOUND_KEY, soundOn ? "on" : "off"); } catch (e) {}
+  }
+
+  function applySoundUi() {
+    soundBtn.classList.toggle("is-off", !soundOn);
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    soundLabel.textContent = soundOn ? "소리 ON" : "소리 OFF";
+  }
+
+  /* ---------- small WebAudio chimes (optional, guarded) ---------- */
+  function getAudioCtx() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (typeof AC !== "function") return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function playTone(freq, delay, dur, vol, type) {
+    if (!soundOn) return;
+    var ctx = getAudioCtx();
+    if (!ctx || typeof ctx.createOscillator !== "function" || typeof ctx.createGain !== "function") return;
+    try {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      var t0 = ctx.currentTime + (delay || 0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t0);
+      o.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+
+  function playFlipSound(cardNum) {
+    if (!soundOn) return;
+    playTone(NOTE_FREQ[(cardNum - 1) % 7] / 2, 0, 0.09, 0.026, "sine");
+  }
+
+  function playMatchSound() {
+    if (!soundOn) return;
+    playTone(659.25, 0, 0.16, 0.045, "sine");
+    playTone(880, 0.09, 0.24, 0.045, "sine");
+  }
+
+  function playWrongSound() {
+    if (!soundOn) return;
+    playTone(196, 0, 0.15, 0.03, "triangle");
+    playTone(164.8, 0.09, 0.16, 0.026, "triangle");
+  }
+
+  /* ---------- player / melody ---------- */
+  function updatePlayerCopy() {
+    if (!currentComposer) {
+      playerTitleEl.textContent = "카드를 뒤집어 짝을 맞춰 보세요";
+      playerDescEl.textContent = "짝을 맞추면 대표 멜로디가 흘러나와요";
+      return;
+    }
+    playerTitleEl.textContent = currentComposer.name + " · " + currentComposer.piece;
+    if (isPlaying) playerDescEl.textContent = "대표 멜로디 재생 중";
+    else if (!soundOn) playerDescEl.textContent = "소리가 꺼져 있어요 · 소리 ON을 누르면 다시 들려요";
+    else if (endedFlag) playerDescEl.textContent = "재생 완료 · ▶ 다시 듣기로 한 번 더";
+    else playerDescEl.textContent = "멈춤 · ▶ 다시 듣기로 이어 듣기";
+  }
+
+  function syncPlayUi() {
+    if (isPlaying) {
+      playerToggleBtn.textContent = "■ 멈춤";
+      storyToggleBtn.textContent = "■ 멈춤";
+      playerToggleBtn.classList.add("is-playing");
+      storyToggleBtn.classList.add("is-playing");
+    } else {
+      playerToggleBtn.textContent = "▶ 다시 듣기";
+      storyToggleBtn.textContent = "▶ 다시 듣기";
+      playerToggleBtn.classList.remove("is-playing");
+      storyToggleBtn.classList.remove("is-playing");
+    }
+    playerToggleBtn.disabled = !currentComposer;
+    storyToggleBtn.disabled = !currentComposer;
+    playerEl.classList.toggle("is-playing", isPlaying);
+
+    var playingId = (isPlaying && currentComposer) ? currentComposer.id : "";
+    var cards = boardEl.querySelectorAll(".card");
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.toggle("playing", !!playingId && cards[i].getAttribute("data-pair") === playingId);
+    }
+    if (libList) {
+      var libBtns = libList.querySelectorAll(".lib-play");
+      for (var j = 0; j < libBtns.length; j++) {
+        var on = !!playingId && libBtns[j].getAttribute("data-cid") === playingId;
+        libBtns[j].textContent = on ? "■" : "▶";
+        libBtns[j].classList.toggle("is-playing", on);
+      }
+    }
+    updatePlayerCopy();
+  }
+
+  function playMelody(comp) {
+    currentComposer = comp;
+    endedFlag = false;
+    playerThumbEl.innerHTML = '<img src="' + comp.img + '" alt="">';
+    if (!soundOn) {
+      isPlaying = false;
+      syncPlayUi();
+      return;
+    }
+    isPlaying = true;
+    try { audioEl.pause(); } catch (e) {}
+    try {
+      audioEl.src = "assets/melodies/" + comp.id + ".mp3";
+      audioEl.load();
+      var p = audioEl.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () { isPlaying = false; syncPlayUi(); });
+      }
+    } catch (e) {
+      isPlaying = false;
+    }
+    syncPlayUi();
+  }
+
+  function stopMelody() {
+    try { audioEl.pause(); } catch (e) {}
+    try { audioEl.currentTime = 0; } catch (e) {}
+    isPlaying = false;
+    endedFlag = false;
+    syncPlayUi();
+  }
+
+  function resetAudio() {
+    try { audioEl.pause(); } catch (e) {}
+    try { audioEl.removeAttribute("src"); audioEl.load(); } catch (e) {}
+    currentComposer = null;
+    isPlaying = false;
+    endedFlag = false;
+    playerThumbEl.innerHTML = NOTE_ICON;
+    syncPlayUi();
+  }
+
+  audioEl.addEventListener("ended", function () {
+    isPlaying = false;
+    endedFlag = true;
+    syncPlayUi();
+  });
+  audioEl.addEventListener("error", function () {
+    if (isPlaying) { isPlaying = false; syncPlayUi(); }
+  });
+
+  function togglePlayback() {
+    if (!currentComposer) return;
+    if (isPlaying) { stopMelody(); return; }
+    if (!soundOn) { soundOn = true; persistSound(); applySoundUi(); }
+    playMelody(currentComposer);
+  }
+  playerToggleBtn.addEventListener("click", togglePlayback);
+  storyToggleBtn.addEventListener("click", togglePlayback);
+
+  soundBtn.addEventListener("click", function () {
+    soundOn = !soundOn;
+    persistSound();
+    applySoundUi();
+    if (!soundOn) {
+      if (isPlaying) stopMelody();
+      else syncPlayUi();
+    } else {
+      playTone(NOTE_FREQ[4], 0, 0.12, 0.035, "sine");
+      syncPlayUi();
+    }
+  });
+
+  /* ---------- timer & best record ---------- */
+  function stopTimer() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+  function startTimer() {
+    if (timerId) return;
+    timerStarted = true;
+    timerId = setInterval(function () { seconds += 1; }, 1000);
+  }
+
+  function formatSec(sec) {
+    if (sec < 60) return sec + "초";
+    return Math.floor(sec / 60) + "분 " + (sec % 60) + "초";
+  }
+
+  function loadBest(m) {
+    try {
+      var raw = localStorage.getItem(BEST_KEYS[m]);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      if (v && typeof v.moves === "number" && typeof v.sec === "number") return v;
+    } catch (e) {}
+    return null;
+  }
+
+  /* writes ONLY when a new record is set — never on page load */
+  function saveBestIfBetter(m, mv, sec) {
+    var prev = loadBest(m);
+    if (!prev || mv < prev.moves || (mv === prev.moves && sec < prev.sec)) {
+      try { localStorage.setItem(BEST_KEYS[m], JSON.stringify({ moves: mv, sec: sec })); } catch (e) {}
+      return true;
+    }
+    return false;
+  }
+
+  function renderBest() {
+    var b = loadBest(mode);
+    if (b) {
+      hudBestEl.innerHTML = b.moves + "회 <small>" + esc(formatSec(b.sec)) + "</small>";
+      hudBestEl.classList.remove("is-empty");
+      hudBestEl.setAttribute("title", STAGE_LABEL[mode] + " 최고 기록: " + b.moves + "회 · " + formatSec(b.sec));
+    } else {
+      hudBestEl.textContent = "\u2013";
+      hudBestEl.classList.add("is-empty");
+      hudBestEl.setAttribute("title", STAGE_LABEL[mode] + " 최고 기록이 아직 없어요");
+    }
+  }
+
+  /* ---------- board ---------- */
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function getModeList() {
+    if (mode === "all") return COMPOSERS.slice();
+    return COMPOSERS.filter(function (c) { return c.stage === mode; });
+  }
+
+  function syncCw() {
+    var first = boardEl.querySelector(".card");
+    if (!first) return;
+    var w = first.getBoundingClientRect().width;
+    if (w > 0) boardEl.style.setProperty("--cw", w.toFixed(2) + "px");
+  }
+
+  function buildGame() {
+    stopTimer();
+    resetAudio();
+    firstCard = null;
+    lockBoard = false;
+    matchedCount = 0;
+    moves = 0;
+    seconds = 0;
+    timerStarted = false;
+    pendingWin = false;
+
+    var list = getModeList();
+    totalPairs = list.length;
+
+    hudMovesEl.textContent = "0회";
+    hudPairsEl.textContent = "0 / " + totalPairs;
+    renderBest();
+
+    boardEl.className = "board m-" + mode;
+    boardEl.innerHTML = "";
+
+    var raw = [];
+    for (var i = 0; i < list.length; i++) {
+      raw.push({ pairId: list[i].id, kind: "composer", data: list[i] });
+      raw.push({ pairId: list[i].id, kind: "piece", data: list[i] });
+    }
+    var cards = shuffle(raw);
+    var dotsHtml = "";
+    for (var d = 0; d < 7; d++) dotsHtml += '<i style="background:' + BELL_COLORS[d] + '"></i>';
+
+    for (var k = 0; k < cards.length; k++) {
+      var item = cards[k];
+      var c = item.data;
+      var cardNum = k + 1;
+      var ci = 0;
+      for (var n = 0; n < COMPOSERS.length; n++) { if (COMPOSERS[n].id === c.id) { ci = n; break; } }
+      var bellC = BELL_COLORS[ci % 7];
+      var bellS = BELL_SOFT[ci % 7];
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card";
+      btn.setAttribute("aria-label", cardNum + "번 카드");
+      btn.setAttribute("data-pair", c.id);
+      btn.setAttribute("data-kind", item.kind);
+      btn.setAttribute("data-num", String(cardNum));
+      btn.style.animationDelay = Math.min(k * 14, 320) + "ms";
+
+      var frontHtml;
+      if (item.kind === "composer") {
+        frontHtml =
+          '<span class="kind kind-composer">작곡가</span>' +
+          '<div class="art art-photo"><img src="' + c.img + '" alt="' + esc(c.name) + '" draggable="false"></div>' +
+          '<div class="front-text"><div class="ftitle">' + esc(c.name) + '</div><div class="fsub">' + esc(c.en) + '</div></div>' +
+          CHECK_SVG;
+      } else {
+        frontHtml =
+          '<span class="kind kind-piece">대표곡</span>' +
+          '<div class="art art-bell" style="--bell:' + bellC + ';--bell-soft:' + bellS + '">' + BELL_SVG + '</div>' +
+          '<div class="front-text"><div class="ftitle">' + esc(c.piece) + '</div><div class="fsub">' + esc(c.pieceEn) + '</div></div>' +
+          CHECK_SVG;
+      }
+
+      btn.innerHTML =
+        '<div class="card-inner">' +
+          '<div class="face card-back">' +
+            '<span class="back-dots" aria-hidden="true">' + dotsHtml + '</span>' +
+            '<span class="back-badge" aria-hidden="true"><span class="back-note">\u266A</span><span class="back-num">' + cardNum + '</span></span>' +
+          '</div>' +
+          '<div class="face card-front front-' + item.kind + '">' + frontHtml + '</div>' +
+        '</div>';
+
+      (function (b, it) {
+        b.addEventListener("click", function () { onCardTap(b, it); });
+      })(btn, item);
+      boardEl.appendChild(btn);
+    }
+
+    syncCw();
+    setTimeout(syncCw, 60);
+    syncPlayUi();
+  }
+
+  function onCardTap(btn, item) {
+    if (lockBoard || btn.classList.contains("flipped") || btn.classList.contains("matched")) return;
+    startTimer();
+    btn.classList.add("flipped");
+    playFlipSound(parseInt(btn.getAttribute("data-num"), 10) || 1);
+
+    if (!firstCard) {
+      firstCard = { btn: btn, item: item };
+      return;
+    }
+
+    moves += 1;
+    hudMovesEl.textContent = moves + "회";
+
+    var a = firstCard;
+    var b = { btn: btn, item: item };
+    firstCard = null;
+
+    if (a.item.pairId === b.item.pairId && a.item.kind !== b.item.kind) {
+      a.btn.classList.add("matched");
+      b.btn.classList.add("matched");
+      matchedCount += 1;
+      hudPairsEl.textContent = matchedCount + " / " + totalPairs;
+
+      var comp = a.item.data;
+      var isDone = matchedCount === totalPairs;
+
+      stopTimer();
+      playMatchSound();
+      playMelody(comp);
+      if (isDone) finishGame();
+
+      setTimeout(function () { openStoryCard(comp, isDone); }, 420);
+    } else {
+      lockBoard = true;
+      playWrongSound();
+      setTimeout(function () {
+        a.btn.classList.add("wrong");
+        b.btn.classList.add("wrong");
+      }, 240);
+      setTimeout(function () {
+        a.btn.classList.remove("flipped", "wrong");
+        b.btn.classList.remove("flipped", "wrong");
+        lockBoard = false;
+      }, 900);
+    }
+  }
+
+  function finishGame() {
+    var isNew = saveBestIfBetter(mode, moves, seconds);
+    renderBest();
+    var best = loadBest(mode) || { moves: moves, sec: seconds };
+    document.getElementById("winMoves").textContent = moves + "회";
+    document.getElementById("winTime").textContent = formatSec(seconds);
+    document.getElementById("winTitle").textContent = isNew ? "신기록 달성! 브라보!" : "브라보! 모두 맞췄어요!";
+    document.getElementById("winSub").textContent =
+      mode === "all"
+        ? "14명의 클래식 거장을 모두 만났어요!"
+        : STAGE_LABEL[mode] + " 완주! 다른 단계에도 도전해 보세요!";
+    document.getElementById("winBest").textContent =
+      (isNew ? "새 최고 기록 " : "최고 기록 ") + best.moves + "회 · " + formatSec(best.sec);
+  }
+
+  function openStoryCard(comp, isWinAfter) {
+    pendingWin = !!isWinAfter;
+    stopTimer();
+    var img = document.getElementById("storyImg");
+    img.src = comp.img;
+    img.alt = comp.name;
+    document.getElementById("storyName").textContent = comp.name;
+    document.getElementById("storyLife").textContent = comp.life + " · " + comp.en;
+    document.getElementById("storyPiece").textContent = comp.piece;
+    document.getElementById("storyArtist").textContent = comp.artist;
+    var links = matchModal.querySelectorAll(".yt-static-link");
+    for (var i = 0; i < links.length; i++) {
+      links[i].classList.toggle("active", links[i].getAttribute("data-cid") === comp.id);
+    }
+    document.getElementById("storyBio").textContent = comp.bio;
+    document.getElementById("storyMusic").textContent = comp.music;
+    storyNextBtn.textContent = isWinAfter ? "결과 보기 →" : "계속 찾기 →";
+    syncPlayUi();
+    matchModal.classList.remove("hidden");
+  }
+
+  storyNextBtn.addEventListener("click", function () {
+    matchModal.classList.add("hidden");
+    if (pendingWin) {
+      pendingWin = false;
+      winModal.classList.remove("hidden");
+    } else if (matchedCount < totalPairs) {
+      startTimer();
+    }
+  });
+
+  function wireLibrary() {
+    if (!libList) return;
+    var btns = libList.querySelectorAll(".lib-play");
+    for (var i = 0; i < btns.length; i++) {
+      (function (b) {
+        b.addEventListener("click", function () {
+          var cid = b.getAttribute("data-cid");
+          var c = findComposer(cid);
+          if (!c) return;
+          if (currentComposer && currentComposer.id === cid && isPlaying) { stopMelody(); return; }
+          if (!soundOn) { soundOn = true; persistSound(); applySoundUi(); }
+          playMelody(c);
+        });
+      })(btns[i]);
+    }
+  }
+
+  /* ---------- buttons ---------- */
+  var modeBtns = document.querySelectorAll(".mode-btn");
+  for (var mi = 0; mi < modeBtns.length; mi++) {
+    (function (b) {
+      b.addEventListener("click", function () {
+        var m = b.getAttribute("data-mode");
+        if (m === mode) return;
+        mode = m;
+        for (var x = 0; x < modeBtns.length; x++) {
+          var on = modeBtns[x] === b;
+          modeBtns[x].classList.toggle("active", on);
+          modeBtns[x].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        buildGame();
+      });
+    })(modeBtns[mi]);
+  }
+
+  document.getElementById("newGameBtn").addEventListener("click", buildGame);
+  document.getElementById("openLibBtn").addEventListener("click", function () { libModal.classList.remove("hidden"); });
+  document.getElementById("closeLibBtn").addEventListener("click", function () { libModal.classList.add("hidden"); });
+  document.getElementById("winAgainBtn").addEventListener("click", function () {
+    winModal.classList.add("hidden");
+    buildGame();
+  });
+  document.getElementById("winLibBtn").addEventListener("click", function () {
+    winModal.classList.add("hidden");
+    libModal.classList.remove("hidden");
+  });
+  libModal.addEventListener("click", function (ev) {
+    if (ev.target === libModal) libModal.classList.add("hidden");
+  });
+  document.addEventListener("keydown", function (ev) {
+    if ((ev.key === "Escape" || ev.key === "Esc") && !libModal.classList.contains("hidden")) {
+      libModal.classList.add("hidden");
+    }
+  });
+
+  window.addEventListener("resize", syncCw);
+  window.addEventListener("orientationchange", function () { setTimeout(syncCw, 120); });
+
+  applySoundUi();
+  wireLibrary();
+  buildGame();
+})();
+</script>
+</body>
+</html>
