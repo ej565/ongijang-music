@@ -294,7 +294,7 @@ body.record .mart-sign{ display:none; }
   .start-note{ font-size:11px; }
 
   .play-view{ padding:4px 10px 8px; }
-  .rhythm-grid, .listen-grid{ display:flex; flex-direction:column; justify-content:center; gap:8px; }
+  .rhythm-grid, .listen-grid{ display:flex; flex-direction:column; justify-content:center; align-items:stretch; gap:8px; }
   .stage-col{ flex:0 0 auto; gap:7px; }
   .bubble-row{ min-height:36px; gap:8px; }
   .mini-bear{ width:38px; height:38px; }
@@ -1107,6 +1107,12 @@ body.record .mart-sign{ display:none; }
           el.classList.add('missed');
           setSpeech('다음 물건을 찍어요!', 'wait');
         }
+      }
+      if (res === 'miss'){
+        if (x > 86){ if (!el.hidden) el.hidden = true; }
+        else if (!el.hidden) el.style.left = x.toFixed(2) + '%';
+        if (firstUnresolved < 0 && scan.resolved[i] === null) firstUnresolved = i;
+        continue;
       }
       if (x < -10 || x > 108){
         if (!el.hidden) el.hidden = true;
