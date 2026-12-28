@@ -294,8 +294,6 @@ body.rec .watermark{display:block}
     </div>
     <div class="pills">
       <button class="pill" id="btnSound" type="button" aria-pressed="true"><span class="led"></span>소리</button>
-      <button class="pill" id="btnRec" type="button">녹화</button>
-      <button class="pill recExit" id="btnExitRec" type="button">녹화 끝</button>
     </div>
   </div>
 
@@ -568,7 +566,7 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.3.6', errors: [], ready: false,
+  version: '8.3.7', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0, best: 0, newRecord: false,
   bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
@@ -920,7 +918,7 @@ var cheerFx = $('cheerFx');
 var itemsLayer = $('items'), beamG = $('beamG'), sparkEl = $('spark'), ringEl = $('ring');
 var screenTitle = $('screenTitle'), screenResult = $('screenResult');
 var stStage = $('stStage'), stCombo = $('stCombo'), stMoney = $('stMoney'), stBest = $('stBest');
-var btnHome = $('btnHome'), btnSound = $('btnSound'), btnRec = $('btnRec'), btnExitRec = $('btnExitRec');
+var btnHome = $('btnHome'), btnSound = $('btnSound');
 var btnStart = $('btnStart'), btnAgain = $('btnAgain'), btnHome2 = $('btnHome2');
 var giverWrap = $('giverWrap'), baggerWrap = $('baggerWrap'), bagWrap = $('bagWrap');
 var giverSvg = giverWrap.querySelector('svg');
@@ -2542,8 +2540,6 @@ function syncUI(){
   btnSound.setAttribute('aria-pressed', cfg.sound ? 'true' : 'false');
   btnSound.className = 'pill' + (cfg.sound ? '' : ' off');
   btnSound.innerHTML = '<span class="led"></span>' + (cfg.sound ? '소리' : '소리 끔');
-  btnRec.setAttribute('aria-pressed', app.record ? 'true' : 'false');
-  btnRec.className = 'pill' + (app.record ? ' on' : '');
   __om.stage = cfg.stage;
   __om.mode = cfg.stage;
   __om.bpm = cfg.bpm;
@@ -2577,8 +2573,6 @@ function bindUI(){
     cfg.sound = !cfg.sound;
     ensureAudio(); applySound(); saveSettings(); syncUI();
   });
-  btnRec.addEventListener('click', function () { setRecord(!app.record); syncUI(); });
-  btnExitRec.addEventListener('click', function () { setRecord(false); syncUI(); });
 
   stage.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;   /* ignore right/middle click */
