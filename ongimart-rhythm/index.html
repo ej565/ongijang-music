@@ -132,7 +132,7 @@ main{ flex:1; min-height:0; position:relative; }
 .bubble-row{ display:flex; align-items:center; gap:9px; min-height:44px; flex:0 0 auto; }
 .face-chip{ flex:0 0 auto; width: clamp(38px, 6.6vh, 50px); height: clamp(38px, 6.6vh, 50px); border-radius:50%; border:3px solid var(--ink); background:var(--butter); overflow:hidden; box-shadow:0 3px 0 var(--ink); }
 .face-chip svg{ width:100%; height:100%; }
-.speech{ flex:1; min-width:0; background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding: 6px 13px; font-size: clamp(13.5px, 1.6vw, 18px); font-weight:900; color:var(--ink); box-shadow:0 4px 0 var(--ink); position:relative; word-break:keep-all; }
+.speech{ flex:1; min-width:0; max-width:660px; background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding: 6px 13px; font-size: clamp(13.5px, 1.6vw, 18px); font-weight:900; color:var(--ink); box-shadow:0 4px 0 var(--ink); position:relative; word-break:keep-all; }
 .speech::before{ content:""; position:absolute; left:-9px; top:50%; width:12px; height:12px; background:inherit; border-left:3px solid var(--ink); border-bottom:3px solid var(--ink); transform:translateY(-50%) rotate(45deg); border-radius:0 0 0 3px; }
 .speech.good{ background:#E9FBF1; }
 .speech.wait{ background:#FFF6DC; }
@@ -175,7 +175,7 @@ main{ flex:1; min-height:0; position:relative; }
 .scan-tag{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-family:var(--font-display); font-size: clamp(12px, 1.5vw, 18px); line-height:1.15; background:var(--butter); color:var(--ink); border-radius:8px; border:2.5px solid var(--ink); padding:0 9px; box-shadow:0 3px 0 var(--ink); white-space:nowrap; }
 .scan-zone.hot .scan-tag{ background:var(--coral); color:#fff; }
 
-.scanner{ position:absolute; left:62%; top:41%; width:5.6%; max-width:72px; z-index:7; transform-origin:52% 10%; transition: transform .075s ease-out; pointer-events:none; }
+.scanner{ position:absolute; left:63%; top:41%; width:5.6%; max-width:72px; z-index:7; transform-origin:52% 10%; transition: transform .075s ease-out; pointer-events:none; }
 .scanner.swing{ transform: rotate(11deg); }
 .scanner svg{ width:100%; height:auto; overflow:visible; }
 .laser{ position:absolute; z-index:6; left:51%; top:49%; width:14%; height:6px; border-radius:3px; background:linear-gradient(90deg, rgba(255,90,95,0) 0%, #FF5A5F 22%, #FF5A5F 78%, rgba(255,90,95,0) 100%); transform-origin:0 50%; transform:scaleX(0); opacity:0; pointer-events:none; box-shadow:0 0 12px rgba(255,90,95,.85); }
@@ -364,7 +364,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   .belt-item .bi-pill{ font-size:11px; padding:1px 7px; }
   .scan-zone{ left:49%; width:19%; top:37%; bottom:40%; }
   .scan-tag{ font-size:12px; top:-12px; padding:0 7px; }
-  .scanner{ left:59%; width:9%; top:41%; }
+  .scanner{ left:59.5%; width:9%; top:41%; }
   .laser{ left:47%; width:18%; top:50%; }
   .bag{ left:63%; width:10%; bottom:25%; }
   .monitor{ width:12%; right:0.6%; top:4%; }
