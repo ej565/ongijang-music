@@ -215,17 +215,14 @@ body.record .edit-only{ display:none !important; }
 .modal{ width:min(640px, 100%); max-height:min(88vh, 780px); max-height:min(88dvh, 780px); overflow:auto; background:var(--paper); border:3px solid #111111; border-radius:26px; padding:18px 16px 14px; box-shadow:0 7px 0 #111111, 0 24px 60px rgba(17,17,17,.35); }
 .modal h3{ margin:0 0 4px; font-size:21px; font-weight:900; letter-spacing:-.02em; }
 .modal .m-sub{ margin:0 0 10px; font-size:12.5px; font-weight:600; color:var(--soft); word-break:keep-all; }
-.wrow{ display:grid; grid-template-columns:40px minmax(0,1fr) 128px 84px; align-items:center; gap:8px; padding:8px 10px; border-radius:14px; }
+.wrow{ display:grid; grid-template-columns:40px 110px minmax(0,1fr); align-items:center; gap:10px; padding:8px 10px; border-radius:14px; }
 .wrow + .wrow{ margin-top:5px; }
 .wrow:nth-child(odd){ background:rgba(255,255,255,.72); }
 .w-mini{ display:block; width:38px; height:38px; }
-.w-info{ display:flex; flex-direction:column; min-width:0; line-height:1.25; }
-.w-info strong{ font-size:12.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.w-info small{ font-size:10.5px; font-weight:700; color:var(--muted); margin-top:1px; white-space:nowrap; }
-.w-word{ width:100%; min-width:0; padding:8px 9px; border:2px solid #111111; border-radius:12px; background:var(--cream); font-size:14px; font-weight:800; color:var(--ink); outline:none; }
-.w-emoji{ width:100%; min-width:0; padding:8px 2px; border:2px solid #111111; border-radius:12px; background:var(--cream); font-size:16px; font-weight:800; color:var(--ink); outline:none; text-align:center; }
-.w-emoji::placeholder{ font-size:11px; font-weight:700; color:var(--muted); }
-.w-word:focus, .w-emoji:focus{ box-shadow:0 0 0 3px var(--gold); }
+.w-info{ display:flex; align-items:center; min-width:0; }
+.w-info strong{ font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.w-word{ width:100%; min-width:0; padding:8px 10px; border:2px solid #111111; border-radius:12px; background:var(--cream); font-size:14px; font-weight:800; color:var(--ink); outline:none; }
+.w-word:focus{ box-shadow:0 0 0 3px var(--gold); }
 .fruit-emoji{ display:inline-flex; align-items:center; justify-content:center; width:100%; height:100%; font-size:1em; line-height:1; }
 .modal-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; flex-wrap:wrap; }
 
@@ -290,12 +287,10 @@ body.record .slot-pie{ max-width:104px; }
   .btn{ font-size:12.5px; padding:7px 11px; }
   .chip{ font-size:12px; padding:6px 10px; }
   .modal{ padding:16px 12px 12px; }
-  .wrow{ grid-template-columns:32px minmax(0,1fr) 88px 56px; gap:6px; padding:7px 4px; }
+  .wrow{ grid-template-columns:32px 74px minmax(0,1fr); gap:8px; padding:7px 4px; }
   .w-mini{ width:32px; height:32px; }
   .w-info strong{ font-size:12px; }
-  .w-info small{ font-size:10px; }
-  .w-word{ font-size:13.5px; padding:7px 7px; }
-  .w-emoji{ font-size:15px; padding:7px 2px; }
+  .w-word{ font-size:13.5px; padding:7px 8px; }
   body.record .app{ padding:32px 10px 26px; gap:8px; }
   body.record .panel{ padding:8px 8px 9px; }
   body.record .slot-pie{ width:60%; max-width:64px; }
@@ -363,7 +358,7 @@ body.record .slot-pie{ max-width:104px; }
         <button type="button" class="toggle" data-t="count" aria-pressed="true">카운트인</button>
         <button type="button" class="toggle" data-t="live" aria-pressed="true">실시간 채우기</button>
       </div>
-      <button type="button" class="btn mint" id="wordBtn">✏️ 단어·이모지 바꾸기</button>
+      <button type="button" class="btn mint" id="wordBtn">✏️ 단어 바꾸기</button>
     </div>
     <div class="bgm-row edit-only" role="group" aria-label="배경 곡">
       <span class="bgm-title">배경 곡</span>
@@ -397,8 +392,8 @@ body.record .slot-pie{ max-width:104px; }
 
 <div class="modal-backdrop" id="wordModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="wordTitle">
-    <h3 id="wordTitle">단어·이모지 바꾸기</h3>
-    <p class="m-sub">우리 반 단어와 이모지로 자유롭게 바꿔 보세요.</p>
+    <h3 id="wordTitle">단어 바꾸기</h3>
+    <p class="m-sub">원하는 단어를 자유롭게 적어 보세요.</p>
     <div id="wordList"></div>
     <div class="modal-foot">
       <button type="button" class="btn mint" id="wordReset">기본으로 되돌리기</button>
@@ -1246,19 +1241,18 @@ function toast(msg){
   toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
 }
 
-/* ================= word · emoji editor ================= */
+/* ================= word editor ================= */
 var modalOpen = false;
 var WORD_SUB = { Q:'4분음표', E:'8분×2', T3:'셋잇단', DOT:'점8+16분', RDOT:'16+점8분', S4:'16분×4' };
 function buildWordList(){
   var html = [], k;
   for(k=0;k<PAT_ORDER.length;k++){
-    var pat = PAT_ORDER[k], P = PAT[pat], word = wordOf(pat), em = emojiOf(pat);
+    var pat = PAT_ORDER[k], P = PAT[pat], word = wordOf(pat);
     html.push(
       '<div class="wrow" data-pat="' + pat + '">'
       + '<span class="w-mini" aria-hidden="true">' + pieSvg(pat) + '</span>'
-      + '<span class="w-info"><strong>' + P.label + '</strong><small>' + (WORD_SUB[pat] || P.sub) + '</small></span>'
+      + '<span class="w-info"><strong>' + (WORD_SUB[pat] || P.sub) + '</strong></span>'
       + '<input class="w-word" type="text" autocomplete="off" maxlength="8" data-f="word" value="' + esc(word) + '" aria-label="' + P.label + ' 이름">'
-      + '<input class="w-emoji" type="text" autocomplete="off" maxlength="8" data-f="emoji" value="' + esc(em) + '" placeholder="기본" aria-label="' + P.label + ' 이모지 (비우면 기본)">'
       + '</div>'
     );
   }
@@ -1274,10 +1268,6 @@ function normalizeWordInputs(){
     word = word.slice(0,8);
     if(wi) wi.value = word;
     state.words[pat] = word;
-    var ei = rows[i].querySelector('.w-emoji');
-    var em = ei ? cleanEmoji(ei.value) : '';
-    if(ei) ei.value = em;
-    state.emoji[pat] = em;
   }
   saveState();
 }
@@ -1430,8 +1420,6 @@ wordListEl.addEventListener('input', function(e){
   if(inp.classList.contains('w-word')){
     var val = inp.value.replace(/\s+/g, ' ');
     state.words[pat] = val;
-  } else if(inp.classList.contains('w-emoji')){
-    state.emoji[pat] = cleanEmoji(inp.value);
   } else {
     return;
   }
@@ -1450,10 +1438,6 @@ wordListEl.addEventListener('focusout', function(e){
     if(!v){ v = PAT[pat].def.word; inp.value = v; }
     if(v.length > 8){ v = v.slice(0,8); inp.value = v; }
     state.words[pat] = v;
-  } else if(inp.classList.contains('w-emoji')){
-    var em = cleanEmoji(inp.value);
-    inp.value = em;
-    state.emoji[pat] = em;
   } else {
     return;
   }
