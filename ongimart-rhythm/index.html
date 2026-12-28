@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F5F1E7">
-<title>온기 마트 리듬 알바 v4 — 4beat · 8beat · 셋잇단 · 16beat | 온기장이 음악놀이 (@ongijang)</title>
-<meta name="description" content="한 박 4beat, 반 박 8beat, 셋잇단 Triplet, 16분음표 16beat를 눈금자와 박자 소리로 정확히 익히는 온기 마트 계산대 리듬 게임. 특수교육·유아 음악 수업용, 설치 없이 브라우저에서 바로 (@ongijang · 온기장이)">
-<meta property="og:title" content="온기 마트 리듬 알바 v4 — 4beat · 8beat · 셋잇단 · 16beat">
-<meta property="og:description" content="리듬을 정확히 알기 위한 게임! 한 박·반 박·셋잇단·16분음표를 눈금자와 함께 띡! (@ongijang · 온기장이)">
+<title>온기 마트 리듬 알바 v5 — 캐논 · 음식 이름 음절 리듬 · 랜덤 | 온기장이 음악놀이 (@ongijang)</title>
+<meta name="description" content="파헬벨 캐논(Ckey)에 맞춰 배·딸기·바나나·파인애플·갈비·봉골레·코코넛·망고·오이의 음절 리듬을 눈금자와 함께 띡! 한 박·반 박·셋잇단·16분음표와 응용 혼합 리듬, 랜덤 플레이. 특수교육·유아 음악 수업용, 설치 없이 브라우저에서 바로 (@ongijang · 온기장이)">
+<meta property="og:title" content="온기 마트 리듬 알바 v5 — 캐논 · 음절 리듬 · 랜덤">
+<meta property="og:description" content="배, 딸기, 바나나, 파인애플, 갈비, 봉골레, 코코넛, 망고, 오이의 음절로 리듬을 정확히! 캐논 반주에 맞춰 띡! (@ongijang · 온기장이)">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='84' height='84' rx='20' fill='%23FFF1D6' stroke='%231E1B18' stroke-width='7'/%3E%3Cellipse cx='36' cy='42' rx='9' ry='11' fill='%23fff' stroke='%231E1B18' stroke-width='4'/%3E%3Cellipse cx='64' cy='42' rx='9' ry='11' fill='%23fff' stroke='%231E1B18' stroke-width='4'/%3E%3Ccircle cx='36' cy='44' r='4' fill='%231E1B18'/%3E%3Ccircle cx='64' cy='44' r='4' fill='%231E1B18'/%3E%3Cpath d='M32 64 Q50 82 68 64' fill='none' stroke='%231E1B18' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -448,6 +448,48 @@ body.record .rec-watermark{ display:block; }
   .mode-hint{ display:none; }
   .rhy-badge{ top: 46px; }
 }
+
+/* ================= v5: practice chips / syllable ruler / wide breakdown ================= */
+.chips-row{ display:flex; gap:5px; justify-content:center; align-items:center; flex-wrap:wrap; max-width:min(96vw, 920px); }
+.chips-label{ font-weight:900; font-size:clamp(10.5px, 1.05vw, 12px); color:var(--muted); letter-spacing:.03em; margin-right:2px; }
+.chip-pill{ height:clamp(28px, 3.7vh, 34px); padding:0 clamp(8px, .8vw, 10px) 0 clamp(3px, .3vw, 4px); border-radius:999px;
+  border:2.5px solid var(--ink); background:var(--paper); color:var(--ink); box-shadow:0 2px 0 var(--ink);
+  display:inline-flex; align-items:center; gap:4px; pointer-events:auto;
+  transition: transform .06s ease, box-shadow .06s ease, background .1s; }
+.chip-pill:active{ transform:translateY(2px); box-shadow:none; }
+.chip-pill .cp-ic{ width:clamp(20px, 2vw, 24px); height:clamp(20px, 2vw, 24px); border-radius:50%; flex:0 0 auto;
+  background:#FFFCF3; border:2px solid var(--ink); display:flex; align-items:center; justify-content:center; padding:2px; color:var(--ic, var(--ink)); }
+.chip-pill .cp-ic .ni{ width:100%; height:100%; }
+.chip-pill .cp-w{ font-family:var(--font-display); font-weight:400; font-size:clamp(13px, 1.18vw, 15.5px); line-height:1; white-space:nowrap; }
+.chip-pill .cp-c{ font-size:clamp(9.5px, .9vw, 11px); font-weight:800; opacity:.62; line-height:1; white-space:nowrap; }
+.chip-pill[aria-pressed="true"]{ background:var(--ink); color:var(--paper); transform:translateY(2px); box-shadow:0 0 0 var(--ink); }
+.chip-pill[aria-pressed="true"] .cp-c{ opacity:.82; }
+.rbc .sc.s3{ font-size: clamp(11px, 1.2vw, 15.5px); }
+.rbc .sc.s4{ font-size: clamp(10px, 1.05vw, 13.5px); }
+.bd-name{ width: clamp(84px, 10.6vw, 118px); }
+.bd-name span{ font-size: clamp(9.5px, 1.02vw, 11.5px); white-space:nowrap; }
+.breakdown.many{ display:grid; grid-template-columns: 1fr 1fr; column-gap: clamp(10px, 1.6vw, 22px); row-gap: clamp(4px, .7vh, 7px); }
+.breakdown.many .bd-name{ width: clamp(84px, 8.6vw, 112px); }
+.breakdown.many .bd-name b{ font-size: clamp(13px, 1.25vw, 16px); }
+.breakdown.many .bd-name span{ font-size: clamp(9px, .92vw, 10.5px); }
+.breakdown.many .bd-ic{ width: clamp(22px, 2.2vw, 28px); height: clamp(22px, 2.2vw, 28px); }
+.breakdown.many .bd-pct{ width: clamp(38px, 3.6vw, 48px); font-size: clamp(14px, 1.6vw, 19px); }
+@media (max-width: 640px){
+  .chips-row{ gap:4px; max-width:94vw; }
+  .chips-label{ display:none; }
+  .chip-pill{ height:28px; padding:0 7px 0 3px; gap:3px; border-width:2px; }
+  .chip-pill .cp-ic{ width:18px; height:18px; padding:1px; border-width:1.5px; }
+  .chip-pill .cp-w{ font-size:12px; }
+  .chip-pill .cp-c{ font-size:9px; }
+  .rbc .sc.s3{ font-size: clamp(10.5px, 3.1vw, 14px); }
+  .rbc .sc.s4{ font-size: clamp(9.5px, 2.7vw, 12px); }
+  .breakdown.many{ display:flex; }
+  .breakdown.many .bd-name{ width: 86px; }
+  .breakdown.many .bd-name b{ font-size: clamp(14px, 1.5vw, 18px); }
+  .breakdown.many .bd-name span{ font-size: clamp(9.5px, 2.4vw, 11.5px); }
+  .breakdown.many .bd-ic{ width: 26px; height: 26px; }
+  .breakdown.many .bd-pct{ width: clamp(42px, 4.8vw, 58px); font-size: clamp(15px, 1.9vw, 22px); }
+}
 </style>
 </head>
 <body>
@@ -459,8 +501,8 @@ body.record .rec-watermark{ display:block; }
   <div class="rhy-badge" id="rhyBadge" aria-hidden="true">
     <span class="rb-chip" id="rhyIcon"></span>
     <span class="rb-text">
-      <span class="rb-title" id="rhyTitle">4beat · 한 박 (4분음표)</span>
-      <span class="rb-cue" id="rhyCue">따 · 따 · 따 · 따</span>
+      <span class="rb-title" id="rhyTitle">4beat · 한 박 — 배</span>
+      <span class="rb-cue" id="rhyCue">배</span>
     </span>
   </div>
 
@@ -520,14 +562,25 @@ body.record .rec-watermark{ display:block; }
     <div class="title-lockup">
       <h1 class="game-title"><span class="t1">온기 마트</span><span class="t2">리듬 알바</span></h1>
       <p class="title-sub">리듬을 정확히 알기 위한 게임!</p>
-      <div class="mode-row" id="modeRow" role="group" aria-label="리듬 선택">
-        <button class="mode-pill all" type="button" data-mode="all" aria-pressed="true"><span class="mp-name">전체 도전</span><span class="mp-sub">4→8→3→16</span></button>
-        <button class="mode-pill" type="button" data-mode="4beat" aria-pressed="false" style="--ic:#F25F5C"><span class="mp-ic" data-icon="quarter"></span><span class="mp-name">4beat</span></button>
-        <button class="mode-pill" type="button" data-mode="8beat" aria-pressed="false" style="--ic:#3A86FF"><span class="mp-ic" data-icon="eighth"></span><span class="mp-name">8beat</span></button>
-        <button class="mode-pill" type="button" data-mode="Triplet" aria-pressed="false" style="--ic:#FF951C"><span class="mp-ic" data-icon="triplet"></span><span class="mp-name">Triplet</span></button>
-        <button class="mode-pill" type="button" data-mode="16beat" aria-pressed="false" style="--ic:#2FA85A"><span class="mp-ic" data-icon="sixteenth"></span><span class="mp-name">16beat</span></button>
+      <div class="mode-row" id="modeRow" role="group" aria-label="놀이 선택">
+        <button class="mode-pill all" type="button" data-mode="basic" aria-pressed="true" style="--ic:#F25F5C"><span class="mp-ic" data-icon="quarter"></span><span class="mp-name">기본</span><span class="mp-sub">4→8→3→16</span></button>
+        <button class="mode-pill" type="button" data-mode="applied" aria-pressed="false" style="--ic:#0FA3A3"><span class="mp-ic" data-icon="E16"></span><span class="mp-name">응용 마트 리듬</span><span class="mp-sub">특선 코너</span></button>
+        <button class="mode-pill" type="button" data-mode="course" aria-pressed="false" style="--ic:#8B5CF6"><span class="mp-ic" data-icon="triplet"></span><span class="mp-name">전체 코스</span><span class="mp-sub">24마디</span></button>
+        <button class="mode-pill" type="button" data-mode="random" aria-pressed="false" style="--ic:#D946A8"><span class="mp-ic" data-icon="shuffle"></span><span class="mp-name">랜덤 플레이</span><span class="mp-sub">9가지 뒤섞기</span></button>
       </div>
       <p class="mode-hint" id="modeHint"></p>
+      <div class="chips-row" id="chipRow" role="group" aria-label="한 가지 리듬만 연습">
+        <span class="chips-label">하나씩 연습</span>
+        <button class="chip-pill" type="button" data-single="0" aria-pressed="false" style="--ic:#F25F5C"><span class="cp-ic" data-icon="4beat"></span><span class="cp-w">배</span><span class="cp-c">4beat</span></button>
+        <button class="chip-pill" type="button" data-single="1" aria-pressed="false" style="--ic:#FF8A3D"><span class="cp-ic" data-icon="8beat"></span><span class="cp-w">딸기</span><span class="cp-c">8beat</span></button>
+        <button class="chip-pill" type="button" data-single="2" aria-pressed="false" style="--ic:#D4900A"><span class="cp-ic" data-icon="Triplet"></span><span class="cp-w">바나나</span><span class="cp-c">Triplet</span></button>
+        <button class="chip-pill" type="button" data-single="3" aria-pressed="false" style="--ic:#2FA85A"><span class="cp-ic" data-icon="16beat"></span><span class="cp-w">파인애플</span><span class="cp-c">16beat</span></button>
+        <button class="chip-pill" type="button" data-single="4" aria-pressed="false" style="--ic:#0FA3A3"><span class="cp-ic" data-icon="E_ALT"></span><span class="cp-w">갈비</span><span class="cp-c">8beat</span></button>
+        <button class="chip-pill" type="button" data-single="5" aria-pressed="false" style="--ic:#2E8FE8"><span class="cp-ic" data-icon="E16"></span><span class="cp-w">봉골레</span><span class="cp-c">E16</span></button>
+        <button class="chip-pill" type="button" data-single="6" aria-pressed="false" style="--ic:#8B5CF6"><span class="cp-ic" data-icon="E16R"></span><span class="cp-w">코코넛</span><span class="cp-c">E16R</span></button>
+        <button class="chip-pill" type="button" data-single="7" aria-pressed="false" style="--ic:#D946A8"><span class="cp-ic" data-icon="DOT"></span><span class="cp-w">망고</span><span class="cp-c">DOT</span></button>
+        <button class="chip-pill" type="button" data-single="8" aria-pressed="false" style="--ic:#4C6EF5"><span class="cp-ic" data-icon="RDOT"></span><span class="cp-w">오이</span><span class="cp-c">RDOT</span></button>
+      </div>
       <div class="speed-row" id="speedRow" role="group" aria-label="빠르기">
         <button class="speed-pill" type="button" data-bpm="76" aria-pressed="false">쉬움 76</button>
         <button class="speed-pill" type="button" data-bpm="92" aria-pressed="true">보통 92</button>
@@ -579,7 +632,7 @@ body.record .rec-watermark{ display:block; }
 <script>
 (function(){
   'use strict';
-  var NOTE_INNER = {
+    var NOTE_INNER = {
     quarter: '<path d="M13.5 19 L13.5 -32" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.5 19 L13.5 -32" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M15 14.8 L15.5 17.6 L14.9 20.6 L13.3 23.6 L10.8 26.3 L7.6 28.4 L3.9 29.9 L0 30.6 L-3.7 30.4 L-6.9 29.4 L-9.4 27.6 L-11 25.2 L-11.5 22.4 L-10.9 19.4 L-9.3 16.4 L-6.8 13.7 L-3.6 11.6 L0.1 10.1 L4 9.4 L7.7 9.6 L10.9 10.6 L13.4 12.4 L15 14.8Z" fill="currentColor" stroke="#1E1B18" stroke-width="4.2" stroke-linejoin="round"/>',
     eighth: '<path d="M-3.5 19 L-3.5 -30" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M-3.5 19 L-3.5 -30" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M26.5 19 L26.5 -30" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M26.5 19 L26.5 -30" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.5 -33 L25.8 -32.8 L27 -32.3 L28 -31.5 L28.8 -30.5 L29.3 -29.3 L29.5 -28 L29.5 -21.5 L29.3 -20.2 L28.8 -19 L28 -18 L27 -17.2 L25.8 -16.7 L24.5 -16.5 L-1.5 -16.5 L-2.8 -16.7 L-4 -17.2 L-5 -18 L-5.8 -19 L-6.3 -20.2 L-6.5 -21.5 L-6.5 -28 L-6.3 -29.3 L-5.8 -30.5 L-5 -31.5 L-4 -32.3 L-2.8 -32.8 L-1.5 -33Z" fill="#1E1B18"/><path d="M24.1 -30 L24.7 -29.9 L25.3 -29.7 L25.8 -29.3 L26.2 -28.8 L26.4 -28.2 L26.5 -27.6 L26.5 -21.9 L26.4 -21.3 L26.2 -20.7 L25.8 -20.2 L25.3 -19.8 L24.7 -19.6 L24.1 -19.5 L-1.1 -19.5 L-1.7 -19.6 L-2.3 -19.8 L-2.8 -20.2 L-3.2 -20.7 L-3.4 -21.3 L-3.5 -21.9 L-3.5 -27.6 L-3.4 -28.2 L-3.2 -28.8 L-2.8 -29.3 L-2.3 -29.7 L-1.7 -29.9 L-1.1 -30Z" fill="currentColor"/><path d="M-2.9 15.1 L-2.4 17.8 L-3 20.6 L-4.4 23.4 L-6.8 25.9 L-9.8 27.9 L-13.2 29.3 L-16.8 30 L-20.2 29.8 L-23.2 28.8 L-25.6 27.1 L-27.1 24.9 L-27.6 22.2 L-27 19.4 L-25.6 16.6 L-23.2 14.1 L-20.2 12.1 L-16.8 10.7 L-13.2 10 L-9.8 10.2 L-6.8 11.2 L-4.4 12.9 L-2.9 15.1Z" fill="currentColor" stroke="#1E1B18" stroke-width="4.2" stroke-linejoin="round"/><path d="M27.1 15.1 L27.6 17.8 L27 20.6 L25.6 23.4 L23.2 25.9 L20.2 27.9 L16.8 29.3 L13.2 30 L9.8 29.8 L6.8 28.8 L4.4 27.1 L2.9 24.9 L2.4 22.2 L3 19.4 L4.4 16.6 L6.8 14.1 L9.8 12.1 L13.2 10.7 L16.8 10 L20.2 10.2 L23.2 11.2 L25.6 12.9 L27.1 15.1Z" fill="currentColor" stroke="#1E1B18" stroke-width="4.2" stroke-linejoin="round"/>',
     triplet: '<path d="M-16 27 L-16 -18" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M-16 27 L-16 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 27 L11 -18" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 27 L11 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 27 L38 -18" fill="none" stroke="#1E1B18" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 27 L38 -18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 -21 L37.3 -20.8 L38.5 -20.3 L39.5 -19.5 L40.3 -18.5 L40.8 -17.3 L41 -16 L41 -10.5 L40.8 -9.2 L40.3 -8 L39.5 -7 L38.5 -6.2 L37.3 -5.7 L36 -5.5 L-14 -5.5 L-15.3 -5.7 L-16.5 -6.2 L-17.5 -7 L-18.3 -8 L-18.8 -9.2 L-19 -10.5 L-19 -16 L-18.8 -17.3 L-18.3 -18.5 L-17.5 -19.5 L-16.5 -20.3 L-15.3 -20.8 L-14 -21Z" fill="#1E1B18"/><path d="M35.6 -18 L36.2 -17.9 L36.8 -17.7 L37.3 -17.3 L37.7 -16.8 L37.9 -16.2 L38 -15.6 L38 -10.9 L37.9 -10.3 L37.7 -9.7 L37.3 -9.2 L36.8 -8.8 L36.2 -8.6 L35.6 -8.5 L-13.6 -8.5 L-14.2 -8.6 L-14.8 -8.8 L-15.3 -9.2 L-15.7 -9.7 L-15.9 -10.3 L-16 -10.9 L-16 -15.6 L-15.9 -16.2 L-15.7 -16.8 L-15.3 -17.3 L-14.8 -17.7 L-14.2 -17.9 L-13.6 -18Z" fill="currentColor"/><path d="M-15.7 23.4 L-15.2 25.9 L-15.7 28.6 L-17.1 31.2 L-19.3 33.6 L-22.1 35.5 L-25.3 36.8 L-28.7 37.4 L-31.9 37.2 L-34.7 36.3 L-36.9 34.7 L-38.3 32.6 L-38.8 30.1 L-38.3 27.4 L-36.9 24.8 L-34.7 22.4 L-31.9 20.5 L-28.7 19.2 L-25.3 18.6 L-22.1 18.8 L-19.3 19.7 L-17.1 21.3 L-15.7 23.4Z" fill="currentColor" stroke="#1E1B18" stroke-width="4.2" stroke-linejoin="round"/><path d="M11.3 23.4 L11.8 25.9 L11.3 28.6 L9.9 31.2 L7.7 33.6 L4.9 35.5 L1.7 36.8 L-1.7 37.4 L-4.9 37.2 L-7.7 36.3 L-9.9 34.7 L-11.3 32.6 L-11.8 30.1 L-11.3 27.4 L-9.9 24.8 L-7.7 22.4 L-4.9 20.5 L-1.7 19.2 L1.7 18.6 L4.9 18.8 L7.7 19.7 L9.9 21.3 L11.3 23.4Z" fill="currentColor" stroke="#1E1B18" stroke-width="4.2" stroke-linejoin="round"/><path d="M38.3 23.4 L38.8 25.9 L38.3 28.6 L36.9 31.2 L34.7 33.6 L31.9 35.5 L28.7 36.8 L25.3 37.4 L22.1 37.2 L19.3 36.3 L17.1 34.7 L15.7 32.6 L15.2 30.1 L15.7 27.4 L17.1 24.8 L19.3 22.4 L22.1 20.5 L25.3 19.2 L28.7 18.6 L31.9 18.8 L34.7 19.7 L36.9 21.3 L38.3 23.4Z" fill="currentColor" stroke="#1E1B18" stroke-width="4.2" stroke-linejoin="round"/><text x="0" y="-24" text-anchor="middle" font-family="Jua, \'Noto Sans KR\', sans-serif" font-size="30" fill="currentColor" stroke="#1E1B18" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">3</text>',
@@ -590,11 +643,13 @@ body.record .rec-watermark{ display:block; }
      diagnostics (tests read window.__om)
      ========================================================= */
   window.__om = {
-    version: '4.0.0', errors: [], ready: false,
-    state: 'title', phase: 'idle', score: 0, combo: 0, maxCombo: 0, bpm: 92, mode: 'all', progress: 0,
+    version: '5.0.0', errors: [], ready: false,
+    state: 'title', phase: 'idle', score: 0, combo: 0, maxCombo: 0, bpm: 92, mode: 'basic', single: null, progress: 0,
     counts: { perfect: 0, good: 0, miss: 0 }, grade: null, lastJudge: null, lastTap: null,
     record: false, soundOn: true, audio: 'none', songTime: 0, nextHitIn: null, chart: [], hold: false,
-    stages: [], breakdown: [], currentRhythm: null, rulerSub: 0, rulerBeat: 0
+    stages: [], breakdown: [], currentRhythm: null, currentWord: null, rulerSub: 0, rulerBeat: 0,
+    rulerCell: 0, rulerSyll: null, chartBars: 0, chartBeats: 0, seed: null, canonLog: [], lastChord: null,
+    canon: ['C', 'G', 'Am', 'Em', 'F', 'C', 'F', 'G'], rhythms: []
   };
   function logError(msg){
     try { if (window.__om.errors.length < 8 && window.__om.errors.indexOf(String(msg)) < 0) window.__om.errors.push(String(msg)); } catch(_){}
@@ -609,21 +664,30 @@ body.record .rec-watermark{ display:block; }
   var INK = '#1E1B18';
 
   /* =========================================================
-     constants & curriculum
+     constants & curriculum (v5: Canon in Ckey + syllable rhythms)
      ========================================================= */
   var SPEEDS = [76, 92, 108];
   var COUNT_BEATS = 4;
-  var STAGE_BEATS = 16;                       // 4 bars per rhythm
   var OUTRO_BEATS = 8;                        // 2 bars celebration
-  var STEPS_PER_BEAT = 12;                    // LCM(1,2,3,4) grid: 4/8/triplet/16 all land on it
-  var SETTINGS_KEY = 'ongimart-rhythm-v4';
+  var STEPS_PER_BEAT = 12;                    // LCM(1,2,3,4) grid: 4/8/triplet/16 + dotted all land on it
+  var SETTINGS_KEY = 'ongimart-rhythm-v5';
 
+  // steps = onset positions inside one beat, in 1/12-beat units
   var RHYTHMS = [
-    { key: '4beat',  name: '4beat',  sub: 1, label: '한 박 (4분음표)',      short: '한 박',   cue: '따 · 따 · 따 · 따', syll: ['따'],              note: 'quarter',   size: 1.00, color: '#F25F5C', basket: 'red' },
-    { key: '8beat',  name: '8beat',  sub: 2, label: '반 박 (8분음표)',      short: '반 박',   cue: '타타 · 타타',       syll: ['타', '타'],        note: 'eighth',    size: 0.84, color: '#3A86FF', basket: 'blue' },
-    { key: 'Triplet',name: 'Triplet',sub: 3, label: '셋잇단 (1박 3등분)',   short: '셋잇단',  cue: '따따따 · 따따따',    syll: ['따', '따', '따'],   note: 'triplet',   size: 0.72, color: '#FF951C', basket: 'orange' },
-    { key: '16beat', name: '16beat', sub: 4, label: '16분음표 (1박 4등분)', short: '16분음표',cue: '따따따따',           syll: ['따', '따', '따', '따'], note: 'sixteenth', size: 0.64, color: '#2FA85A', basket: 'green' }
+    { key: '4beat',  code: '4beat',     kor: '한 박',    desc: '한 박 (4분음표)',        word: '배',      syll: ['배'],              steps: [0],          icon: 'quarter',   size: 1.00, color: '#F25F5C', basket: 'red',    item: 'pear' },
+    { key: '8beat',  code: '8beat',     kor: '반 박',    desc: '반 박 (8분음표)',        word: '딸기',    syll: ['딸', '기'],        steps: [0, 6],       icon: 'eighth',    size: 0.86, color: '#FF8A3D', basket: 'blue',   item: 'strawberry' },
+    { key: 'Triplet',code: 'Triplet',   kor: '셋잇단',   desc: '셋잇단 (1박 3등분)',     word: '바나나',  syll: ['바', '나', '나'],  steps: [0, 4, 8],    icon: 'triplet',   size: 0.76, color: '#D4900A', basket: 'orange', item: 'banana' },
+    { key: '16beat', code: '16beat',    kor: '16분음표', desc: '16분음표 (1박 4등분)',   word: '파인애플', syll: ['파', '인', '애', '플'], steps: [0, 3, 6, 9], icon: 'sixteenth', size: 0.66, color: '#2FA85A', basket: 'green',  item: 'pineapple' },
+    { key: 'E_ALT',  code: '8beat 응용', kor: '반 박',   desc: '8beat 응용 변형 (반 박)', word: '갈비',   syll: ['갈', '비'],        steps: [0, 6],       icon: 'gen',       size: 0.84, color: '#0FA3A3', basket: 'red',    item: 'galbi' },
+    { key: 'E16',    code: 'E16',       kor: '반+2조각', desc: '8분 + 16분×2 (반+2조각)', word: '봉골레', syll: ['봉', '골', '레'],  steps: [0, 6, 9],    icon: 'gen',       size: 0.68, color: '#2E8FE8', basket: 'blue',   item: 'clam' },
+    { key: 'E16R',   code: 'E16R',      kor: '2조각+반', desc: '16분×2 + 8분 (2조각+반)', word: '코코넛', syll: ['코', '코', '넛'],  steps: [0, 3, 6],    icon: 'gen',       size: 0.68, color: '#8B5CF6', basket: 'orange', item: 'coconut' },
+    { key: 'DOT',    code: 'DOT',       kor: '긴+짧은',  desc: '점8분 + 16분 (긴+짧은)',  word: '망고',   syll: ['망', '고'],        steps: [0, 9],       icon: 'gen',       size: 0.70, color: '#D946A8', basket: 'green',  item: 'mango' },
+    { key: 'RDOT',   code: 'RDOT',      kor: '짧은+긴',  desc: '16분 + 점8분 (짧은+긴)',  word: '오이',   syll: ['오', '이'],        steps: [0, 3],       icon: 'gen',       size: 0.70, color: '#4C6EF5', basket: 'red',    item: 'cucumber' }
   ];
+  var STAGE1_PLAN = [[0, 4], [1, 4], [2, 4], [3, 4]];                    // 16 bars = 2 Canon loops
+  var STAGE2_PLAN = [[4, 4], [5, 3], [6, 3], [7, 3], [8, 3]];            // 16 bars = 2 Canon loops
+  var COURSE_PLAN = [[0, 2], [1, 2], [2, 2], [3, 2], [4, 4], [5, 3], [6, 3], [7, 3], [8, 3]]; // 24 bars = 3 Canon loops
+
   function hex2rgb(h){ h = h.replace('#', ''); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
   function mixHex(a, b, t){
     var A = hex2rgb(a), B = hex2rgb(b), o = '#';
@@ -633,114 +697,177 @@ body.record .rec-watermark{ display:block; }
     }
     return o.toUpperCase();
   }
-  for (var __r = 0; __r < RHYTHMS.length; __r++){
-    RHYTHMS[__r].tint = mixHex(RHYTHMS[__r].color, '#FFFCF3', 0.58);
-    RHYTHMS[__r].soft = mixHex(RHYTHMS[__r].color, '#FFFCF3', 0.88);
+
+  /* ---- generated note icons for mixed (dotted / 8+16) rhythms ---- */
+  function genIconInner(steps){
+    var n = steps.length, durs = [], xs = [], i;
+    for (i = 0; i < n; i++) durs.push((i + 1 < n ? steps[i + 1] : 12) - steps[i]);
+    var span = steps[n - 1];
+    for (i = 0; i < n; i++) xs.push(span > 0 ? (-27 + (steps[i] / span) * 54) : 0);
+    var s = '';
+    var inkLine = 'fill="none" stroke="#1E1B18" stroke-linecap="round" stroke-linejoin="round"';
+    for (i = 0; i < n; i++){
+      var x = xs[i], sx = x + 7;
+      s += '<path d="M' + sx + ' 18 L' + sx + ' -22" ' + inkLine + ' stroke-width="9"/>';
+      s += '<path d="M' + sx + ' 18 L' + sx + ' -22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4.2"/>';
+      if (durs[i] < 9){
+        var f1 = 'M' + sx + ' -22 C ' + (sx + 6) + ' -17, ' + (sx + 14) + ' -13, ' + (sx + 12) + ' -3';
+        s += '<path d="' + f1 + '" ' + inkLine + ' stroke-width="8"/>';
+        s += '<path d="' + f1 + '" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"/>';
+        if (durs[i] < 5){
+          var f2 = 'M' + sx + ' -13 C ' + (sx + 6) + ' -8, ' + (sx + 14) + ' -4, ' + (sx + 12) + ' 6';
+          s += '<path d="' + f2 + '" ' + inkLine + ' stroke-width="8"/>';
+          s += '<path d="' + f2 + '" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.6"/>';
+        }
+      }
+      s += '<ellipse cx="' + x + '" cy="21" rx="8.4" ry="6.3" transform="rotate(-22 ' + x + ' 21)" fill="currentColor" stroke="#1E1B18" stroke-width="3.6"/>';
+      if (durs[i] >= 9){
+        s += '<circle cx="' + (x + 15) + '" cy="17" r="3.6" fill="currentColor" stroke="#1E1B18" stroke-width="2.4"/>';
+      }
+    }
+    return s;
   }
+  function arrowStroke(d){
+    return '<path d="' + d + '" fill="none" stroke="#1E1B18" stroke-linecap="round" stroke-linejoin="round" stroke-width="11"/>'
+      + '<path d="' + d + '" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.8"/>';
+  }
+  var SHUFFLE_INNER = arrowStroke('M-38 -20 H-24 C -8 -20 -4 -6 4 4 C 10 12 16 20 30 20 H36')
+    + arrowStroke('M-38 20 H-24 C -6 20 0 8 8 -4 C 14 -12 20 -20 30 -20 H36')
+    + arrowStroke('M28 10 L38 20 L28 30')
+    + arrowStroke('M28 -30 L38 -20 L28 -10');
+
+  for (var __r = 0; __r < RHYTHMS.length; __r++){
+    var __R = RHYTHMS[__r];
+    __R.tint = mixHex(__R.color, '#FFFCF3', 0.58);
+    __R.soft = mixHex(__R.color, '#FFFCF3', 0.88);
+    __R.iconInner = (__R.icon === 'gen') ? genIconInner(__R.steps) : (NOTE_INNER[__R.icon] || '');
+    var __minShare = 1;
+    for (var __q = 0; __q < __R.steps.length; __q++){
+      var __d = ((__q + 1 < __R.steps.length ? __R.steps[__q + 1] : 12) - __R.steps[__q]) / 12;
+      if (__d < __minShare) __minShare = __d;
+    }
+    __R.scCls = __minShare < 0.30 ? 's4' : (__minShare < 0.38 ? 's3' : '');
+  }
+  __om.rhythms = RHYTHMS.map(function(r){
+    return { key: r.key, code: r.code, kor: r.kor, word: r.word, syll: r.syll, steps: r.steps,
+      onsets: r.steps.map(function(s){ return +(s / 12).toFixed(4); }), size: r.size, color: r.color, basket: r.basket, item: r.item };
+  });
+
   var GRADE_MSG = {
     S: '완벽한 알바왕! 리듬을 정확히 알았어요!',
     A: '박자 감각 짱! 잘했어요!',
     B: '좋아요! 한 번 더 해 볼까요?',
     C: '끝까지 해냈어요! 다음엔 더 잘돼요!'
   };
-  // C major 4-bar groove (C - Am - F - G)
-  var CHORDS = [
-    { root: 130.81, notes: [261.63, 329.63, 392.00] },
-    { root: 110.00, notes: [220.00, 261.63, 329.63] },
-    { root: 87.31,  notes: [220.00, 261.63, 349.23] },
-    { root: 98.00,  notes: [246.94, 293.66, 392.00] }
+
+  /* ---- Pachelbel's Canon in Ckey: C - G - Am - Em - F - C - F - G (8-bar loop, diatonic C major) ---- */
+  var CANON = [
+    { name: 'C',  root: 130.81, arp: [261.63, 329.63, 392.00, 523.25], pad: [261.63, 329.63, 392.00], mel: [659.25, 587.33] },  // E5 D5
+    { name: 'G',  root:  98.00, arp: [196.00, 246.94, 293.66, 392.00], pad: [246.94, 293.66, 392.00], mel: [523.25, 493.88] },  // C5 B4
+    { name: 'Am', root: 110.00, arp: [220.00, 261.63, 329.63, 440.00], pad: [220.00, 261.63, 329.63], mel: [440.00, 392.00] },  // A4 G4
+    { name: 'Em', root:  82.41, arp: [196.00, 246.94, 329.63, 392.00], pad: [196.00, 246.94, 329.63], mel: [440.00, 493.88] },  // A4 B4
+    { name: 'F',  root:  87.31, arp: [174.61, 220.00, 261.63, 349.23], pad: [174.61, 220.00, 261.63], mel: [523.25, 493.88] },  // C5 B4
+    { name: 'C',  root:  65.41, arp: [261.63, 329.63, 392.00, 523.25], pad: [261.63, 329.63, 392.00], mel: [440.00, 392.00] },  // A4 G4
+    { name: 'F',  root:  87.31, arp: [174.61, 220.00, 261.63, 349.23], pad: [174.61, 220.00, 261.63], mel: [349.23, 329.63] },  // F4 E4
+    { name: 'G',  root:  98.00, arp: [196.00, 246.94, 293.66, 392.00], pad: [196.00, 246.94, 293.66], mel: [349.23, 293.66] }   // F4 D4
   ];
+  var ARP_PATTERN = [0, 1, 2, 3, 2, 1, 2, 3];
   var SCALE_HZ = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1760.00];
-  var HIT_LADDER = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1760.00];
   var CF_COLORS = ['#F25F5C', '#FFD24A', '#57D2A4', '#5BC8F5', '#A074E8', '#FF951C'];
-  var ITEM_ORDER = ['do','mi','sol','re','la','fa','si','do5'];
-  var MON_COLOR = { do:'#FF5A5F', re:'#FF8A3D', mi:'#FFD24A', fa:'#57D2A4', sol:'#5BC8F5', la:'#4C6EF5', si:'#A074E8', do5:'#FF5A5F' };
+  var MON_COLOR = { pear: '#B6C83A', strawberry: '#FF4D5E', banana: '#FFD84A', pineapple: '#FFB020', galbi: '#C9502F', clam: '#FFB38A', coconut: '#A5673A', mango: '#FFB325', cucumber: '#57BE4F' };
 
   /* =========================================================
-     original SVG groceries (bold ink outline, retro pals)
+     original SVG groceries (bold ink outline, retro pals) - v5 mart items
      ========================================================= */
   var G = 'stroke="' + INK + '" stroke-linejoin="round" stroke-linecap="round"';
   var GROCERY_SVG = {
-    do: ''
-      + '<ellipse cx="60" cy="111" rx="29" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M60 40 C 46 24, 20 30, 21 60 C 22 88, 42 106, 60 101 C 78 106, 98 88, 99 60 C 100 30, 74 24, 60 40 Z" fill="#FF5A5F" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M60 40 C 58 32, 61 24, 67 17" fill="none" ' + G + ' stroke-width="6"/>'
-      + '<path d="M68 27 C 78 14, 96 16, 97 25 C 86 34, 73 33, 68 27 Z" fill="#57D2A4" ' + G + ' stroke-width="4.5"/>'
-      + '<ellipse cx="43" cy="52" rx="6" ry="10" transform="rotate(-26 43 52)" fill="#fff" opacity=".55"/>'
-      + '<circle cx="77" cy="88" r="2.3" fill="#1E1B18" opacity=".28"/><circle cx="87" cy="78" r="2.3" fill="#1E1B18" opacity=".28"/><circle cx="70" cy="95" r="2" fill="#1E1B18" opacity=".28"/>',
-    re: ''
-      + '<ellipse cx="60" cy="108" rx="35" ry="5.5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M18 82 C 12 50, 30 24, 60 24 C 90 24, 108 50, 102 82 C 100 100, 86 104, 60 104 C 34 104, 20 100, 18 82 Z" fill="#FF8A3D" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M33 62 C 45 53, 75 53, 87 62" fill="none" stroke="#FFE3C2" stroke-width="6.5" stroke-linecap="round"/>'
-      + '<path d="M41 80 C 51 72, 69 72, 79 80" fill="none" stroke="#FFE3C2" stroke-width="6.5" stroke-linecap="round"/>'
-      + '<path d="M22 90 C 32 99, 48 102, 60 102" fill="none" stroke="#D06A1C" stroke-width="4.5" opacity=".45" stroke-linecap="round"/>',
-    mi: ''
-      + '<ellipse cx="60" cy="108" rx="34" ry="5.5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M38 26 C 46 60, 70 82, 104 80 C 111 80, 111 71, 104 70 C 76 71, 54 54, 50 28 Z" fill="#FFE680" ' + G + ' stroke-width="4.6"/>'
-      + '<path d="M22 38 C 30 76, 58 98, 96 94 C 103 93, 103 84, 96 84 C 66 84, 44 66, 38 38 C 36 30, 24 30, 22 38 Z" fill="#FFD24A" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M35 44 C 41 74, 64 89, 92 89" fill="none" stroke="#FFFDF7" stroke-width="4.5" opacity=".7" stroke-linecap="round"/>'
-      + '<path d="M24 36 C 22 28, 28 22, 37 24" fill="none" ' + G + ' stroke-width="6"/>'
-      + '<ellipse cx="98" cy="88" rx="4.6" ry="3.6" fill="#1E1B18"/>',
-    fa: ''
+    pear: ''
+      + '<ellipse cx="60" cy="111" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M60 26 C 52 26 47 34 46 44 C 45 52 38 58 33 68 C 24 84 34 106 60 106 C 86 106 96 84 87 68 C 82 58 75 52 74 44 C 73 34 68 26 60 26 Z" fill="#D6E05A" ' + G + ' stroke-width="5.5"/>'
+      + '<ellipse cx="60" cy="88" rx="16" ry="10" fill="#F4C24E" opacity=".45"/>'
+      + '<path d="M60 27 C 60 20 62 16 66 12" fill="none" ' + G + ' stroke-width="6"/>'
+      + '<path d="M67 22 C 75 10 92 12 94 21 C 84 30 71 29 67 22 Z" fill="#57C46B" ' + G + ' stroke-width="4.5"/>'
+      + '<ellipse cx="47" cy="70" rx="5" ry="9" transform="rotate(-25 47 70)" fill="#fff" opacity=".6"/>'
+      + '<circle cx="52" cy="92" r="2" fill="#97A532" opacity=".65"/><circle cx="67" cy="95" r="2" fill="#97A532" opacity=".65"/><circle cx="75" cy="85" r="1.8" fill="#97A532" opacity=".65"/>',
+    strawberry: ''
       + '<ellipse cx="60" cy="111" rx="28" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M34 46 L 60 24 L 86 46 L 86 103 C 86 106, 83 108, 80 108 L 40 108 C 37 108, 34 106, 34 103 Z" fill="#FFFDF7" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M34 46 L 60 24 L 86 46 Z" fill="#E8F3EC" ' + G + ' stroke-width="5"/>'
-      + '<rect x="34" y="62" width="52" height="26" fill="#57D2A4" ' + G + ' stroke-width="4.5"/>'
-      + '<path d="M60 66 C 54 73, 52 79, 60 83 C 68 79, 66 73, 60 66 Z" fill="#FFFDF7"/>'
-      + '<rect x="66" y="10" width="20" height="15" rx="5" fill="#57D2A4" ' + G + ' stroke-width="4.5"/>'
-      + '<path d="M41 52 L 41 100" stroke="#1E1B18" stroke-width="3" opacity=".16" stroke-linecap="round"/>',
-    sol: ''
-      + '<ellipse cx="60" cy="110" rx="28" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M74 16 L 66 42" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round"/>'
-      + '<path d="M75 15 L 90 9" stroke="#FF8A3D" stroke-width="7" stroke-linecap="round"/>'
-      + '<rect x="46" y="36" width="28" height="15" rx="5" fill="#1678B8" ' + G + ' stroke-width="4.5"/>'
-      + '<rect x="52" y="49" width="16" height="9" fill="#E8F7FF" ' + G + ' stroke-width="4"/>'
-      + '<path d="M52 57 C 38 65, 32 77, 32 88 C 32 100, 42 108, 60 108 C 78 108, 88 100, 88 88 C 88 77, 82 65, 68 57 Z" fill="#5BC8F5" ' + G + ' stroke-width="5.5"/>'
-      + '<rect x="42" y="74" width="36" height="20" rx="9" fill="#FFFDF7" ' + G + ' stroke-width="4"/>'
-      + '<path d="M48 84 C 52 78, 56 88, 60 82 C 64 78, 68 88, 72 82" fill="none" stroke="#5BC8F5" stroke-width="3.6" stroke-linecap="round"/>'
-      + '<ellipse cx="42" cy="68" rx="3.4" ry="6" transform="rotate(-20 42 68)" fill="#fff" opacity=".55"/>',
-    la: ''
-      + '<ellipse cx="60" cy="109" rx="34" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<circle cx="41" cy="58" r="14" fill="#4C6EF5" ' + G + ' stroke-width="4.6"/>'
-      + '<circle cx="79" cy="58" r="14" fill="#4C6EF5" ' + G + ' stroke-width="4.6"/>'
-      + '<circle cx="60" cy="48" r="16" fill="#4C6EF5" ' + G + ' stroke-width="4.6"/>'
-      + '<circle cx="38" cy="76" r="12" fill="#4C6EF5" ' + G + ' stroke-width="4.6"/>'
-      + '<circle cx="82" cy="76" r="12" fill="#4C6EF5" ' + G + ' stroke-width="4.6"/>'
-      + '<circle cx="60" cy="74" r="14" fill="#4C6EF5" ' + G + ' stroke-width="4.6"/>'
-      + '<path d="M30 84 L 90 84 C 88 98, 78 107, 60 107 C 42 107, 32 98, 30 84 Z" fill="#EEF2FF" ' + G + ' stroke-width="5"/>'
-      + '<path d="M36 92 H 84" stroke="#B9C6F2" stroke-width="3.5" stroke-linecap="round"/>'
-      + '<ellipse cx="55" cy="42" rx="4.6" ry="3.2" transform="rotate(-25 55 42)" fill="#fff" opacity=".65"/>'
-      + '<ellipse cx="35" cy="53" rx="3.6" ry="2.6" transform="rotate(-25 35 53)" fill="#fff" opacity=".55"/>',
-    si: ''
-      + '<ellipse cx="60" cy="110" rx="28" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M60 34 C 60 24, 62 18, 68 13" fill="none" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M63 26 C 75 13, 96 15, 98 27 C 87 36, 71 34, 63 26 Z" fill="#57D2A4" ' + G + ' stroke-width="4.5"/>'
-      + '<circle cx="48" cy="44" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="60" cy="42" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="72" cy="44" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="42" cy="60" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="54" cy="58" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="66" cy="58" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="78" cy="60" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="48" cy="75" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="60" cy="74" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="72" cy="75" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="54" cy="90" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="66" cy="90" r="11.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<circle cx="60" cy="101" r="10.5" fill="#A074E8" ' + G + ' stroke-width="4.4"/>'
-      + '<ellipse cx="45" cy="54" rx="4" ry="2.8" transform="rotate(-25 45 54)" fill="#fff" opacity=".6"/>'
-      + '<ellipse cx="57" cy="38" rx="4" ry="2.8" transform="rotate(-25 57 38)" fill="#fff" opacity=".6"/>',
-    do5: ''
+      + '<path d="M60 106 C 34 94 20 70 26 52 C 30 40 44 36 60 46 C 76 36 90 40 94 52 C 100 70 86 94 60 106 Z" fill="#FF4D5E" ' + G + ' stroke-width="5.5"/>'
+      + '<g fill="#FFE58A"><ellipse cx="42" cy="64" rx="2.6" ry="3.6"/><ellipse cx="58" cy="62" rx="2.6" ry="3.6"/><ellipse cx="74" cy="64" rx="2.6" ry="3.6"/><ellipse cx="50" cy="80" rx="2.6" ry="3.6"/><ellipse cx="68" cy="80" rx="2.6" ry="3.6"/><ellipse cx="60" cy="95" rx="2.6" ry="3.6"/><ellipse cx="38" cy="76" rx="2.4" ry="3.2"/><ellipse cx="82" cy="76" rx="2.4" ry="3.2"/></g>'
+      + '<ellipse cx="41" cy="58" rx="4.6" ry="7" transform="rotate(-28 41 58)" fill="#fff" opacity=".55"/>'
+      + '<path d="M60 48 C 60 40 62 32 68 26" fill="none" ' + G + ' stroke-width="6"/>'
+      + '<path d="M60 50 L 34 38 L 46 50 L 27 54 L 48 56 L 42 67 L 60 56 L 78 67 L 72 56 L 93 54 L 74 50 L 86 38 Z" fill="#3DB55E" ' + G + ' stroke-width="4.2"/>',
+    banana: ''
       + '<ellipse cx="60" cy="110" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M60 40 C 84 40, 100 55, 100 70 C 100 90, 78 108, 60 108 C 42 108, 20 90, 20 70 C 20 55, 36 40, 60 40 Z" fill="#FF5A5F" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M60 44 C 52 32, 42 30, 35 34 C 44 39, 50 43, 60 47 C 70 43, 76 39, 85 34 C 78 30, 68 32, 60 44 Z" fill="#57D2A4" ' + G + ' stroke-width="4.5"/>'
-      + '<path d="M60 40 L 62 27" ' + G + ' stroke-width="5.5"/>'
-      + '<ellipse cx="41" cy="56" rx="5.5" ry="9" transform="rotate(-24 41 56)" fill="#fff" opacity=".55"/>'
-      + '<g fill="#FFE9B8"><ellipse cx="46" cy="66" rx="2.1" ry="3.2"/><ellipse cx="60" cy="62" rx="2.1" ry="3.2"/><ellipse cx="74" cy="66" rx="2.1" ry="3.2"/><ellipse cx="38" cy="80" rx="2.1" ry="3.2"/><ellipse cx="54" cy="82" rx="2.1" ry="3.2"/><ellipse cx="70" cy="82" rx="2.1" ry="3.2"/><ellipse cx="86" cy="80" rx="2.1" ry="3.2"/><ellipse cx="60" cy="97" rx="2.1" ry="3.2"/><ellipse cx="48" cy="94" rx="2.1" ry="3.2"/><ellipse cx="72" cy="94" rx="2.1" ry="3.2"/></g>'
+      + '<path d="M22 30 C 26 72 54 100 98 92 C 106 90 106 80 98 81 C 64 84 44 64 38 30 C 36 22 24 22 22 30 Z" fill="#FFE14D" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M33 40 C 37 66 56 84 84 86" fill="none" stroke="#FFF4AE" stroke-width="4.5" stroke-linecap="round" opacity=".95"/>'
+      + '<path d="M35 38 C 39 62 56 78 80 82" fill="none" stroke="#E8B92A" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>'
+      + '<ellipse cx="30" cy="27" rx="9" ry="5" transform="rotate(12 30 27)" fill="#7A4A1E" ' + G + ' stroke-width="4"/>'
+      + '<ellipse cx="99" cy="86.5" rx="8" ry="4.6" transform="rotate(-10 99 86.5)" fill="#7A4A1E" ' + G + ' stroke-width="4"/>',
+    pineapple: ''
+      + '<ellipse cx="60" cy="112" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M60 52 C 50 42 36 38 24 40 C 36 44 48 48 58 54 Z" fill="#3DB55E" ' + G + ' stroke-width="4.2"/>'
+      + '<path d="M62 52 C 72 42 86 38 98 40 C 86 44 74 48 64 54 Z" fill="#3DB55E" ' + G + ' stroke-width="4.2"/>'
+      + '<path d="M60 52 C 48 42 36 28 28 16 C 42 20 56 34 64 48 Z" fill="#46C26C" ' + G + ' stroke-width="4.2"/>'
+      + '<path d="M62 52 C 70 38 84 24 94 16 C 86 30 74 42 66 52 Z" fill="#46C26C" ' + G + ' stroke-width="4.2"/>'
+      + '<path d="M59 50 C 54 34 54 20 60 8 C 66 20 66 34 63 50 Z" fill="#57D27C" ' + G + ' stroke-width="4.2"/>'
+      + '<rect x="30" y="48" width="60" height="58" rx="28" fill="#FFD23F" ' + G + ' stroke-width="5.5"/>'
+      + '<g fill="none" stroke="#D99A1E" stroke-width="3.4" stroke-linecap="round" opacity=".9">'
+      +   '<path d="M42 68 L 66 92"/><path d="M54 56 L 76 78"/><path d="M70 58 L 82 70"/>'
+      +   '<path d="M78 68 L 54 92"/><path d="M66 56 L 44 78"/><path d="M50 58 L 38 70"/>'
+      + '</g>'
+      + '<ellipse cx="44" cy="66" rx="4.6" ry="8" transform="rotate(-20 44 66)" fill="#fff" opacity=".55"/>',
+    galbi: ''
+      + '<ellipse cx="60" cy="112" rx="34" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M68 78 L 98 48" fill="none" stroke="#1E1B18" stroke-width="25" stroke-linecap="round"/>'
+      + '<path d="M68 78 L 98 48" fill="none" stroke="#FFF4E0" stroke-width="14" stroke-linecap="round"/>'
+      + '<circle cx="98" cy="39" r="9" fill="#FFF4E0" ' + G + ' stroke-width="5"/>'
+      + '<circle cx="107" cy="48" r="9" fill="#FFF4E0" ' + G + ' stroke-width="5"/>'
+      + '<path d="M20 62 C 20 42 38 30 58 34 C 76 38 86 52 84 70 C 82 90 64 102 44 98 C 28 95 20 80 20 62 Z" fill="#C9502F" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M30 52 L 48 88 M 44 42 L 62 84 M 58 42 L 76 72" fill="none" stroke="#7E2D1C" stroke-width="5" stroke-linecap="round" opacity=".7"/>'
+      + '<path d="M34 64 C 44 58 54 64 60 72" fill="none" stroke="#FFD9C2" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
+      + '<path d="M27 60 C 29 46 42 39 55 41" fill="none" stroke="#FFE9D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>'
+      + '<ellipse cx="36" cy="74" rx="4.4" ry="7.6" transform="rotate(-24 36 74)" fill="#fff" opacity=".38"/>',
+    clam: ''
+      + '<ellipse cx="60" cy="111" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M46 96 L 60 108 L 74 96 L 74 88 L 46 88 Z" fill="#E2A57A" ' + G + ' stroke-width="4.5"/>'
+      + '<path d="M60 100 C 34 96 18 76 20 48 C 30 26 46 18 60 18 C 74 18 90 26 100 48 C 102 76 86 96 60 100 Z" fill="#FFD9C0" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M60 96 L 60 26 M60 96 L 36 32 M60 96 L 84 32 M60 96 L 30 58 M60 96 L 90 58" fill="none" stroke="#D08E68" stroke-width="4" stroke-linecap="round"/>'
+      + '<ellipse cx="42" cy="46" rx="5" ry="9" transform="rotate(-25 42 46)" fill="#fff" opacity=".6"/>'
+      + '<path d="M40 36 C 46 28 54 24 60 24" fill="none" stroke="#FFF3E6" stroke-width="4" stroke-linecap="round" opacity=".9"/>',
+    coconut: ''
+      + '<ellipse cx="60" cy="111" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<circle cx="60" cy="64" r="38" fill="#A5673A" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M28 82 C 38 98 82 98 92 82 C 86 94 74 102 60 102 C 46 102 34 94 28 82 Z" fill="#8A532C" opacity=".85"/>'
+      + '<path d="M33 48 C 43 40 54 37 62 38 M41 58 C 53 50 68 48 80 53 M31 72 C 41 79 52 82 62 82" fill="none" stroke="#7C4A24" stroke-width="3.6" stroke-linecap="round" opacity=".8"/>'
+      + '<g fill="#5A3216"><ellipse cx="50" cy="42" rx="4.6" ry="5.6"/><ellipse cx="66" cy="40" rx="4.6" ry="5.6"/><ellipse cx="59" cy="54" rx="4.6" ry="5.4"/></g>'
+      + '<ellipse cx="37" cy="62" rx="5.6" ry="10" transform="rotate(-22 37 62)" fill="#fff" opacity=".4"/>',
+    mango: ''
+      + '<ellipse cx="60" cy="111" rx="31" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M66 26 C 92 28 104 52 98 76 C 92 98 66 108 48 98 C 32 90 24 70 30 52 C 36 36 48 24 66 26 Z" fill="#FFB325" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M62 27 C 48 27 37 37 31 51 C 42 43 58 38 74 44 C 83 47 91 53 96 62 C 100 48 88 29 62 27 Z" fill="#FF6B4A" opacity=".85"/>'
+      + '<path d="M62 27 C 62 20 64 16 70 12" fill="none" ' + G + ' stroke-width="6"/>'
+      + '<path d="M68 20 C 78 10 94 12 96 20 C 86 28 74 27 68 20 Z" fill="#57C46B" ' + G + ' stroke-width="4.5"/>'
+      + '<ellipse cx="46" cy="64" rx="6" ry="11" transform="rotate(-28 46 64)" fill="#fff" opacity=".55"/>',
+    cucumber: ''
+      + '<ellipse cx="60" cy="108" rx="34" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<g transform="rotate(-32 60 62)">'
+      +   '<rect x="10" y="42" width="100" height="40" rx="20" fill="#57BE4F" ' + G + ' stroke-width="5.5"/>'
+      +   '<path d="M24 50 C 40 46 60 46 76 48" fill="none" stroke="#A6E79B" stroke-width="5" stroke-linecap="round" opacity=".85"/>'
+      +   '<g fill="#2F8A34" opacity=".7"><circle cx="34" cy="58" r="2.6"/><circle cx="48" cy="70" r="2.6"/><circle cx="64" cy="56" r="2.6"/><circle cx="80" cy="70" r="2.6"/><circle cx="94" cy="58" r="2.6"/><circle cx="58" cy="70" r="2.4"/></g>'
+      +   '<ellipse cx="22" cy="62" rx="4" ry="6" fill="#3E7D34"/>'
+      + '</g>'
   };
 
   function noteIcon(kind){
-    return '<svg class="ni" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">' + (NOTE_INNER[kind] || '') + '</svg>';
+    var inner = NOTE_INNER[kind];
+    if (inner === undefined){
+      if (kind === 'shuffle') inner = SHUFFLE_INNER;
+      else {
+        inner = '';
+        for (var i = 0; i < RHYTHMS.length; i++){ if (RHYTHMS[i].key === kind){ inner = RHYTHMS[i].iconInner; break; } }
+      }
+    }
+    return '<svg class="ni" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">' + inner + '</svg>';
   }
 
   function bagSVG(){
@@ -768,7 +895,7 @@ body.record .rec-watermark{ display:block; }
   /* =========================================================
      state & DOM
      ========================================================= */
-  var state = { screen: 'title', phase: 'idle', bpm: 92, mode: 'all', soundOn: true, record: false, grade: null };
+  var state = { screen: 'title', phase: 'idle', bpm: 92, mode: 'basic', single: 0, soundOn: true, record: false, grade: null };
   var stats = { score: 0, combo: 0, maxCombo: 0, perfect: 0, good: 0, miss: 0 };
 
   var stage, belt, beltTrack, scanZone, itemsLayer, laser, monitorWrap, bagWrap, custWrap, cashierWrap,
@@ -776,15 +903,15 @@ body.record .rec-watermark{ display:block; }
       countin, countinNum, countinLabel, stageBanner, superBanner, tapBtn, tapLayer, screenTitle, screenResult,
       btnHome, btnSound, btnRec, btnSoundTitle, btnStart, btnAgain, btnHome2, btnExitRec,
       judgeAnchor, comboAnchor, burstAnchor, gradeStamp, gradeLetter, stPerfect, stGood, stMiss, stCombo, stScore,
-      resultMsg, resultCust, resultCashier, speedPills, modePills, speedRow, modeRow, modeHint, breakdownEl,
+      resultMsg, resultCust, resultCashier, speedPills, modePills, chipPills, speedRow, modeRow, chipRow, modeHint, breakdownEl,
       rhyBadge, rhyIcon, rhyTitle, rhyCue, ruler, rulerIn;
 
   var W = 0, H = 0, scanX = 0, nozzleX = 0, nozzleY = 0, beltTop = 0, beltH = 0, beltCy = 0, itemPx = 56, pxPerSec = 0,
       approach = 1.65, bagCx = 0, bagCy = 0;
 
   var hits = [];            // chart
-  var stages = [];          // [{ ri, sub, key, startBeat }]
-  var stageStats = [];      // [{ total, perfect, good, miss }]
+  var stages = [];          // [{ ri, key, word, startBeat, beats, bars, sub }]
+  var stageStats = [];      // [{ ri, total, perfect, good, miss }]
   var chartBeats = 0, totalBeats = 0, totalSteps = 0;
   var els = [];             // DOM element refs per hit index
   var decoEls = [];
@@ -796,7 +923,7 @@ body.record .rec-watermark{ display:block; }
   var T0 = 0, T0Perf = 0, audioMode = false;
   var nextStep = 0, schedId = null;
   var lastCountIdx = -1, lastPhase = '', curStage = -1, curBadgeRi = -1;
-  var rulerSub = 4, rulerCells = [], rulerSubEls = [], rulerKeyBeat = -1, rulerKeyTick = -1;
+  var rulerSteps = [], rulerSylls = [], rulerSizeCls = '', rulerCells = [], rulerSubEls = [], rulerKeyBeat = -1, rulerKeyTick = -1;
   var moodTok = { cashier: 0, cust: 0 };
   var bannerTok = 0, cfTok = 0, superTok = 0, monTok = 0;
   var timers = [];
@@ -820,7 +947,7 @@ body.record .rec-watermark{ display:block; }
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 
   /* =========================================================
-     audio engine (Web Audio, lookahead scheduled)
+     audio engine (Web Audio, lookahead scheduled) - Canon in Ckey
      ========================================================= */
   var AC = null, master = null, musicBus = null, sfxBus = null, noiseBuf = null;
 
@@ -835,7 +962,7 @@ body.record .rec-watermark{ display:block; }
       var comp = AC.createDynamicsCompressor();
       comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.16;
       master.connect(comp); comp.connect(AC.destination);
-      musicBus = AC.createGain(); musicBus.gain.value = 0.72; musicBus.connect(master);
+      musicBus = AC.createGain(); musicBus.gain.value = 0.74; musicBus.connect(master);
       sfxBus = AC.createGain(); sfxBus.gain.value = 0.95; sfxBus.connect(master);
       noiseBuf = AC.createBuffer(1, Math.floor(AC.sampleRate * 1.3), AC.sampleRate);
       var d = noiseBuf.getChannelData(0);
@@ -862,88 +989,76 @@ body.record .rec-watermark{ display:block; }
     var src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
     src.start(when); src.stop(when + dur + 0.03); return src;
   }
-  function kick(when, gain){
+  /* plucked bell / harpsichord-ish arpeggio voice: warm triangle + soft octave, no harsh square */
+  function pluck(when, freq, dur, gain){
     try {
-      var o = AC.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(155, when); o.frequency.exponentialRampToValueAtTime(46, when + 0.11);
+      var o1 = AC.createOscillator(); o1.type = 'triangle'; o1.frequency.value = freq;
+      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.004;
+      var g2 = AC.createGain(); g2.gain.value = 0.24;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
+      lp.frequency.setValueAtTime(Math.min(5200, Math.max(1400, freq * 5.5)), when);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(500, freq * 1.6), when + Math.max(0.08, dur * 0.85));
       var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.45, when + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.24);
-      o.connect(g); g.connect(musicBus); o.start(when); o.stop(when + 0.27);
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(gain || 0.06, when + 0.006);
+      g.gain.exponentialRampToValueAtTime((gain || 0.06) * 0.32, when + Math.min(0.085, dur * 0.5));
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
+      o1.start(when); o2.start(when); o1.stop(when + dur + 0.04); o2.stop(when + dur + 0.04);
     } catch(_){}
   }
-  function hat(when, open, gain){
-    try {
-      var src = noiseSrc(when, open ? 0.14 : 0.06);
-      var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7400;
-      var g = AC.createGain(); var d = open ? 0.085 : 0.032;
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.06, when + 0.002);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + d);
-      src.connect(hp); hp.connect(g); g.connect(musicBus);
-    } catch(_){}
-  }
-  function clap(when, gain){
-    try {
-      for (var i = 0; i < 3; i++){
-        var t = when + i * 0.012;
-        var src = noiseSrc(t, 0.16);
-        var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1750; bp.Q.value = 0.9;
-        var g = AC.createGain();
-        var amp = (gain || 0.2) * (i === 2 ? 1 : 0.52);
-        var dur = i === 2 ? 0.12 : 0.035;
-        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(amp, t + 0.002);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        src.connect(bp); bp.connect(g); g.connect(musicBus);
-      }
-      var o = AC.createOscillator(); o.type = 'triangle';
-      o.frequency.setValueAtTime(205, when); o.frequency.exponentialRampToValueAtTime(140, when + 0.05);
-      var g2 = AC.createGain(); g2.gain.setValueAtTime(0.0001, when);
-      g2.gain.linearRampToValueAtTime((gain || 0.2) * 0.5, when + 0.003);
-      g2.gain.exponentialRampToValueAtTime(0.0001, when + 0.085);
-      o.connect(g2); g2.connect(musicBus); o.start(when); o.stop(when + 0.1);
-    } catch(_){}
-  }
-  function bassNote(when, freq, dur, gain){
+  /* warm bass root: triangle + sine through gentle lowpass */
+  function canonBass(when, freq, dur, gain){
     try {
       var o = AC.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
-      var o2 = AC.createOscillator(); o2.type = 'square'; o2.frequency.value = freq;
-      var g2 = AC.createGain(); g2.gain.value = 0.32;
-      var lp = AC.createBiquadFilter(); lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(950, when); lp.frequency.exponentialRampToValueAtTime(300, when + dur); lp.Q.value = 1;
+      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.5;
+      lp.frequency.setValueAtTime(520, when); lp.frequency.exponentialRampToValueAtTime(240, when + Math.max(0.1, dur));
       var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.24, when + 0.008);
-      g.gain.setValueAtTime(gain || 0.24, when + dur * 0.62);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.05);
-      o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
-      o.start(when); o2.start(when); o.stop(when + dur + 0.08); o2.stop(when + dur + 0.08);
+      var amp = gain || 0.24;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(amp, when + 0.022);
+      g.gain.setValueAtTime(amp, when + Math.max(0.04, dur * 0.55));
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.12);
+      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(musicBus);
+      o.start(when); o2.start(when); o.stop(when + dur + 0.16); o2.stop(when + dur + 0.16);
     } catch(_){}
   }
-  function chordStab(when, notes, dur, gain){
+  /* subtle sustained chord pad */
+  function padChord(when, notes, dur, gain){
     try {
       for (var i = 0; i < notes.length; i++){
         var f = notes[i];
         var o = AC.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
-        var o2 = AC.createOscillator(); o2.type = 'square'; o2.frequency.value = f; o2.detune.value = 4;
-        var g2 = AC.createGain(); g2.gain.value = 0.26;
-        var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+        var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.001;
+        var g2 = AC.createGain(); g2.gain.value = 0.16;
+        var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(1800, f * 4);
         var g = AC.createGain();
-        g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.045, when + 0.006);
-        g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        var amp = gain || 0.028;
+        var att = Math.min(0.22, dur * 0.35);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.linearRampToValueAtTime(amp, when + att);
+        g.gain.setValueAtTime(amp, when + dur * 0.72);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.18);
         o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
-        o.start(when); o2.start(when); o.stop(when + dur + 0.04); o2.stop(when + dur + 0.04);
+        o.start(when); o2.start(when); o.stop(when + dur + 0.22); o2.stop(when + dur + 0.22);
       }
     } catch(_){}
   }
-  function leadNote(when, freq, dur, gain){
+  /* soft bell for the recognizable Canon melody */
+  function bell(when, freq, dur, gain){
     try {
       var o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
       var o2 = AC.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2;
-      var g2 = AC.createGain(); g2.gain.value = 0.2;
+      var g2 = AC.createGain(); g2.gain.value = 0.16;
       var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.07, when + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      var amp = gain || 0.085;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(amp, when + 0.02);
+      g.gain.exponentialRampToValueAtTime(amp * 0.55, when + dur * 0.55);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.12);
       o.connect(g); o2.connect(g2); g2.connect(g); g.connect(musicBus);
-      o.start(when); o2.start(when); o.stop(when + dur + 0.04); o2.stop(when + dur + 0.04);
+      o.start(when); o2.start(when); o.stop(when + dur + 0.16); o2.stop(when + dur + 0.16);
     } catch(_){}
   }
   function woodblock(when, high, gain){
@@ -969,20 +1084,19 @@ body.record .rec-watermark{ display:block; }
       var src = noiseSrc(when, 0.02);
       var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5200;
       var g2 = AC.createGain();
-      g2.gain.setValueAtTime(0.0001, when); g2.gain.linearRampToValueAtTime((gain || 0.05) * 0.5, when + 0.001);
+      g2.gain.setValueAtTime(0.0001, when); g2.gain.linearRampToValueAtTime((gain || 0.05) * 0.45, when + 0.001);
       g2.gain.exponentialRampToValueAtTime(0.0001, when + 0.018);
       src.connect(hp); hp.connect(g2); g2.connect(musicBus);
     } catch(_){}
   }
-  function crash(when, gain, bus){
+  function crash(when, gain){
     try {
-      var dest = bus || musicBus;
       var src = noiseSrc(when, 1.2);
       var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4600;
       var g = AC.createGain();
       g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.15, when + 0.005);
       g.gain.exponentialRampToValueAtTime(0.0001, when + 1.05);
-      src.connect(hp); hp.connect(g); g.connect(dest);
+      src.connect(hp); hp.connect(g); g.connect(musicBus);
     } catch(_){}
   }
   function chime(when, freq, dur, gain, bus){
@@ -1062,84 +1176,96 @@ body.record .rec-watermark{ display:block; }
   }
 
   /* ---- lookahead scheduler (12 steps per beat) ---- */
-  function guideFreq(k){
-    return 1440 + (k - 1) * 170;
+  function guideFreq(orderIdx){
+    return 1480 + orderIdx * 150;
   }
   function scheduleIntro(beat, s12, when){
-    var sub = stages.length ? RHYTHMS[stages[0].ri].sub : 1;
-    var div = STEPS_PER_BEAT / sub;
-    if (s12 % div === 0){
-      var k = s12 / div;
-      if (k === 0){
-        woodblock(when, beat !== 0, beat === 0 ? 0.34 : 0.22);
-        if (beat === 0 || beat === 2) kick(when, beat === 0 ? 0.46 : 0.36);
-        if (beat === 3) clap(when, 0.12);
-      } else {
-        tick(when, 0.05, guideFreq(k));
+    var R0 = RHYTHMS[stages[0].ri];
+    if (s12 === 0){
+      woodblock(when, beat !== 0, beat === 0 ? 0.34 : 0.18);
+      if (beat === 0){
+        padChord(when, [261.63, 329.63, 392.00], spb * 3.9, 0.024);
+        pluck(when, 261.63, spb * 0.9, 0.07);
+      } else if (beat === 1) pluck(when, 329.63, spb * 0.9, 0.07);
+      else if (beat === 2) pluck(when, 392.00, spb * 0.9, 0.07);
+      else pluck(when, 523.25, spb * 0.9, 0.075);
+    } else {
+      for (var q = 0; q < R0.steps.length; q++){
+        if (R0.steps[q] === s12){ tick(when, 0.05, guideFreq(q)); break; }
       }
     }
-    if (s12 === 6) hat(when, false, 0.05);
+  }
+  function chartStageAt(cb){
+    var si = 0;
+    for (var i = 0; i < stages.length; i++){ if (cb >= stages[i].startBeat) si = i; else break; }
+    return si;
   }
   function scheduleChart(cb, s12, when){
-    var si = Math.floor(cb / STAGE_BEATS);
-    if (si >= stages.length) si = stages.length - 1;
-    var sub = RHYTHMS[stages[si].ri].sub;
-    var div = STEPS_PER_BEAT / sub;
-    var bar = Math.floor(cb / 4);
-    var beatInBar = cb % 4;
-    var chord = CHORDS[bar % 4];
-    if (s12 % div === 0){
-      var k = s12 / div;
-      if (k === 0){
-        if (beatInBar === 0){
-          woodblock(when, false, 0.34);
-          kick(when, 0.5);
-          bassNote(when, chord.root, spb * 0.9, 0.24);
-          chordStab(when, chord.notes, spb * 0.75, 0.055);
-        } else {
-          woodblock(when, true, 0.20);
-          if (beatInBar === 2){
-            kick(when, 0.38);
-            bassNote(when, chord.root * 2, spb * 0.8, 0.18);
-            chordStab(when, chord.notes, spb * 0.55, 0.04);
-          }
-          if (beatInBar === 1 || beatInBar === 3) clap(when, 0.13);
-        }
-      } else {
-        tick(when, sub === 4 ? 0.048 : 0.055, guideFreq(k));
+    var bar = Math.floor(cb / 4), beatInBar = cb % 4;
+    var ch = CANON[bar % 8];
+    var si = chartStageAt(cb);
+    var R = RHYTHMS[stages[si].ri];
+    if (s12 !== 0){
+      for (var q = 0; q < R.steps.length; q++){
+        if (R.steps[q] === s12){ tick(when, 0.048, guideFreq(q)); break; }
       }
     }
-    if (s12 % 6 === 0){
-      var stepIdx = s12 / 6;
-      var lf = chord.notes[(stepIdx * 2 + bar) % 3] * 2;
-      leadNote(when, lf, spb * 0.42, 0.045);
+    if (s12 === 0){
+      if (beatInBar === 0){
+        woodblock(when, false, 0.33);
+        canonBass(when, ch.root, spb * 1.7, 0.26);
+        padChord(when, ch.pad, spb * 3.9, 0.026);
+        bell(when, ch.mel[0], spb * 1.9, 0.085);
+        __om.canonLog.push({ bar: bar, loopBar: bar % 8, chord: ch.name, bass: ch.root });
+        if (__om.canonLog.length > 96) __om.canonLog.shift();
+        __om.lastChord = ch.name;
+      } else if (beatInBar === 2){
+        woodblock(when, true, 0.16);
+        canonBass(when, ch.root * 2, spb * 1.2, 0.17);
+        bell(when, ch.mel[1], spb * 1.9, 0.08);
+      } else {
+        woodblock(when, true, 0.15);
+      }
+    }
+    if (s12 === 0 || s12 === 6){
+      var e8 = beatInBar * 2 + (s12 === 6 ? 1 : 0);
+      pluck(when, ch.arp[ARP_PATTERN[e8]], spb * 0.46, 0.062);
     }
   }
   function scheduleOutro(ob, s12, when){
-    var bar = Math.floor(ob / 4), bIn = ob % 4;
+    var beatInBar = ob % 4;
     if (s12 === 0){
-      woodblock(when, bIn !== 0, bIn === 0 ? 0.32 : 0.18);
-      if (bIn === 0 || bIn === 2) kick(when, 0.42);
-      if (bIn === 2) clap(when, 0.14);
-      if (ob === 0){
-        crash(when, 0.16);
-        var run = [523.25, 659.25, 783.99, 1046.50];
-        for (var i = 0; i < run.length; i++) chime(when + 0.05 + i * 0.09, run[i], 0.7, 0.14, musicBus);
-        chordStab(when, [261.63, 329.63, 392.00, 523.25], spb * 1.4, 0.06);
-        bassNote(when, 130.81, spb * 1.6, 0.22);
-      } else if (ob === 4){
-        crash(when, 0.2);
-        chordStab(when, [261.63, 329.63, 392.00, 523.25], spb * 3.6, 0.075);
-        bassNote(when, 130.81, spb * 3.2, 0.26);
-        var run2 = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
-        for (var j = 0; j < run2.length; j++) chime(when + 0.04 + j * 0.085, run2[j], 1.1, 0.15, musicBus);
-      } else if (bar === 0){
-        chordStab(when, CHORDS[ob % 4].notes, spb * 0.6, 0.045);
-        bassNote(when, CHORDS[ob % 4].root, spb * 0.8, 0.2);
+      if (beatInBar === 0){
+        woodblock(when, false, 0.30);
+        if (ob === 0){
+          crash(when, 0.13);
+          canonBass(when, 130.81, spb * 1.8, 0.26);
+          padChord(when, [261.63, 329.63, 392.00], spb * 3.8, 0.028);
+          var run = [523.25, 659.25, 783.99, 1046.50];
+          for (var i = 0; i < run.length; i++) chime(when + 0.04 + i * 0.09, run[i], 0.7, 0.12, musicBus);
+        } else if (ob === 4){
+          crash(when, 0.17);
+          canonBass(when, 65.41, spb * 3.0, 0.26);
+          padChord(when, [261.63, 329.63, 392.00, 523.25], spb * 3.4, 0.03);
+          var run2 = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
+          for (var j = 0; j < run2.length; j++) chime(when + 0.04 + j * 0.085, run2[j], 1.0, 0.13, musicBus);
+        } else {
+          pluck(when, 392.00, spb * 0.8, 0.06);
+        }
+      } else {
+        woodblock(when, true, 0.16);
+        if (ob === 1) canonBass(when, 196.00, spb * 1.4, 0.18);
+        if (ob === 2) canonBass(when, 261.63, spb * 1.2, 0.16);
+        if (ob === 3) canonBass(when, 196.00, spb * 1.2, 0.16);
+        if (ob === 5) canonBass(when, 130.81, spb * 1.6, 0.16);
       }
     }
-    if (ob < 4 && s12 === 6) hat(when, true, 0.07);
-    if (ob >= 4 && (s12 === 0 || s12 === 6)) hat(when, false, 0.04);
+    if (ob < 4 && (s12 === 0 || s12 === 6)){
+      var e8 = beatInBar * 2 + (s12 === 6 ? 1 : 0);
+      var arp = (ob < 2) ? [196.00, 246.94, 293.66, 392.00, 293.66, 246.94, 293.66, 392.00]
+                         : [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 392.00, 523.25];
+      pluck(when, arp[e8], spb * 0.46, 0.058);
+    }
   }
   function scheduleStep(step, when){
     var beat = Math.floor(step / STEPS_PER_BEAT);
@@ -1172,50 +1298,76 @@ body.record .rec-watermark{ display:block; }
   /* =========================================================
      chart
      ========================================================= */
-  function buildChart(mode){
-    hits = []; stages = []; stageStats = [];
-    var list = [];
-    if (mode === 'all'){
-      list = [0, 1, 2, 3];
-    } else {
-      for (var r = 0; r < RHYTHMS.length; r++){ if (RHYTHMS[r].key === mode) list = [r]; }
-      if (!list.length) list = [0, 1, 2, 3];
+  function randomPlan(){
+    var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
+    __om.seed = seed;
+    var s = seed;
+    function rnd(){
+      s ^= (s << 13); s >>>= 0;
+      s ^= (s >>> 17);
+      s ^= (s << 5); s >>>= 0;
+      return s / 4294967296;
     }
+    var order = [0, 1, 2, 3, 4, 5, 6, 7, 8], i, j, k, t;
+    for (i = order.length - 1; i > 0; i--){ k = Math.floor(rnd() * (i + 1)); t = order[i]; order[i] = order[k]; order[k] = t; }
+    var slots = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    for (i = slots.length - 1; i > 0; i--){ k = Math.floor(rnd() * (i + 1)); t = slots[i]; slots[i] = slots[k]; slots[k] = t; }
+    // 16 bars across 9 rhythms: seven rhythms get 2 bars, two get 1 bar
+    var short1 = slots[0], short2 = slots[1];
+    var plan = [];
+    for (i = 0; i < order.length; i++) plan.push([order[i], (i === short1 || i === short2) ? 1 : 2]);
+    return plan;
+  }
+  function buildChart(){
+    hits = []; stages = []; stageStats = [];
+    var plan = [];
+    if (state.mode === 'basic') plan = STAGE1_PLAN;
+    else if (state.mode === 'applied') plan = STAGE2_PLAN;
+    else if (state.mode === 'course') plan = COURSE_PLAN;
+    else if (state.mode === 'random') plan = randomPlan();
+    else plan = [[state.single, 8]];
+    if (state.mode !== 'random') __om.seed = null;
     var beatCursor = 0, idx = 0;
-    for (var si = 0; si < list.length; si++){
-      var ri = list[si], R = RHYTHMS[ri], sub = R.sub;
-      stages.push({ ri: ri, sub: sub, key: R.key, startBeat: beatCursor });
-      var cnt = 0;
-      for (var bar = 0; bar < 4; bar++){
-        for (var b = 0; b < 4; b++){
-          for (var k = 0; k < sub; k++){
-            var beat = beatCursor + bar * 4 + b + k / sub;
-            hits.push({
-              idx: idx, beat: beat, stage: si, ri: ri, sub: sub, bar: bar, beatInBar: b, k: k,
-              noteIdx: (b * sub + k) % 10,
-              item: ITEM_ORDER[(idx * 3 + ri) % ITEM_ORDER.length],
-              size: R.size, t: 0, perf: 0.1, late: 0.2, judged: false, result: null
-            });
-            idx++; cnt++;
-          }
+    for (var si = 0; si < plan.length; si++){
+      var ri = plan[si][0], bars = plan[si][1], R = RHYTHMS[ri];
+      var beats = bars * 4, startBeat = beatCursor, cnt = 0;
+      stages.push({ ri: ri, key: R.key, word: R.word, startBeat: startBeat, beats: beats, bars: bars, sub: R.steps.length });
+      for (var b = 0; b < beats; b++){
+        for (var k = 0; k < R.steps.length; k++){
+          var st = R.steps[k];
+          hits.push({
+            idx: idx, beat: startBeat + b + st / 12, stage: si, ri: ri, sub: R.steps.length, k: k, step: st,
+            bar: Math.floor((startBeat + b) / 4), beatInBar: (startBeat + b) % 4,
+            noteIdx: (b * R.steps.length + k) % 10, word: R.word, size: R.size,
+            t: 0, perf: 0.1, late: 0.2, judged: false, result: null
+          });
+          idx++; cnt++;
         }
       }
-      stageStats.push({ total: cnt, perfect: 0, good: 0, miss: 0 });
-      beatCursor += STAGE_BEATS;
+      stageStats.push({ ri: ri, total: cnt, perfect: 0, good: 0, miss: 0 });
+      beatCursor += beats;
     }
     chartBeats = beatCursor;
     totalBeats = COUNT_BEATS + chartBeats + OUTRO_BEATS;
     totalSteps = totalBeats * STEPS_PER_BEAT;
     __om.chart = hits;
-    __om.stages = stages.map(function(s, i){ return { key: s.key, sub: s.sub, total: stageStats[i].total }; });
+    __om.chartBeats = chartBeats;
+    __om.chartBars = Math.round(chartBeats / 4);
+    __om.stages = stages.map(function(st, i){
+      return { key: st.key, word: st.word, ri: st.ri, startBeat: st.startBeat, beats: st.beats, bars: st.bars, sub: st.sub, total: stageStats[i].total };
+    });
   }
   function computeHitTimes(){
     for (var i = 0; i < hits.length; i++){
       var h = hits[i];
       h.t = (COUNT_BEATS + h.beat) * spb;
-      var spacing = spb / h.sub;
-      h.perf = clamp(spacing * 0.40, 0.055, 0.14);
-      h.late = clamp(spacing * 0.72, 0.085, 0.26);
+      // forgivable-but-clean anti-steal windows: early window scales with the gap behind, late window with the gap ahead
+      var prevBeat = i > 0 ? hits[i - 1].beat : h.beat - 1;
+      var nextBeat = i + 1 < hits.length ? hits[i + 1].beat : h.beat + 1;
+      var gPrev = clamp(h.beat - prevBeat, 0.08, 1);
+      var gNext = clamp(nextBeat - h.beat, 0.08, 1);
+      h.perf = clamp(gPrev * spb * 0.40, 0.055, 0.14);
+      h.late = clamp(gNext * spb * 0.72, 0.085, 0.26);
       h.judged = false; h.result = null;
     }
   }
@@ -1294,22 +1446,25 @@ body.record .rec-watermark{ display:block; }
   }
   function setBadge(ri, animate){
     var R = RHYTHMS[ri];
-    rhyIcon.innerHTML = noteIcon(R.note);
-    rhyTitle.textContent = R.name + ' \u00B7 ' + R.label;
-    rhyCue.textContent = R.cue;
+    rhyIcon.innerHTML = noteIcon(R.key);
+    rhyTitle.textContent = R.code + ' \u00B7 ' + R.kor + ' \u2014 ' + R.word;
+    rhyCue.textContent = R.syll.join(' \u00B7 ');
     stage.style.setProperty('--acc', R.color);
     stage.style.setProperty('--acc-tint', R.tint);
     stage.style.setProperty('--acc-soft', R.soft);
     if (animate) retrigger(rhyBadge, 'pop');
     curBadgeRi = ri;
     __om.currentRhythm = R.key;
+    __om.currentWord = R.word;
   }
   function buildRuler(rh, animate){
     var html = '';
+    var sizeCls = rh.scCls ? ' ' + rh.scCls : '';
     for (var i = 0; i < 4; i++){
       html += '<div class="rbc" data-b="' + i + '"><span class="rb-num">' + (i + 1) + '</span>';
-      for (var k = 0; k < rh.sub; k++){
-        html += '<span class="sc" data-k="' + k + '">' + rh.syll[k] + '</span>';
+      for (var k = 0; k < rh.steps.length; k++){
+        var w = (k + 1 < rh.steps.length ? rh.steps[k + 1] : 12) - rh.steps[k];
+        html += '<span class="sc' + sizeCls + '" data-k="' + k + '" style="flex:' + w + ' 1 0">' + rh.syll[k] + '</span>';
       }
       html += '</div>';
     }
@@ -1322,13 +1477,15 @@ body.record .rec-watermark{ display:block; }
       for (var s = 0; s < subs.length; s++) arr.push(subs[s]);
       rulerSubEls.push(arr);
     }
-    rulerSub = rh.sub;
+    rulerSteps = rh.steps.slice();
+    rulerSylls = rh.syll.slice();
+    rulerSizeCls = rh.scCls || '';
     rulerKeyBeat = -1; rulerKeyTick = -1;
     if (animate) retrigger(ruler, 'pop');
-    __om.rulerSub = rh.sub;
+    __om.rulerSub = 0; __om.rulerCell = 0; __om.rulerSyll = rulerSylls[0];
   }
   function updateRuler(t){
-    if (!rulerCells.length) return;
+    if (!rulerCells.length || !rulerSteps.length) return;
     var beatPos = t / spb;
     var bIdx = Math.floor(beatPos);
     if (bIdx < 0) bIdx = 0;
@@ -1336,13 +1493,14 @@ body.record .rec-watermark{ display:block; }
     if (frac < 0) frac = 0;
     if (frac >= 1) frac = 0.9999;
     var mBeat = bIdx % 4;
-    var sub = rulerSub;
-    var k = Math.floor(frac * sub);
-    if (k >= sub) k = sub - 1;
-    if (k < 0) k = 0;
-    if (mBeat === rulerKeyBeat && k === rulerKeyTick) return;
+    var s12 = Math.floor(frac * 12);
+    if (s12 > 11) s12 = 11;
+    var cur = 0;
+    for (var q = 0; q < rulerSteps.length; q++){ if (rulerSteps[q] <= s12) cur = q; }
+    if (mBeat === rulerKeyBeat && cur === rulerKeyTick) return;
     var beatChanged = mBeat !== rulerKeyBeat;
-    rulerKeyBeat = mBeat; rulerKeyTick = k;
+    rulerKeyBeat = mBeat; rulerKeyTick = cur;
+    var sizeCls = rulerSizeCls ? ' ' + rulerSizeCls : '';
     for (var i = 0; i < 4; i++){
       var cell = rulerCells[i];
       toggleClass(cell, 'now', i === mBeat);
@@ -1350,16 +1508,19 @@ body.record .rec-watermark{ display:block; }
       for (var j = 0; j < subs.length; j++){
         var cls;
         if (i < mBeat) cls = 'done';
-        else if (i === mBeat) cls = j < k ? 'done' : (j === k ? 'now' : '');
+        else if (i === mBeat) cls = j < cur ? 'done' : (j === cur ? 'now' : '');
         else cls = '';
-        subs[j].className = 'sc' + (cls ? ' ' + cls : '');
+        subs[j].className = 'sc' + sizeCls + (cls ? ' ' + cls : '');
       }
     }
     if (beatChanged){
       retrigger(rulerCells[mBeat], 'pulse');
       __om.rulerBeat = mBeat + 1;
     }
-    __om.rulerSub = k;
+    __om.rulerSub = cur;
+    __om.rulerCell = cur;
+    __om.rulerSyll = rulerSylls[cur];
+    __om.rulerStep12 = s12;
   }
 
   function createItemEl(h){
@@ -1367,7 +1528,7 @@ body.record .rec-watermark{ display:block; }
     el.className = 'item';
     var sz = Math.round(itemPx * h.size);
     el.style.width = sz + 'px'; el.style.height = sz + 'px';
-    el.innerHTML = '<div class="item-in"><svg class="g-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GROCERY_SVG[h.item] + '</svg></div>';
+    el.innerHTML = '<div class="item-in"><svg class="g-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GROCERY_SVG[h.word ? RHYTHMS[h.ri].item : 'pear'] + '</svg></div>';
     itemsLayer.appendChild(el);
     els[h.idx] = { el: el, inEl: el.firstChild, size: sz, taken: false };
   }
@@ -1384,8 +1545,8 @@ body.record .rec-watermark{ display:block; }
   }
   function createDecoItems(){
     decoEls = [];
-    var ids = ['do', 'sol', 'mi', 're'];
-    var sizes = [1.0, 0.86, 1.08, 0.92];
+    var ids = ['pear', 'banana', 'strawberry', 'mango'];
+    var sizes = [1.0, 0.88, 0.92, 0.9];
     for (var k = 0; k < ids.length; k++){
       var el = document.createElement('div');
       el.className = 'item deco';
@@ -1458,7 +1619,7 @@ body.record .rec-watermark{ display:block; }
   function flashMonitor(h){
     var scr = document.getElementById('monScreen');
     if (!scr) return;
-    scr.setAttribute('fill', MON_COLOR[h.item] || '#FF5A5F');
+    scr.setAttribute('fill', MON_COLOR[RHYTHMS[h.ri].item] || '#FF5A5F');
     var tok = ++monTok;
     schedule(function(){
       if (tok === monTok){ var s2 = document.getElementById('monScreen'); if (s2) s2.setAttribute('fill', '#FF5A5F'); }
@@ -1496,7 +1657,7 @@ body.record .rec-watermark{ display:block; }
     buildRuler(R, animate);
     setBasket(R.basket);
     if (animate){
-      showStageBanner(R.name + ' \u00B7 ' + R.label + ' \u2014 ' + R.cue);
+      showStageBanner(R.code + ' \u00B7 ' + R.kor + ' \u2014 ' + R.word);
       sfxStage();
     }
   }
@@ -1517,7 +1678,7 @@ body.record .rec-watermark{ display:block; }
     scoreNum.textContent = fmt(stats.score);
     __om.score = stats.score; __om.combo = stats.combo; __om.maxCombo = stats.maxCombo;
     __om.counts = { perfect: stats.perfect, good: stats.good, miss: stats.miss };
-    __om.lastJudge = { grade: grade, dt: Math.round(dt * 1000), combo: stats.combo, rhythm: RHYTHMS[h.ri].key, sub: h.k, idx: h.idx };
+    __om.lastJudge = { grade: grade, dt: Math.round(dt * 1000), combo: stats.combo, rhythm: RHYTHMS[h.ri].key, word: RHYTHMS[h.ri].word, sub: h.k, idx: h.idx };
 
     showJudge(grade);
     if (stats.combo >= 2){
@@ -1551,7 +1712,7 @@ body.record .rec-watermark{ display:block; }
     sfxMiss();
     __om.combo = 0;
     __om.counts = { perfect: stats.perfect, good: stats.good, miss: stats.miss };
-    __om.lastJudge = { grade: 'miss', dt: null, combo: 0, rhythm: RHYTHMS[h.ri].key, sub: h.k, idx: h.idx };
+    __om.lastJudge = { grade: 'miss', dt: null, combo: 0, rhythm: RHYTHMS[h.ri].key, word: RHYTHMS[h.ri].word, sub: h.k, idx: h.idx };
   }
   function onTap(){
     if (state.screen !== 'play' || state.phase !== 'run') return;
@@ -1572,7 +1733,7 @@ body.record .rec-watermark{ display:block; }
     }
     var d = t - best.t;
     var grade = Math.abs(d) <= best.perf ? 'perfect' : 'good';
-    __om.lastTap = { dt: Math.round(d * 1000), result: grade, t: +t.toFixed(3), idx: best.idx, rhythm: RHYTHMS[best.ri].key };
+    __om.lastTap = { dt: Math.round(d * 1000), result: grade, t: +t.toFixed(3), idx: best.idx, rhythm: RHYTHMS[best.ri].key, word: RHYTHMS[best.ri].word };
     judgeHit(best, grade, d);
   }
   function gradeFor(){
@@ -1590,7 +1751,7 @@ body.record .rec-watermark{ display:block; }
       var R = RHYTHMS[stages[si].ri], st = stageStats[si];
       var total = st.total || 1;
       var acc = Math.round(100 * (st.perfect + st.good * 0.65) / total);
-      rows.push({ key: R.key, name: R.name, short: R.short, note: R.note, color: R.color,
+      rows.push({ key: R.key, word: R.word, code: R.code, kor: R.kor, color: R.color, bars: stages[si].bars,
                   total: st.total, perfect: st.perfect, good: st.good, miss: st.miss, acc: acc });
     }
     return rows;
@@ -1640,7 +1801,7 @@ body.record .rec-watermark{ display:block; }
     exitRecord();
     window.__om.hold = false;
     stage.classList.remove('on-title');
-    buildChart(state.mode);
+    buildChart();
     resetRunVisuals();
     setStage(0, false);
     state.screen = 'play'; state.phase = 'starting'; state.grade = null;
@@ -1648,7 +1809,10 @@ body.record .rec-watermark{ display:block; }
     topbar.hidden = false; tapLayer.hidden = false; tapBtn.hidden = false;
     layout();
     __om.state = 'play'; __om.phase = 'pre'; __om.score = 0; __om.combo = 0; __om.maxCombo = 0;
-    __om.progress = 0; __om.bpm = state.bpm; __om.mode = state.mode; __om.grade = null; __om.lastJudge = null; __om.lastTap = null;
+    __om.progress = 0; __om.bpm = state.bpm; __om.mode = state.mode;
+    __om.single = state.mode === 'single' ? RHYTHMS[state.single].key : null;
+    __om.grade = null; __om.lastJudge = null; __om.lastTap = null;
+    __om.canonLog = []; __om.lastChord = null;
     __om.counts = { perfect: 0, good: 0, miss: 0 }; __om.nextHitIn = null; __om.breakdown = [];
     withAudioReady(function(){
       if (state.screen !== 'play') return;
@@ -1670,12 +1834,13 @@ body.record .rec-watermark{ display:block; }
     for (var i = 0; i < rows.length; i++){
       var r = rows[i];
       html += '<div class="bd-row" style="--c:' + r.color + '">'
-        + '<span class="bd-ic">' + noteIcon(r.note) + '</span>'
-        + '<span class="bd-name"><b>' + r.name + '</b><span>' + r.short + '</span></span>'
+        + '<span class="bd-ic">' + noteIcon(r.key) + '</span>'
+        + '<span class="bd-name"><b>' + r.word + '</b><span>' + r.code + ' ' + r.kor + '</span></span>'
         + '<span class="bd-bar"><span class="bd-fill" data-w="' + r.acc + '"></span></span>'
         + '<span class="bd-pct">' + r.acc + '%</span></div>';
     }
     breakdownEl.innerHTML = html;
+    breakdownEl.classList.toggle('many', rows.length > 4);
     schedule(function(){
       var fills = breakdownEl.querySelectorAll('.bd-fill');
       for (var j = 0; j < fills.length; j++){ fills[j].style.width = fills[j].getAttribute('data-w') + '%'; }
@@ -1692,6 +1857,7 @@ body.record .rec-watermark{ display:block; }
     stCombo.textContent = String(stats.maxCombo);
     stScore.textContent = fmt(stats.score);
     resultMsg.textContent = GRADE_MSG[g] || '';
+    btnAgain.textContent = state.mode === 'random' ? '다시 하기 (새 섞기)' : '다시 하기';
     var rows = computeBreakdown();
     __om.breakdown = rows;
     fillBreakdown(rows);
@@ -1814,8 +1980,7 @@ body.record .rec-watermark{ display:block; }
     // stage change
     if (t >= countEnd && t < chartEnd){
       var cb = (t - countEnd) / spb;
-      var si = Math.floor(cb / STAGE_BEATS);
-      if (si >= stages.length) si = stages.length - 1;
+      var si = chartStageAt(cb);
       if (si !== curStage) setStage(si, true);
     }
 
@@ -1854,15 +2019,15 @@ body.record .rec-watermark{ display:block; }
       var o = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
       if (o && SPEEDS.indexOf(o.bpm) >= 0) state.bpm = o.bpm;
       if (o && typeof o.soundOn === 'boolean') state.soundOn = o.soundOn;
+      if (o && typeof o.single === 'number' && o.single >= 0 && o.single < RHYTHMS.length) state.single = o.single;
       if (o && typeof o.mode === 'string'){
-        var ok = (o.mode === 'all');
-        for (var i = 0; i < RHYTHMS.length; i++){ if (RHYTHMS[i].key === o.mode) ok = true; }
+        var ok = (o.mode === 'basic' || o.mode === 'applied' || o.mode === 'course' || o.mode === 'random' || o.mode === 'single');
         if (ok) state.mode = o.mode;
       }
     } catch(_){}
   }
   function saveSettings(){
-    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ bpm: state.bpm, soundOn: state.soundOn, mode: state.mode })); } catch(_){}
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ bpm: state.bpm, soundOn: state.soundOn, mode: state.mode, single: state.single })); } catch(_){}
   }
   function syncSpeedUI(){
     for (var i = 0; i < speedPills.length; i++){
@@ -1876,18 +2041,26 @@ body.record .rec-watermark{ display:block; }
       var b = modePills[i];
       b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === state.mode));
     }
-    var text, col = '';
-    if (state.mode === 'all'){
-      text = '<b style="--hc:#F25F5C">4beat</b> \u2192 <b style="--hc:#3A86FF">8beat</b> \u2192 <b style="--hc:#FF951C">Triplet</b> \u2192 <b style="--hc:#2FA85A">16beat</b> \u00B7 한 바퀴 도전!';
-      col = '';
+    for (var j = 0; j < chipPills.length; j++){
+      var c = chipPills[j];
+      c.setAttribute('aria-pressed', String(state.mode === 'single' && parseInt(c.getAttribute('data-single'), 10) === state.single));
+    }
+    var text = '';
+    if (state.mode === 'basic'){
+      text = '<b style="--hc:#F25F5C">배</b> \u2192 <b style="--hc:#FF8A3D">딸기</b> \u2192 <b style="--hc:#D4900A">바나나</b> \u2192 <b style="--hc:#2FA85A">파인애플</b> \u00B7 16마디 (캐논 2바퀴)';
+    } else if (state.mode === 'applied'){
+      text = '<b style="--hc:#0FA3A3">갈비</b> \u2192 <b style="--hc:#2E8FE8">봉골레</b> \u2192 <b style="--hc:#8B5CF6">코코넛</b> \u2192 <b style="--hc:#D946A8">망고</b> \u2192 <b style="--hc:#4C6EF5">오이</b> \u00B7 16마디 (캐논 2바퀴)';
+    } else if (state.mode === 'course'){
+      text = '<b style="--hc:#8B5CF6">전체 코스</b> \u00B7 기본 8마디 + 응용 16마디 = 24마디 (캐논 3바퀴)';
+    } else if (state.mode === 'random'){
+      text = '<b style="--hc:#D946A8">랜덤 플레이</b> \u00B7 9가지 리듬이 무작위로! 16마디 (캐논 2바퀴)';
     } else {
-      var R = null;
-      for (var r = 0; r < RHYTHMS.length; r++){ if (RHYTHMS[r].key === state.mode) R = RHYTHMS[r]; }
-      if (R) text = '<b style="--hc:' + R.color + '">' + R.name + '</b> \u00B7 ' + R.label + ' \u2014 ' + R.cue;
-      else text = '';
+      var R = RHYTHMS[state.single] || RHYTHMS[0];
+      text = '<b style="--hc:' + R.color + '">' + R.word + '</b> \u00B7 ' + R.code + ' ' + R.desc + ' \u00B7 8마디 (캐논 1바퀴)';
     }
     if (modeHint) modeHint.innerHTML = text;
     __om.mode = state.mode;
+    __om.single = state.mode === 'single' ? RHYTHMS[state.single].key : null;
   }
   function syncSoundUI(){
     var list = [btnSound, btnSoundTitle];
@@ -1918,16 +2091,25 @@ body.record .rec-watermark{ display:block; }
     btnRec.addEventListener('click', function(){ setRecord(true); });
     btnExitRec.addEventListener('click', function(){ setRecord(false); });
 
-    for (var i = 0; i < speedPills.length; i++){
+    var i;
+    for (i = 0; i < speedPills.length; i++){
       speedPills[i].addEventListener('click', function(){
         var v = parseInt(this.getAttribute('data-bpm'), 10);
         if (SPEEDS.indexOf(v) < 0) return;
         state.bpm = v; syncSpeedUI(); saveSettings();
       });
     }
-    for (var j = 0; j < modePills.length; j++){
-      modePills[j].addEventListener('click', function(){
-        state.mode = this.getAttribute('data-mode') || 'all';
+    for (i = 0; i < modePills.length; i++){
+      modePills[i].addEventListener('click', function(){
+        state.mode = this.getAttribute('data-mode') || 'basic';
+        syncModeUI(); saveSettings();
+      });
+    }
+    for (i = 0; i < chipPills.length; i++){
+      chipPills[i].addEventListener('click', function(){
+        var v = parseInt(this.getAttribute('data-single'), 10);
+        if (isNaN(v)) return;
+        state.single = v; state.mode = 'single';
         syncModeUI(); saveSettings();
       });
     }
@@ -1990,7 +2172,7 @@ body.record .rec-watermark{ display:block; }
     var grade = Math.abs(dt) <= h.perf ? 'perfect' : (Math.abs(dt) <= h.late ? 'good' : null);
     if (!grade) return null;
     judgeHit(h, grade, dt);
-    return { grade: grade, dt: offsetMs, idx: h.idx, rhythm: RHYTHMS[h.ri].key, sub: h.k };
+    return { grade: grade, dt: offsetMs, idx: h.idx, rhythm: RHYTHMS[h.ri].key, word: RHYTHMS[h.ri].word, sub: h.k };
   };
   window.__om.photo = function(offsetMs, atMs){
     if (state.screen !== 'play' || state.phase !== 'run') return null;
@@ -2049,7 +2231,8 @@ body.record .rec-watermark{ display:block; }
     resultMsg = $('resultMsg'); resultCust = $('resultCust'); resultCashier = $('resultCashier');
     speedPills = Array.prototype.slice.call(document.querySelectorAll('.speed-pill'));
     modePills = Array.prototype.slice.call(document.querySelectorAll('.mode-pill'));
-    speedRow = $('speedRow'); modeRow = $('modeRow');
+    chipPills = Array.prototype.slice.call(document.querySelectorAll('.chip-pill'));
+    speedRow = $('speedRow'); modeRow = $('modeRow'); chipRow = $('chipRow');
     modeHint = $('modeHint'); breakdownEl = $('breakdown');
     rhyBadge = $('rhyBadge'); rhyIcon = $('rhyIcon'); rhyTitle = $('rhyTitle'); rhyCue = $('rhyCue');
     ruler = $('ruler'); rulerIn = $('rulerIn');
@@ -2067,9 +2250,9 @@ body.record .rec-watermark{ display:block; }
       ics[q].innerHTML = noteIcon(ics[q].getAttribute('data-icon'));
     }
 
-    buildChart(state.mode);
-    createDecoItems();
     loadSettings();
+    buildChart();
+    createDecoItems();
     syncSpeedUI(); syncModeUI(); syncSoundUI();
     bindEvents();
 
@@ -2080,6 +2263,7 @@ body.record .rec-watermark{ display:block; }
     setDecoVisible(true);
     layout();
     __om.state = 'title'; __om.bpm = state.bpm; __om.mode = state.mode;
+    __om.single = state.mode === 'single' ? RHYTHMS[state.single].key : null;
     __om.ready = true;
     requestAnimationFrame(frame);
     try {
