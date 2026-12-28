@@ -66,6 +66,9 @@ p{ margin:0; }
   padding:2px 12px; border-radius:10px; border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); white-space:nowrap; }
 .mart-sign .ms-dot{ width:8px; height:8px; border-radius:50%; background:var(--coral); border:1.5px solid var(--ink); }
 .stage.on-title .mart-sign{ display:none; }
+@media (min-width: 641px){
+  .stage.on-title .cashier{ left: calc(var(--scan-x) + var(--cash-w) * 0.2 + 2.4vw); }
+}
 
 /* ---- characters (behind the belt) ---- */
 .char{ position:absolute; bottom: calc(var(--belt-b) + var(--belt-h) - 2%); z-index:3;
