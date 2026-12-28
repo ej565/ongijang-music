@@ -567,7 +567,7 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.3.3', errors: [], ready: false,
+  version: '8.3.4', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0, best: 0, newRecord: false,
   bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
@@ -941,7 +941,7 @@ var bagX = 1146, placeX = 168, itemPx = 62, itemFoot = 506, targetX = 1146, targ
 var T_LAUNCH = 1.0; /* beats from launch to the bag hit */
 
 /* staff */
-var ST = { W: 0, s: 1, baseY: 96, labelY: 13, H: 110, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
+var ST = { W: 0, s: 1, baseY: 103, labelY: 13, labelFs: 12.5, H: 123, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
            notes: [], els: [], onIdx: -1, pairIdx: -1, labelMode: 'count', turnState: 'count' };
 
 /* items */
@@ -1629,14 +1629,24 @@ function renderStaff(beatsL, beatsR, labelMode){
   var s = stacked ? 0.78 : (w < 700 ? 0.86 : 1);
   var padL = Math.round(42 * s);
   var padR = stacked ? Math.round(14 * s) : Math.round(24 * s);
-  var baseY = stacked ? Math.round(40 + 46 * s) : Math.round(22 + 74 * s);
-  var rowH = stacked ? Math.round(baseY + 16 * s) : 0;
-  var svgH = stacked ? (rowH * 2 + Math.round(4 * s)) : Math.round(baseY + 14 * s);
+  /* v8.3.4: each label gets its own header band directly above the LEFT/START of its own measure
+     (듣고 → measure 1 / row 1, 따라하기 → measure 2 / row 2), with a clear gap under the label so it
+     never touches a beam, dot, or the straight triplet bracket ┌─ 3 ─┐ + "3". */
+  var lblFs = stacked ? 12.5 : +(12.5 * s).toFixed(1);
+  var lblAscent = lblFs * 0.78, lblDescent = lblFs * 0.24;
+  var labelY = Math.round(3 + lblAscent);                  /* baseline: text top sits ~3px inside the SVG */
+  var labelInkTop = labelY - lblAscent;
+  var labelInkBottom = labelY + lblDescent;
+  var topInk = 73 * s;                                     /* highest ink a row can reach: top of triplet "3" */
+  var baseY = Math.round(labelInkBottom + 14 + topInk);    /* 14px clear breathing room below the label */
+  var staffBottom = baseY + 17 * s;                        /* bottom edge of the single staff line */
+  var rowH = stacked ? Math.round(staffBottom + 14 - labelInkTop) : 0;  /* row 2 label starts 14px below row 1 staff */
+  var svgH = stacked ? Math.round(rowH + staffBottom + 3) : Math.round(staffBottom + 3);
   var measureW = stacked ? (w - padL - padR) : (w - padL - padR) / 2;
   var usable = w - padL - padR;
   ST.W = w; ST.s = s; ST.stacked = stacked; ST.baseY = baseY; ST.rowH = rowH;
   ST.H = svgH; ST.padL = padL; ST.padR = padR; ST.usable = usable; ST.halfW = measureW;
-  ST.labelY = stacked ? 12 : Math.round(10 + 3 * s);
+  ST.labelY = labelY; ST.labelFs = lblFs;
   ST.labelMode = labelMode;
   staffSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + svgH);
   staffSvg.style.height = svgH + 'px';
@@ -1668,15 +1678,15 @@ function renderStaff(beatsL, beatsR, labelMode){
     out.push('<line x1="' + (w - 4 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (w - 4 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.6 * s).toFixed(2) + '"/>');
   }
 
-  /* tiny muted labels: 듣고 / 따라하기 */
+  /* tiny muted labels: 듣고 / 따라하기 — left-aligned to beat 1 of their own measure, inside their header band */
   if (labelMode === 'call'){
+    var lblX = padL + 6 * s;                 /* exact x of beat 1 (same grid as the notes) */
     if (stacked){
-      out.push('<text class="mlbl" data-m="L" x="4" y="' + ST.labelY + '" text-anchor="start" font-size="11">듣고</text>');
-      out.push('<text class="mlbl" data-m="R" x="4" y="' + (rowH + ST.labelY) + '" text-anchor="start" font-size="11">따라하기</text>');
+      out.push('<text class="mlbl" data-m="L" x="' + lblX.toFixed(1) + '" y="' + ST.labelY + '" text-anchor="start" font-size="' + lblFs + '">듣고</text>');
+      out.push('<text class="mlbl" data-m="R" x="' + lblX.toFixed(1) + '" y="' + (rowH + ST.labelY) + '" text-anchor="start" font-size="' + lblFs + '">따라하기</text>');
     } else {
-      var lblFs = (12.5 * s).toFixed(1);
-      out.push('<text class="mlbl" data-m="L" x="' + (padL + measureW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">듣고</text>');
-      out.push('<text class="mlbl" data-m="R" x="' + (padL + measureW + measureW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">따라하기</text>');
+      out.push('<text class="mlbl" data-m="L" x="' + lblX.toFixed(1) + '" y="' + ST.labelY + '" text-anchor="start" font-size="' + lblFs + '">듣고</text>');
+      out.push('<text class="mlbl" data-m="R" x="' + (lblX + measureW).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="start" font-size="' + lblFs + '">따라하기</text>');
     }
   }
 
