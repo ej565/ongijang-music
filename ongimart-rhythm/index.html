@@ -17,14 +17,15 @@
   --bagger-w:clamp(150px,15.6vw,214px);
   --bag-w:clamp(60px,calc(var(--bagger-w) * 0.56),116px);
   --staff-w:min(82vw,1000px);
-  --staff-top:clamp(58px,8.4vh,76px);
+  /* v8.3.5: 악보를 상단 HUD와 캐릭터 사이의 시선 중앙으로 내림 — 데스크톱은 (HUD 아래 ~48px + 남자 캐릭터 머리 top) 사이의 정중앙 (35vh − 140px) */
+  --staff-top:clamp(72px,calc(35vh - 140px),260px);
   --mon-w:clamp(76px,9vw,110px);
   --cL:1.15; --cR:0.85;
   --veil1:33%; --veil2:37%; --veil3:41%; --veil4:44.5%;
 }
 @media (max-width:640px){
   :root{
-    --staff-w:94vw; --staff-top:clamp(68px,8.8vh,90px);
+    --staff-w:94vw; --staff-top:clamp(84px,calc(35vh - 140px),240px);
     --giver-w:clamp(84px,22vw,104px); --bagger-w:clamp(112px,29vw,134px);
     --mon-w:clamp(58px,16vw,72px);
     --cL:1.85; --cR:0.9;
@@ -567,7 +568,7 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.3.4', errors: [], ready: false,
+  version: '8.3.5', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0, best: 0, newRecord: false,
   bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
@@ -2310,7 +2311,8 @@ function startGame(){
   document.body.dataset.screen = 'play';
   __om.state = 'play'; __om.phase = 'countin'; __om.phrase = 'countin';
   __om.bpm = cfg.bpm; __om.stage = cfg.stage; __om.mode = cfg.stage; __om.style = 'call';
-  renderStaff(null, null, 'count');
+  /* v8.3.5: 카운트인(첫 4박)부터 1번 마디 쌍(듣고·따라하기) 악보를 바로 보여 줘 첫 리듬을 미리 눈으로 읽게 함 */
+  setupPair(0);
   setTurn('count');
   updateStageLabel(0);
   hintEl.classList.add('show');
@@ -2417,7 +2419,7 @@ function tick(now){
     __om.playBeat = +pb.toFixed(3);
     if (beat < COUNT_BEATS){
       app.phase = 'countin'; __om.phase = 'countin'; __om.phrase = 'countin';
-      if (ST.labelMode !== 'count'){ ST.pairIdx = -1; renderStaff(null, null, 'count'); __om.pair = -1; }
+      if (ST.labelMode !== 'call' || ST.pairIdx !== 0) setupPair(0);   /* v8.3.5: 카운트인 중에도 1번 마디 쌍 악보 유지 */
       setTurn('count');
       setPlayhead(clamp(beat / 8, 0, 0.5), 'count');
       clearActiveNote();
