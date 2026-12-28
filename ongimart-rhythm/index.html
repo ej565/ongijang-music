@@ -410,7 +410,7 @@ body.record .rec-watermark{ display:block; }
 
 /* ================= SMALL SCREENS ================= */
 @media (max-width: 640px){
-  .stage{ --cash-w: 30vw; --cust-w: 28vw; }
+  .stage{ --cash-w: 33vw; --cust-w: 30vw; }
   .mart-sign{ display:none; }
   .title-lockup{ top: clamp(66px, 10.4vh, 92px); }
   .game-title{ flex-direction:column; align-items:center; row-gap:0; font-size: clamp(44px, 12.6vw, 60px); }
@@ -1241,7 +1241,7 @@ body.record .rec-watermark{ display:block; }
     laser.style.top = nozzleY.toFixed(1) + 'px';
     laser.style.height = Math.max(20, dist).toFixed(1) + 'px';
     laser.style.setProperty('--ang', ang.toFixed(2) + 'deg');
-    judgeAnchor.style.left = (scanX - (scanZone.offsetWidth / 2 + 36)).toFixed(1) + 'px';
+    judgeAnchor.style.left = (scanX - (scanZone.offsetWidth / 2 + 44)).toFixed(1) + 'px';
     judgeAnchor.style.top = (beltTop + beltH * 0.5).toFixed(1) + 'px';
     if (ruler.offsetWidth > 0){
       comboAnchor.style.left = (ruler.offsetLeft + ruler.offsetWidth / 2).toFixed(1) + 'px';
