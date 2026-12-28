@@ -567,7 +567,7 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.3.0', errors: [], ready: false,
+  version: '8.3.3', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0, best: 0, newRecord: false,
   bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
@@ -674,18 +674,37 @@ __om.uniqueCount = UNIQUE_IDS.length;
 
 /* fixed stages 1~4 (notes only) + 랜덤 (9 clean rhythm cells C01~C09, no accents, no rests) + 도전 (harder curated cells only) */
 var STAGES = [
-  { key: 's1', label: '1단계', code: '4분음표',    cell: 'C01', item: 'pear',       size: 1.00, basket: 'red' },
-  { key: 's2', label: '2단계', code: '8분음표',    cell: 'C02', item: 'strawberry', size: 0.88, basket: 'blue' },
-  { key: 's3', label: '3단계', code: '셋잇단음표',  cell: 'C03', item: 'banana',     size: 0.78, basket: 'orange' },
-  { key: 's4', label: '4단계', code: '16분음표',   cell: 'C04', item: 'pineapple',  size: 0.66, basket: 'green' }
+  { key: 's1', label: '1단계', code: '4분음표',    cell: 'C01', item: 'water',  size: 1.00, basket: 'red' },
+  { key: 's2', label: '2단계', code: '8분음표',    cell: 'C02', item: 'milk',   size: 0.88, basket: 'blue' },
+  { key: 's3', label: '3단계', code: '셋잇단음표',  cell: 'C03', item: 'banana', size: 0.78, basket: 'orange' },
+  { key: 's4', label: '4단계', code: '16분음표',   cell: 'C04', item: 'grape',  size: 0.68, basket: 'green' }
 ];
 var ITEMS = {
   pear: { key: 'pear', size: 1.00 }, strawberry: { key: 'strawberry', size: 0.88 }, banana: { key: 'banana', size: 0.78 },
   pineapple: { key: 'pineapple', size: 0.66 }, galbi: { key: 'galbi', size: 0.80 }, clam: { key: 'clam', size: 0.70 },
   coconut: { key: 'coconut', size: 0.70 }, mango: { key: 'mango', size: 0.74 }, cucumber: { key: 'cucumber', size: 0.74 },
-  ticket: { key: 'ticket', size: 0.72 }
+  ticket: { key: 'ticket', size: 0.72 },
+  water: { key: 'water', size: 1.00 }, milk: { key: 'milk', size: 0.88 }, grape: { key: 'grape', size: 0.68 },
+  bread: { key: 'bread', size: 0.80 }, chips: { key: 'chips', size: 0.80 }, jam: { key: 'jam', size: 0.78 }
 };
-var RANDOM_ITEM_KEYS = ['pear', 'strawberry', 'banana', 'pineapple', 'galbi', 'clam', 'coconut', 'mango', 'cucumber'];
+/* v8.3.3: 리듬 셀 C01~C09 → 마트 물건 1:1 고정 매핑 (모든 모드·모든 마디에서 같은 리듬 = 같은 물건, 다른 리듬 = 다른 물건).
+   마디마다 무작위로 물건을 바꾸지 않는다! 이름은 음절 수에 맞췄고 화면에는 글씨 없이 그림만 올라온다.
+   C01 4분(1음절) 물(생수병) · C02 8분×2(2음절) 우유(우유팩) · C03 셋잇단(3음절) 바나나 · C04 16분×4(4음절) 포도주스
+   C05 점8+16 식빵 · C06 16+점8 오이 · C07 8+16+16 감자칩 · C08 16+16+8 코코넛 · C09 16-8-16 사과잼 */
+var CELL_ITEM = {
+  C01: 'water',
+  C02: 'milk',
+  C03: 'banana',
+  C04: 'grape',
+  C05: 'bread',
+  C06: 'cucumber',
+  C07: 'chips',
+  C08: 'coconut',
+  C09: 'jam'
+};
+function cellItemKey(cellId){ return CELL_ITEM[cellId] || 'pear'; }
+function cellItemSize(cellId){ var k = cellItemKey(cellId); return (ITEMS[k] || ITEMS.pear).size; }
+__om.cellItems = CELL_ITEM;
 var BASKET_CYCLE = ['red', 'blue', 'orange', 'green'];
 
 /* 도전 (extra hard) — 8마디를 매번 새로 섞는다. 깔끔한 9가지(C01~C09) 중 고난도 셀만 (5가지):
@@ -804,7 +823,74 @@ var G = 'stroke="' + INK + '" stroke-linejoin="round" stroke-linecap="round"';
       +   '<path d="M24 50 C 40 46 60 46 76 48" fill="none" stroke="#A6E79B" stroke-width="5" stroke-linecap="round" opacity=".85"/>'
       +   '<g fill="#2F8A34" opacity=".7"><circle cx="34" cy="58" r="2.6"/><circle cx="48" cy="70" r="2.6"/><circle cx="64" cy="56" r="2.6"/><circle cx="80" cy="70" r="2.6"/><circle cx="94" cy="58" r="2.6"/><circle cx="58" cy="70" r="2.4"/></g>'
       +   '<ellipse cx="22" cy="62" rx="4" ry="6" fill="#3E7D34"/>'
-      + '</g>'
+      + '</g>',
+    /* v8.3.3: 리듬 셀 C01~C09에 1:1 고정으로 붙는 마트 물건 (음절 수에 맞춘 동요 없는 그림 전용 SVG) */
+    water: '' /* C01 물 — 하늘색 생수병 */
+      + '<ellipse cx="60" cy="112" rx="24" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<rect x="48" y="28" width="24" height="20" rx="4" fill="#E8F7FF" ' + G + ' stroke-width="5.5"/>'
+      + '<rect x="42" y="10" width="36" height="19" rx="7" fill="#2E8FE6" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M51 17 L 70 17" fill="none" stroke="#8FD3FF" stroke-width="3.6" stroke-linecap="round"/>'
+      + '<path d="M38 54 C 38 46 43 42 48 42 L 72 42 C 77 42 82 46 82 54 L 82 94 C 82 102 76 106 60 106 C 44 106 38 102 38 94 Z" fill="#D4F1FF"/>'
+      + '<path d="M41 65 C 47 59 53 71 60 65 C 67 59 73 71 79 65 L 79 93 C 79 99 74 103 60 103 C 46 103 41 99 41 93 Z" fill="#58C4FF"/>'
+      + '<rect x="40" y="56" width="40" height="24" fill="#FFFFFF" opacity=".95"/>'
+      + '<path d="M45 64 Q 50 59 55 64 T 65 64 T 75 64" fill="none" stroke="#2E8FE6" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M45 73 Q 50 68 55 73 T 65 73 T 75 73" fill="none" stroke="#7FD3FF" stroke-width="3.4" stroke-linecap="round"/>'
+      + '<g fill="#FFFFFF" opacity=".72"><circle cx="50" cy="92" r="3"/><circle cx="67" cy="88" r="2.4"/><circle cx="71" cy="97" r="2"/></g>'
+      + '<path d="M38 54 C 38 46 43 42 48 42 L 72 42 C 77 42 82 46 82 54 L 82 94 C 82 102 76 106 60 106 C 44 106 38 102 38 94 Z" fill="none" ' + G + ' stroke-width="5.5"/>'
+      + '<ellipse cx="46.5" cy="51" rx="3.2" ry="6" transform="rotate(12 46.5 51)" fill="#fff" opacity=".8"/>',
+    milk: '' /* C02 우유 — 흰색/파랑 우유팩 */
+      + '<ellipse cx="60" cy="112" rx="27" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M32 52 L 88 52 L 88 102 C 88 105 86 106.5 82 106.5 L 38 106.5 C 34 106.5 32 105 32 102 Z" fill="#FFFFFF"/>'
+      + '<path d="M32 52 L 43 29 L 77 29 L 88 52 Z" fill="#EAF4FF"/>'
+      + '<rect x="34" y="71" width="52" height="22" fill="#4DB8FF"/>'
+      + '<path d="M38 82 Q 44 77 50 82 T 62 82 T 74 82 T 82 82" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M60 55 C 57 59 54 62 54 66 C 54 70 57 72 60 72 C 63 72 66 70 66 66 C 66 62 63 59 60 55 Z" fill="#4DB8FF" ' + G + ' stroke-width="3.4"/>'
+      + '<path d="M44 31 L 60 50 L 76 31" fill="none" stroke="#9ED0F0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M32 52 L 88 52 L 88 102 C 88 105 86 106.5 82 106.5 L 38 106.5 C 34 106.5 32 105 32 102 Z" fill="none" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M32 52 L 43 29 L 77 29 L 88 52 Z" fill="none" ' + G + ' stroke-width="5.5"/>'
+      + '<rect x="39" y="20" width="42" height="11" rx="3.5" fill="#FFFFFF" ' + G + ' stroke-width="5"/>'
+      + '<ellipse cx="40" cy="60" rx="2.6" ry="5" fill="#E1F1FF" opacity=".9"/>',
+    grape: '' /* C04 포도주스 — 보라색 주스팩 + 빨대 */
+      + '<ellipse cx="60" cy="112" rx="27" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M66 48 L 86 14" fill="none" stroke="#27242B" stroke-width="13" stroke-linecap="round"/>'
+      + '<path d="M66 48 L 86 14" fill="none" stroke="#FF6B7A" stroke-width="6.5" stroke-linecap="round"/>'
+      + '<rect x="28" y="42" width="64" height="64" rx="10" fill="#A463FF" ' + G + ' stroke-width="5.5"/>'
+      + '<ellipse cx="35" cy="58" rx="2.8" ry="8" fill="#fff" opacity=".5"/>'
+      + '<rect x="39" y="52" width="42" height="44" rx="9" fill="#FFFFFF" opacity=".94"/>'
+      + '<g fill="#7B3FE4"><circle cx="52" cy="66" r="5.5"/><circle cx="63" cy="65" r="5.5"/><circle cx="73" cy="67" r="5"/><circle cx="57" cy="76" r="5.5"/><circle cx="68" cy="76" r="5.5"/><circle cx="62" cy="86" r="5.5"/></g>'
+      + '<path d="M62 60 C 62 56 64 54 67 53" fill="none" stroke="#57C46B" stroke-width="4" stroke-linecap="round"/>'
+      + '<path d="M66 56 C 71 51 78 51 81 55 C 76 59 70 59 66 56 Z" fill="#57C46B" stroke="#27242B" stroke-width="3" stroke-linejoin="round"/>',
+    bread: '' /* C05 식빵 — 따뜻한 황금빛 식빵 + 버터 */
+      + '<ellipse cx="60" cy="112" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<path d="M24 98 C 20 92 22 82 26 76 C 18 68 19 52 30 45 C 34 32 46 26 60 26 C 74 26 86 32 90 45 C 101 52 102 68 94 76 C 98 82 100 92 96 98 C 92 104 28 104 24 98 Z" fill="#D98F3F" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M34 92 C 31 88 32 81 35 77 C 29 70 30 58 39 53 C 43 43 51 38 60 38 C 69 38 77 43 81 53 C 90 58 91 70 85 77 C 88 81 89 88 86 92 C 82 96 38 96 34 92 Z" fill="#FFE7B5"/>'
+      + '<g fill="#E8B96A"><circle cx="44" cy="64" r="1.9"/><circle cx="52" cy="79" r="1.9"/><circle cx="71" cy="63" r="1.9"/><circle cx="77" cy="80" r="1.9"/><circle cx="60" cy="87" r="1.9"/></g>'
+      + '<rect x="49" y="43" width="22" height="15" rx="4" transform="rotate(-7 60 50)" fill="#FFD84D" ' + G + ' stroke-width="4.2"/>'
+      + '<path d="M53 48 L 62 47" fill="none" stroke="#FFF2A8" stroke-width="3" stroke-linecap="round"/>'
+      + '<ellipse cx="42" cy="60" rx="3.6" ry="7" transform="rotate(-24 42 60)" fill="#fff" opacity=".5"/>',
+    chips: '' /* C07 감자칩 — 빨강/노랑 과자 봉지 */
+      + '<ellipse cx="60" cy="112" rx="27" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<rect x="35" y="14" width="50" height="13" rx="3" fill="#FFD34D" ' + G + ' stroke-width="5"/>'
+      + '<rect x="35" y="92" width="50" height="13" rx="3" fill="#FFD34D" ' + G + ' stroke-width="5"/>'
+      + '<path d="M28 28 C 36 22 84 22 92 28 C 96 40 96 78 92 90 C 84 96 36 96 28 90 C 24 78 24 40 28 28 Z" fill="#FF4D5E" ' + G + ' stroke-width="5.5"/>'
+      + '<ellipse cx="35" cy="38" rx="3" ry="7" transform="rotate(-16 35 38)" fill="#fff" opacity=".55"/>'
+      + '<ellipse cx="50" cy="52" rx="14" ry="9.5" transform="rotate(-18 50 52)" fill="#FFD45C" ' + G + ' stroke-width="4.2"/>'
+      + '<ellipse cx="70" cy="59" rx="14" ry="9.5" transform="rotate(16 70 59)" fill="#FFC93C" ' + G + ' stroke-width="4.2"/>'
+      + '<ellipse cx="52" cy="73" rx="13" ry="9" transform="rotate(8 52 73)" fill="#FFE08A" ' + G + ' stroke-width="4.2"/>'
+      + '<g fill="#E0A62E"><circle cx="48" cy="51" r="1.8"/><circle cx="56" cy="54" r="1.6"/><circle cx="72" cy="58" r="1.8"/><circle cx="52" cy="73" r="1.6"/><circle cx="59" cy="76" r="1.5"/></g>',
+    jam: '' /* C09 사과잼 — 분홍/빨강 잼 병 + 겅엄 체크 뚜껑 */
+      + '<ellipse cx="60" cy="112" rx="28" ry="5" fill="#1E1B18" opacity=".13"/>'
+      + '<rect x="30" y="42" width="60" height="64" rx="15" fill="#FF6B7F" ' + G + ' stroke-width="5.5"/>'
+      + '<ellipse cx="39" cy="54" rx="3.2" ry="6.4" transform="rotate(10 39 54)" fill="#fff" opacity=".55"/>'
+      + '<rect x="41" y="57" width="38" height="36" rx="9" fill="#FFF5EA" ' + G + ' stroke-width="4"/>'
+      + '<circle cx="60" cy="73" r="8.5" fill="#FF4D5E" ' + G + ' stroke-width="3.6"/>'
+      + '<path d="M60 65 C 60 61 62 59 66 58" fill="none" ' + G + ' stroke-width="3.6"/>'
+      + '<path d="M64 63 C 69 58 76 58 78 62 C 73 66 67 66 64 63 Z" fill="#57C46B" ' + G + ' stroke-width="3"/>'
+      + '<ellipse cx="56.5" cy="70" rx="2" ry="3.4" transform="rotate(-24 56.5 70)" fill="#fff" opacity=".75"/>'
+      + '<rect x="25" y="23" width="70" height="23" rx="8" fill="#FFFFFF"/>'
+      + '<path d="M44 28 L 44 41 M61 28 L 61 41 M78 28 L 78 41" fill="none" stroke="#FF9DB1" stroke-width="5" stroke-linecap="round"/>'
+      + '<path d="M30 34.5 L 90 34.5" fill="none" stroke="#FFB7C7" stroke-width="5" stroke-linecap="round"/>'
+      + '<rect x="25" y="23" width="70" height="23" rx="8" fill="none" ' + G + ' stroke-width="5.5"/>'
   };
   GROCERY_SVG.ticket = ''
     + '<ellipse cx="60" cy="111" rx="32" ry="5" fill="#1E1B18" opacity=".13"/>'
@@ -1388,9 +1474,14 @@ function stageCode(){
   return STAGES[si].code;
 }
 
-function makeBar(beats, itemKey, basket){
-  var it = ITEMS[itemKey] || ITEMS.pear;
-  return { beats: beats.slice(0, 4), item: it.key, size: it.size, basket: basket,
+/* v8.3.3: 마디 물건은 박자별 리듬 셀(C01~C09)의 고정 물건에서만 나온다 — 랜덤 물건 선택 없음.
+   bar.item 은 편의상 첫 박의 물건, bar.size 는 간격 계산용으로 마디에서 가장 큰 물건 크기.
+   박자별 실제 물건·크기는 각 hit 의 item·size (buildChart에서 셀에서 바로 계산) */
+function makeBar(beats, basket){
+  var b4 = beats.slice(0, 4), size = 0;
+  for (var b = 0; b < b4.length; b++) size = Math.max(size, cellItemSize(b4[b]));
+  if (!size) size = 1.0;
+  return { beats: b4, item: cellItemKey(b4[0]), size: size, basket: basket,
            startBeat: 0, endBeat: 0, u: 0, launchX: 0, sizePx: 0, qGap: 0, total: 0 };
 }
 
@@ -1399,43 +1490,28 @@ function resolvePlan(){
   __om.seed = null;
   if (cfg.stage === 'easy'){
     var plE = freshPlanFor('easy');
-    var rndE = plE.rnd, mpxE = plE.bars, prevKeyE = '';
-    for (i = 0; i < mpxE.length; i++){
-      var keyE = pickOne(RANDOM_ITEM_KEYS, rndE);
-      if (keyE === prevKeyE) keyE = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(keyE) + 1) % RANDOM_ITEM_KEYS.length];
-      prevKeyE = keyE;
-      list.push(makeBar(mpxE[i], keyE, BASKET_CYCLE[i % BASKET_CYCLE.length]));
-    }
+    var mpxE = plE.bars;
+    for (i = 0; i < mpxE.length; i++) list.push(makeBar(mpxE[i], BASKET_CYCLE[i % BASKET_CYCLE.length]));
     __om.planKind = 'easy';
     return list;
   }
   if (cfg.stage === 'random'){
     var plR = freshPlanFor('random');
-    var rnd = plR.rnd, mpx = plR.bars, prevKey = '';
-    for (i = 0; i < mpx.length; i++){
-      var key = pickOne(RANDOM_ITEM_KEYS, rnd);
-      if (key === prevKey) key = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(key) + 1) % RANDOM_ITEM_KEYS.length];
-      prevKey = key;
-      list.push(makeBar(mpx[i], key, BASKET_CYCLE[i % BASKET_CYCLE.length]));
-    }
+    var mpx = plR.bars;
+    for (i = 0; i < mpx.length; i++) list.push(makeBar(mpx[i], BASKET_CYCLE[i % BASKET_CYCLE.length]));
     __om.planKind = 'random';
     return list;
   }
   if (cfg.stage === 'bonus'){
     var plB = freshPlanFor('bonus');
-    var rndB = plB.rnd, mpxB = plB.bars, prevKeyB = '';
-    for (i = 0; i < mpxB.length; i++){
-      var keyB = pickOne(RANDOM_ITEM_KEYS, rndB);
-      if (keyB === prevKeyB) keyB = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(keyB) + 1) % RANDOM_ITEM_KEYS.length];
-      prevKeyB = keyB;
-      list.push(makeBar(mpxB[i], keyB, BASKET_CYCLE[i % BASKET_CYCLE.length]));
-    }
+    var mpxB = plB.bars;
+    for (i = 0; i < mpxB.length; i++) list.push(makeBar(mpxB[i], BASKET_CYCLE[i % BASKET_CYCLE.length]));
     __om.planKind = 'bonus';
     return list;
   }
   var si = clamp(+String(cfg.stage).replace('s', '') - 1 || 0, 0, STAGES.length - 1);
   var def = STAGES[si];
-  for (i = 0; i < STAGE_BARS; i++) list.push(makeBar([def.cell, def.cell, def.cell, def.cell], def.item, def.basket));
+  for (i = 0; i < STAGE_BARS; i++) list.push(makeBar([def.cell, def.cell, def.cell, def.cell], def.basket));
   __om.planKind = 'stage';
   return list;
 }
@@ -1460,6 +1536,7 @@ function buildChart(){
       stp = cell2.steps;
       for (k = 0; k < stp.length; k++){
         hits.push({ idx: idx, beat: beatCursor + 4 + b + stp[k] / 12, bar: i, b: b, cell: cell2.id, k: k,
+                    item: cellItemKey(cell2.id), size: cellItemSize(cell2.id),
                     word: cell2.id, judged: false, result: null, t: 0 });
         idx++;
       }
@@ -1474,7 +1551,7 @@ function buildChart(){
   totalBeats = COUNT_BEATS + chartBeats + OUTRO_BEATS;
   __om.chart = hits;
   __om.previews = previews;
-  __om.bars = bars.map(function (br){ return { beats: br.beats.slice(), item: br.item, basket: br.basket, total: br.total, startBeat: br.startBeat, endBeat: br.endBeat }; });
+  __om.bars = bars.map(function (br){ return { beats: br.beats.slice(), item: br.item, items: br.beats.map(function (id){ return cellItemKey(id); }), basket: br.basket, total: br.total, startBeat: br.startBeat, endBeat: br.endBeat }; });
   __om.stages = stages.map(function (s, i){ return { word: s.code, code: s.code, bars: s.bars, startBeat: s.startBeat, endBeat: s.endBeat, total: s.total, index: i }; });
   __om.chartBeats = chartBeats;
   __om.totalBeats = totalBeats;
@@ -1865,13 +1942,15 @@ function ensureItems(pb){
     var h = hits[IT.createIdx];
     if (pb < h.beat - 4 - 0.35) break;
     var bar = bars[h.bar];
-    var size = Math.round(bar.sizePx || itemPx * bar.size);
+    var size = Math.round(itemPx * (h.size || bar.size));
     var el = document.createElement('div');
     el.className = 'item';
     el.style.width = size + 'px';
     el.style.height = size + 'px';
     el.dataset.idx = h.idx;
-    el.innerHTML = itemSVG(bar.item);
+    el.dataset.cell = h.cell;
+    el.dataset.item = h.item || bar.item;
+    el.innerHTML = itemSVG(h.item || bar.item);
     el._size = size;
     itemsLayer.appendChild(el);
     IT.els[h.idx] = el;
@@ -1879,7 +1958,7 @@ function ensureItems(pb){
   }
 }
 function itemPos(h, pb){
-  var bar = bars[h.bar], size = bar.sizePx || itemPx * bar.size;
+  var bar = bars[h.bar], size = itemPx * (h.size || bar.size);
   var p = h.beat - 4, L = h.beat - T_LAUNCH;
   var x, foot;
   if (pb < p){ x = placeX; foot = itemFoot; }
@@ -1915,7 +1994,7 @@ function updateItems(pb){
     } else {
       el.style.transform = 'translate3d(' + (pos.x - size / 2).toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
     }
-    live.push({ idx: h.idx, beat: +h.beat.toFixed(3), x: +pos.x.toFixed(1), cell: h.cell });
+    live.push({ idx: h.idx, beat: +h.beat.toFixed(3), x: +pos.x.toFixed(1), cell: h.cell, item: h.item || bars[h.bar].item });
   }
   __om.itemsOnBelt = live;
   while (IT.removeIdx < IT.createIdx){
@@ -2564,7 +2643,7 @@ __om.debugPlan = function (stage, bpm){
   spb = 60 / cfg.bpm;
   buildChart(); computeHitTimes(); layout();
   var out = { stage: cfg.stage, bpm: cfg.bpm, planKind: __om.planKind, seed: __om.seed,
-    bars: __om.bars.map(function (b){ return b.beats.join('-'); }), items: __om.bars.map(function (b){ return b.item; }),
+    bars: __om.bars.map(function (b){ return b.beats.join('-'); }), items: __om.bars.map(function (b){ return b.items.join('-'); }),
     previews: previews.length, hits: hits.length, chartBeats: chartBeats, totalBeats: totalBeats, stageCode: stages[0].code };
   cfg.stage = keepStage; cfg.bpm = keepBpm; spb = 60 / cfg.bpm;
   return out;
