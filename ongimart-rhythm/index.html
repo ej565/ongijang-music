@@ -214,7 +214,7 @@ body.rec .watermark{display:block}
 .btnStart:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
 .btnStart:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 @media (max-width:640px){
-  .titleInner{margin-top:44px;width:96vw}
+  .titleInner{margin-top:56px;width:96vw}
   .tTitle{font-size:28px}
   .tSub{margin-top:4px;font-size:12px}
   .stageRow{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:94vw}
@@ -346,19 +346,23 @@ body.rec .watermark{display:block}
 
   <div class="char bagger" id="baggerWrap" data-mood="idle" aria-hidden="true"></div>
 
-  <div class="bagWrap" id="bagWrap" aria-hidden="true"><svg class="bagSvg" viewBox="0 0 200 236" aria-hidden="true" focusable="false">
+  <div class="bagWrap" id="bagWrap" aria-hidden="true"><svg class="bagSvg" viewBox="0 0 200 250" aria-hidden="true" focusable="false">
 <!-- handles -->
-<path d="M 58 70 C 58 6 142 6 142 70" fill="none" stroke="#1B1B1F" stroke-width="15" stroke-linecap="round"/>
-<path d="M 58 70 C 58 6 142 6 142 70" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-linecap="round"/>
-<!-- back rim + dark opening -->
-<path d="M 24 56 L 176 56 L 176 74 Q 100 92 24 74 Z" fill="#FFE7A6" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"/>
-<path d="M 32 61 L 168 61 L 168 73 Q 100 90 32 73 Z" fill="#8A5A33"/>
+<path d="M 38 90 C 38 32 84 32 84 90" fill="none" stroke="#1B1B1F" stroke-width="13" stroke-linecap="round"/>
+<path d="M 38 90 C 38 32 84 32 84 90" fill="none" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round"/>
+<path d="M 116 90 C 116 32 162 32 162 90" fill="none" stroke="#1B1B1F" stroke-width="13" stroke-linecap="round"/>
+<path d="M 116 90 C 116 32 162 32 162 90" fill="none" stroke="#2EC4B6" stroke-width="6" stroke-linecap="round"/>
+<!-- open mouth (inside) -->
+<ellipse cx="100" cy="86" rx="78" ry="14" fill="#8A5A33" stroke="#1B1B1F" stroke-width="6"/>
 <!-- front panel -->
-<path d="M 26 80 Q 100 100 174 80 L 164 212 Q 162 225 149 225 L 51 225 Q 38 225 36 212 Z" fill="#FFD98A" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"/>
-<path d="M 52 104 L 50 214 L 60 214 L 60 104 Z" fill="#F7C46B" opacity=".6"/>
-<path d="M 148 104 L 150 214 L 140 214 L 140 104 Z" fill="#F7C46B" opacity=".6"/>
+<path d="M 22 86 Q 100 114 178 86 L 170 230 Q 168 243 156 243 L 44 243 Q 32 243 30 230 Z" fill="#FFD98A" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"/>
+<path d="M 46 106 L 44 228 L 56 228 L 58 106 Z" fill="#F7C46B" opacity=".6"/>
+<path d="M 154 106 L 156 228 L 144 228 L 142 106 Z" fill="#F7C46B" opacity=".6"/>
 <!-- heart patch -->
-<path transform="translate(100 156)" d="M 0 14 C -17 0 -22 -14 -11 -21 C -4 -25 0 -19 0 -14 C 0 -19 4 -25 11 -21 C 22 -14 17 0 0 14 Z" fill="#F2664E" stroke="#1B1B1F" stroke-width="5" stroke-linejoin="round"/>
+<path transform="translate(100 162)" d="M 0 14 C -17 0 -22 -14 -11 -21 C -4 -25 0 -19 0 -14 C 0 -19 4 -25 11 -21 C 22 -14 17 0 0 14 Z" fill="#F2664E" stroke="#1B1B1F" stroke-width="5" stroke-linejoin="round"/>
+<!-- hands holding the handle tops -->
+<circle cx="61" cy="50" r="13" fill="#FFE0C2" stroke="#1B1B1F" stroke-width="6"/>
+<circle cx="139" cy="50" r="13" fill="#FFE0C2" stroke="#1B1B1F" stroke-width="6"/>
 </svg></div>
 
   <div class="monitor" aria-hidden="true">
@@ -492,11 +496,9 @@ body.rec .watermark{display:block}
 <!-- left arm holding the bag handle -->
 <path d="M 136 258 Q 118 310 150 350" fill="none" stroke="#1B1B1F" stroke-width="40"/>
 <path d="M 136 258 Q 118 310 150 350" fill="none" stroke="#6EC4FF" stroke-width="28"/>
-<circle cx="152" cy="358" r="18" fill="#FFE0C2" stroke-width="7"/>
 <!-- right arm holding the bag handle -->
 <path d="M 264 258 Q 282 310 250 350" fill="none" stroke="#1B1B1F" stroke-width="40"/>
 <path d="M 264 258 Q 282 310 250 350" fill="none" stroke="#6EC4FF" stroke-width="28"/>
-<circle cx="248" cy="358" r="18" fill="#FFE0C2" stroke-width="7"/>
 </g></svg></div>
 
 <script>
@@ -1502,14 +1504,14 @@ function layout(){
   var bgr = baggerWrap.getBoundingClientRect();
   bagX = (bgr.left - sr.left) + bgr.width * 0.5;
   bagWrap.style.left = bagX.toFixed(1) + 'px';
-  var bw = bagWrap.offsetWidth || 100, bh = bw * 236 / 200;
-  var handY = (bgr.top - sr.top) + bgr.height * (358 / 460);   /* her hands hold the handle ends (bag svg y = 70) */
-  var bagTop = handY - bh * (70 / 236);
+  var bw = bagWrap.offsetWidth || 100, bh = bw * 250 / 200;
+  var handY = (bgr.top - sr.top) + bgr.height * (358 / 460);   /* her hands meet the bag's handle tops (bag svg y = 50/250) */
+  var bagTop = handY - bh * (50 / 250);
   bagWrap.style.top = bagTop.toFixed(1) + 'px';
   var bagSvgEl = bagWrap.querySelector('svg');
   if (bagSvgEl) bagSvgEl.style.height = bh.toFixed(1) + 'px';
   targetX = bagX;
-  targetY = bagTop + bh * 0.33;    /* the item's foot lands at the open mouth of the bag */
+  targetY = bagTop + bh * (86 / 250);    /* the item's foot lands at the open mouth of the bag */
   var D = computeItemGeom();
   var fxY = targetY - 6;
   sparkEl.setAttribute('cx', targetX.toFixed(1)); sparkEl.setAttribute('cy', fxY.toFixed(1));
