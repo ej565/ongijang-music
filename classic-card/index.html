@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>클래식 카드 뒤집기</title>
 <style>
+  /* Self-hosted webfonts (Noto Serif KR / Noto Sans KR) so the page matches the reference screenshot on every device (iPhone Safari included) */
+  @font-face {
+    font-family: "Noto Serif KR";
+    src: url("assets/fonts/noto-serif-kr.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Noto Sans KR";
+    src: url("assets/fonts/noto-sans-kr.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --forest: #1f3930;
     --forest-deep: #14261f;
@@ -25,7 +40,7 @@
     margin: 0; padding: 0;
     min-height: 100%;
     color: var(--ivory);
-    font-family: "Hahmlet", "Pretendard", serif;
+    font-family: "Noto Serif KR", "Hahmlet", "Noto Sans KR", "Pretendard", serif;
     overflow-x: hidden;
     background-color: var(--forest-deep);
   }
@@ -137,7 +152,7 @@
   .plaque-star { color: var(--gold-deep); font-size: 11.5px; letter-spacing: 0.28em; margin-bottom: 3px; }
   .brand-title {
     margin: 0;
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 22px;
     color: #16231d;
@@ -146,7 +161,7 @@
   }
   .brand-lead {
     margin: 4px 0 0;
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 700;
     font-size: 14px;
     color: #2c2117;
@@ -154,7 +169,7 @@
   }
   .brand-sub {
     margin: 3px 0 0;
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", "Pretendard", sans-serif;
     font-size: 11.5px;
     color: var(--ink-soft);
     line-height: 1.35;
@@ -199,7 +214,7 @@
     border-radius: 9px;
     background: transparent;
     color: var(--gold-light);
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 700;
     font-size: 11.6px;
     cursor: pointer;
@@ -217,7 +232,7 @@
     border: 1.5px solid var(--gold);
     background: linear-gradient(180deg, #fdf7ea, #e9d8b5);
     color: var(--ink);
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 12px;
     cursor: pointer;
@@ -244,7 +259,7 @@
     border: 1.5px solid var(--gold);
     background: linear-gradient(180deg, #1b3a30, #152e26);
     color: var(--gold-light);
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 12px;
     letter-spacing: 0.01em;
@@ -265,7 +280,7 @@
     border: 1.5px solid var(--gold);
     background: linear-gradient(180deg, #fdf7ea, #e9d8b5);
     color: var(--ink);
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 12px;
     text-decoration: none;
@@ -285,11 +300,11 @@
     text-align: center;
     color: var(--ink);
   }
-  .hud-label { display: block; font-family: "Pretendard", sans-serif; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
-  .hud-val { font-family: "Hahmlet", serif; font-weight: 800; font-size: 17px; color: var(--crimson); line-height: 1.22; }
+  .hud-label { display: block; font-family: "Noto Sans KR", "Pretendard", sans-serif; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+  .hud-val { font-family: "Noto Serif KR", "Hahmlet", serif; font-weight: 800; font-size: 17px; color: var(--crimson); line-height: 1.22; }
   .best-line {
     text-align: center;
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", "Pretendard", sans-serif;
     font-size: 11.2px;
     color: var(--gold-light);
     padding-top: 1px;
@@ -382,7 +397,7 @@
     position: absolute;
     top: 10px;
     left: 12px;
-    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 11.5px;
     color: var(--crimson);
@@ -406,7 +421,7 @@
   }
   .board.all .back-emblem-img { width: 84%; }
   .back-label {
-    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-size: 8.5px;
     letter-spacing: 0.14em;
     color: var(--ink-soft);
@@ -444,7 +459,7 @@
     position: relative;
   }
   .role-tag {
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", "Pretendard", sans-serif;
     font-size: 9px;
     font-weight: 800;
     color: var(--crimson);
@@ -498,7 +513,7 @@
   .ribbon-text {
     position: relative;
     z-index: 2;
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 13.5px;
     color: var(--ink);
@@ -540,7 +555,7 @@
     display: block;
   }
   .piece-title {
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 800;
     font-size: 13px;
     color: var(--ink);
@@ -549,7 +564,7 @@
   }
   .board.all .piece-title { font-size: 9px; line-height: 1.12; }
   .piece-en {
-    font-family: "Bodoni Moda", "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-size: 8px;
     color: var(--ink-soft);
     margin-top: 1px;
@@ -586,8 +601,8 @@
   }
   .player-thumb img { width: 100%; height: 100%; object-fit: contain; }
   .player-info { flex: 1; min-width: 0; }
-  .player-title { font-family: "Hahmlet", serif; font-weight: 700; font-size: 13px; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .player-desc { font-family: "Pretendard", sans-serif; font-size: 10.5px; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-title { font-family: "Noto Serif KR", "Hahmlet", serif; font-weight: 700; font-size: 13px; color: var(--ivory); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-desc { font-family: "Noto Sans KR", "Pretendard", sans-serif; font-size: 10.5px; color: var(--gold-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .player-toggle {
     min-height: 44px;
     padding: 0 13px;
@@ -595,7 +610,7 @@
     border: 1.2px solid var(--gold-light);
     background: linear-gradient(180deg, #963a37, #5e201e);
     color: var(--ivory);
-    font-family: "Hahmlet", serif;
+    font-family: "Noto Serif KR", "Hahmlet", serif;
     font-weight: 700;
     font-size: 12.2px;
     cursor: pointer;
@@ -636,7 +651,7 @@
   }
   .modal-badge {
     display: inline-block;
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", "Pretendard", sans-serif;
     font-size: 11px; font-weight: 800;
     color: var(--crimson);
     border: 1px solid rgba(123,45,43,0.45);
@@ -655,12 +670,12 @@
     display: flex; align-items: center; justify-content: center;
   }
   .story-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .modal-title { margin: 0; font-family: "Hahmlet", serif; font-weight: 800; font-size: 22px; color: var(--forest-deep); }
-  .modal-piece { margin: 3px 0 3px; font-family: "Hahmlet", serif; font-weight: 700; font-size: 14px; color: var(--crimson); }
-  .modal-artist { margin: 0 0 6px; font-family: "Pretendard", sans-serif; font-size: 11px; color: var(--ink-soft); }
+  .modal-title { margin: 0; font-family: "Noto Serif KR", "Hahmlet", serif; font-weight: 800; font-size: 22px; color: var(--forest-deep); }
+  .modal-piece { margin: 3px 0 3px; font-family: "Noto Serif KR", "Hahmlet", serif; font-weight: 700; font-size: 14px; color: var(--crimson); }
+  .modal-artist { margin: 0 0 6px; font-family: "Noto Sans KR", "Pretendard", sans-serif; font-size: 11px; color: var(--ink-soft); }
   .apple-credit-row {
     display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
-    margin: 4px 0 10px; font-family: "Pretendard", sans-serif; font-size: 10.6px; color: var(--ink-soft);
+    margin: 4px 0 10px; font-family: "Noto Sans KR", "Pretendard", sans-serif; font-size: 10.6px; color: var(--ink-soft);
   }
   .apple-credit-row a { color: var(--crimson); font-weight: 700; text-decoration: underline; }
   .yt-static-link { display: none; color: var(--crimson); font-weight: 700; text-decoration: underline; }
@@ -673,17 +688,17 @@
     border-radius: 13px;
     padding: 10px 12px;
     margin-bottom: 8px;
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", "Pretendard", sans-serif;
     font-size: 12.8px; line-height: 1.5; color: var(--ink);
   }
-  .story-box strong { display: block; font-family: "Hahmlet", serif; font-size: 12px; color: var(--forest); margin-bottom: 3px; }
+  .story-box strong { display: block; font-family: "Noto Serif KR", "Hahmlet", serif; font-size: 12px; color: var(--forest); margin-bottom: 3px; }
   .btn-row { display: flex; gap: 8px; margin-top: 10px; }
   .btn-row > button { flex: 1; }
 
   .win-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
   .win-stat { background: #fffaf0; border: 1.3px solid rgba(198,154,74,0.55); border-radius: 12px; padding: 10px; }
-  .win-stat strong { display: block; font-family: "Hahmlet", serif; font-size: 22px; color: var(--crimson); }
-  .win-stat span { font-family: "Pretendard", sans-serif; font-size: 11.5px; color: var(--ink-soft); }
+  .win-stat strong { display: block; font-family: "Noto Serif KR", "Hahmlet", serif; font-size: 22px; color: var(--crimson); }
+  .win-stat span { font-family: "Noto Sans KR", "Pretendard", sans-serif; font-size: 11.5px; color: var(--ink-soft); }
 
   .library-list { display: flex; flex-direction: column; gap: 8px; text-align: left; margin: 10px 0 14px; }
   .lib-item {
@@ -702,8 +717,8 @@
     display: flex; align-items: center; justify-content: center;
   }
   .lib-thumb img { width: 100%; height: 100%; object-fit: contain; }
-  .lib-meta { flex: 1; min-width: 0; font-family: "Pretendard", sans-serif; }
-  .lib-meta strong { display: block; font-family: "Hahmlet", serif; font-size: 14px; color: var(--forest-deep); }
+  .lib-meta { flex: 1; min-width: 0; font-family: "Noto Sans KR", "Pretendard", sans-serif; }
+  .lib-meta strong { display: block; font-family: "Noto Serif KR", "Hahmlet", serif; font-size: 14px; color: var(--forest-deep); }
   .lib-meta .lib-piece { font-size: 11.5px; font-weight: 700; color: var(--crimson); }
   .lib-meta .lib-fact { font-size: 11px; color: var(--ink-soft); margin-top: 2px; line-height: 1.38; }
   .lib-meta .lib-links { font-size: 10px; color: var(--ink-soft); margin-top: 3px; }
@@ -723,10 +738,10 @@
     border-radius: 13px;
     padding: 9px 11px;
     margin: 0 0 12px;
-    font-family: "Pretendard", sans-serif;
+    font-family: "Noto Sans KR", "Pretendard", sans-serif;
     font-size: 10.5px; line-height: 1.5; color: var(--ink-soft);
   }
-  .cc-by-credits strong { display: block; font-family: "Hahmlet", serif; font-size: 11.5px; color: var(--forest); margin-bottom: 4px; }
+  .cc-by-credits strong { display: block; font-family: "Noto Serif KR", "Hahmlet", serif; font-size: 11.5px; color: var(--forest); margin-bottom: 4px; }
   .cc-by-credits ul { margin: 0; padding-left: 14px; }
   .cc-by-credits li { margin: 0 0 4px; }
   .cc-by-credits li:last-child { margin-bottom: 0; }
