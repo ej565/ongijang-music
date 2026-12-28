@@ -432,7 +432,7 @@ body.rec .watermark{display:block}
         </div>
         <div class="stageRow stageRowBottom">
           <button class="modePill stagePill" type="button" data-stage="easy" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">쉬움</b><span class="pillSub">기본 리듬</span></button>
-          <button class="modePill stagePill" type="button" data-stage="random" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">랜덤</b><span class="pillSub">22가지</span></button>
+          <button class="modePill stagePill" type="button" data-stage="random" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">랜덤</b><span class="pillSub">9가지</span></button>
           <button class="modePill stagePill" type="button" data-stage="bonus" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">도전</b><span class="pillSub">고난도</span></button>
         </div>
       </div>
@@ -665,23 +665,14 @@ for (var ci = 0; ci < RHYTHM_CELLS_50.length; ci++) CELLS[RHYTHM_CELLS_50[ci].id
 var ALL_IDS = RHYTHM_CELLS_50.map(function (c){ return c.id; });
 __om.cells50 = RHYTHM_CELLS_50;
 
-/* v8.3: 악센트(>)를 없앴으니 steps(발음 위치)와 셋잇단 여부가 똑같은 셀은 한 번만 쓴다.
-   악센트만 다르던 C23~C50을 걸러낸 고유 리듬 풀이 랜덤·도전의 재료가 된다 (C01~C22 = 22가지). */
-var UNIQUE_IDS = [];
-(function (){
-  var seen = {};
-  for (var i = 0; i < RHYTHM_CELLS_50.length; i++){
-    var c = RHYTHM_CELLS_50[i];
-    var key = c.steps.join(',') + (c.tuplet === 3 ? 't' : '');
-    if (seen[key]) continue;
-    seen[key] = c.id;
-    UNIQUE_IDS.push(c.id);
-  }
-})();
+/* v8.3.2: 사용자 시트의 깔끔한 9가지 리듬만 랜덤 풀로 쓴다 (C01~C09).
+   쉼표 없음 · C18~C22(1:2·2:1·셋잇단 쉼표)의 곡선 셋잇단 슬러 없음 · C10~C50은 랜덤 풀에서 제외. */
+var UNIQUE_IDS = ['C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09'];
+var RANDOM_IDS = UNIQUE_IDS;
 __om.uniqueIds = UNIQUE_IDS;
 __om.uniqueCount = UNIQUE_IDS.length;
 
-/* fixed stages 1~4 (notes only) + 랜덤 (all 22 unique rhythm cells, no accents) + 도전 (harder curated cells only) */
+/* fixed stages 1~4 (notes only) + 랜덤 (9 clean rhythm cells C01~C09, no accents, no rests) + 도전 (harder curated cells only) */
 var STAGES = [
   { key: 's1', label: '1단계', code: '4분음표',    cell: 'C01', item: 'pear',       size: 1.00, basket: 'red' },
   { key: 's2', label: '2단계', code: '8분음표',    cell: 'C02', item: 'strawberry', size: 0.88, basket: 'blue' },
@@ -697,13 +688,12 @@ var ITEMS = {
 var RANDOM_ITEM_KEYS = ['pear', 'strawberry', 'banana', 'pineapple', 'galbi', 'clam', 'coconut', 'mango', 'cucumber'];
 var BASKET_CYCLE = ['red', 'blue', 'orange', 'green'];
 
-/* 도전 (extra hard) — 8마디를 매번 새로 섞는다. 고유 리듬 22(C01~C22) 중 고난도 셀만:
-   점8분+16분(C05) · 16분+점8분(C06) · 8+16+16(C07) · 16+16+8(C08) · 16-8-16 싱커페이션(C09) ·
-   16분 쉼표 이동(C10/C11/C12/C13) · 쉼표8분+8분(C14) · 쉼표16+점8(C16) · 마지막 16분(C17) ·
-   셋잇단 1:2(C18) / 2:1(C19) · 셋잇단 쉼표(C20/C21/C22) — 17가지 고유 리듬 */
-var BONUS_IDS = ['C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'C11', 'C12', 'C13', 'C14', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21', 'C22'];
-/* 쉬움 (elementary-friendly) — 4분음표 · 한박쉼표 · 8분음표 쌍 · 깔끔한 셋잇단음표만 */
-var EASY_IDS = ['C01', 'C02', 'C03', 'C15'];
+/* 도전 (extra hard) — 8마디를 매번 새로 섞는다. 깔끔한 9가지(C01~C09) 중 고난도 셀만 (5가지):
+   점8분+16분(C05) · 16분+점8분(C06) · 8+16+16(C07) · 16+16+8(C08) · 16-8-16 싱커페이션(C09)
+   — 쉼표 없음 · 곡선 셋잇단 슬러 없음 */
+var BONUS_IDS = ['C05', 'C06', 'C07', 'C08', 'C09'];
+/* 쉬움 (elementary-friendly) — 시트의 깔끔한 기본 리듬만: 4분음표 · 8분음표 쌍 · 깔끔한 셋잇단음표 (쉼표 없음) */
+var EASY_IDS = ['C01', 'C02', 'C03'];
 var EASY_START_IDS = ['C01', 'C02', 'C03'];
 
 var GRADE_MSG = {
@@ -1289,7 +1279,7 @@ function genRandomBars(count, pool, rnd){
   }
   return out;
 }
-/* 쉬움: EASY_IDS만 사용, 마디 첫 박은 쉼표 없이 시작, 한 마디에 한박쉼표 최대 1개 */
+/* 쉬움: EASY_IDS만 사용, 마디 첫 박은 쉼표 없이 시작 (v8.3.2: 쉼표 없음) */
 function genEasyBars(count, rnd){
   var out = [], sigs = [], firsts = [];
   for (var i = 0; i < count; i++){
@@ -1313,7 +1303,7 @@ function genEasyBars(count, rnd){
   return out;
 }
 
-/* 도전: 고난도 고유 셀 풀(BONUS_IDS 17가지)에서 8마디를 매번 새로 섞는다.
+/* 도전: 고난도 고유 셀 풀(BONUS_IDS 5가지, C05~C09)에서 8마디를 매번 새로 섞는다.
    - 한 마디 안에서 바로 앞 박과 같은 셀이 연달아 나오지 않게
    - 바로 앞 마디(인접 마디)와 같은 마디 금지, 최근 2마디 안의 같은 마디 금지
    - 첫 마디는 직전 실행의 첫 마디(avoidFirst)와 다르게 */
