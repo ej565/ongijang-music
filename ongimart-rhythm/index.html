@@ -153,7 +153,7 @@ main{ flex:1; min-height:0; position:relative; }
 .cashier{ position:absolute; right:4%; bottom:2%; width:26%; z-index:2; }
 .cashier svg{ width:100%; height:auto; overflow:visible; }
 
-.belt{ position:absolute; left:22%; right:34%; top:60%; height:15%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
+.belt{ position:absolute; left:22%; right:34%; top:60%; height:15%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; box-shadow: 0 6px 0 rgba(30,27,24,.10); }
 .belt-seam{ position:absolute; inset:0; border-radius:6px; overflow:hidden; background-image: repeating-linear-gradient(102deg, #B4AB9A 0 7px, transparent 7px 30px); background-size: 74px 100%; animation: beltMove var(--stripe-dur, 520ms) linear infinite; }
 @keyframes beltMove{ from{ background-position-x:0; } to{ background-position-x:74px; } }
 .belt-rollers{ position:absolute; left:4px; right:4px; bottom:-9px; height:14px; display:flex; justify-content:space-between; align-items:center; }
@@ -182,7 +182,7 @@ main{ flex:1; min-height:0; position:relative; }
 .laser.on{ animation: laserFire .42s ease-out; }
 @keyframes laserFire{ 0%{ transform:scaleX(0); opacity:0; } 22%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
 
-.counter{ position:absolute; left:22%; right:0; bottom:0; height:25%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
+.counter{ position:absolute; left:22%; right:0; bottom:0; height:25%; z-index:5; background:linear-gradient(180deg,#F9DEB4 0%,#F2CE9C 18%,#E7BE84 72%,#DFAF70 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; box-shadow: inset 0 10px 0 rgba(255,255,255,.35), inset 0 -16px 22px rgba(30,27,24,.10); }
 .counter::after{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(90deg, rgba(30,27,24,.09) 0 2px, transparent 2px 32px), linear-gradient(180deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 9%, rgba(30,27,24,.06) 100%); }
 .bag{ position:absolute; left:66%; bottom:25%; width:7%; max-width:76px; z-index:6; pointer-events:none; }
 .bag svg{ width:100%; height:auto; overflow:visible; }
