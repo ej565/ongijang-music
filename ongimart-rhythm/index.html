@@ -17,15 +17,15 @@
   --bagger-w:clamp(150px,15.6vw,214px);
   --bag-w:clamp(60px,calc(var(--bagger-w) * 0.56),116px);
   --staff-w:min(82vw,1000px);
-  /* v8.3.5: 악보를 상단 HUD와 캐릭터 사이의 시선 중앙으로 내림 — 데스크톱은 (HUD 아래 ~48px + 남자 캐릭터 머리 top) 사이의 정중앙 (35vh − 140px) */
-  --staff-top:clamp(72px,calc(35vh - 140px),260px);
+  /* v8.3.6: --staff-top은 v8.3.4(1acbfce) 값 그대로 복원 — 악보 높이는 v8.3.4 그대로 두고 라벨 글씨만 아래로 내림 */
+  --staff-top:clamp(58px,8.4vh,76px);
   --mon-w:clamp(76px,9vw,110px);
   --cL:1.15; --cR:0.85;
   --veil1:33%; --veil2:37%; --veil3:41%; --veil4:44.5%;
 }
 @media (max-width:640px){
   :root{
-    --staff-w:94vw; --staff-top:clamp(84px,calc(35vh - 140px),240px);
+    --staff-w:94vw; --staff-top:clamp(68px,8.8vh,90px);
     --giver-w:clamp(84px,22vw,104px); --bagger-w:clamp(112px,29vw,134px);
     --mon-w:clamp(58px,16vw,72px);
     --cL:1.85; --cR:0.9;
@@ -568,7 +568,7 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.3.5', errors: [], ready: false,
+  version: '8.3.6', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0, best: 0, newRecord: false,
   bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
@@ -942,7 +942,7 @@ var bagX = 1146, placeX = 168, itemPx = 62, itemFoot = 506, targetX = 1146, targ
 var T_LAUNCH = 1.0; /* beats from launch to the bag hit */
 
 /* staff */
-var ST = { W: 0, s: 1, baseY: 103, labelY: 13, labelFs: 12.5, H: 123, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
+var ST = { W: 0, s: 1, baseY: 103, labelY: 21, labelFs: 12.5, H: 123, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
            notes: [], els: [], onIdx: -1, pairIdx: -1, labelMode: 'count', turnState: 'count' };
 
 /* items */
@@ -1635,13 +1635,17 @@ function renderStaff(beatsL, beatsR, labelMode){
      never touches a beam, dot, or the straight triplet bracket ┌─ 3 ─┐ + "3". */
   var lblFs = stacked ? 12.5 : +(12.5 * s).toFixed(1);
   var lblAscent = lblFs * 0.78, lblDescent = lblFs * 0.24;
-  var labelY = Math.round(3 + lblAscent);                  /* baseline: text top sits ~3px inside the SVG */
-  var labelInkTop = labelY - lblAscent;
-  var labelInkBottom = labelY + lblDescent;
   var topInk = 73 * s;                                     /* highest ink a row can reach: top of triplet "3" */
-  var baseY = Math.round(labelInkBottom + 14 + topInk);    /* 14px clear breathing room below the label */
+  /* v8.3.4 기준 헤더 밴드 — 악보(baseY·rowH·svgH) 높이는 이 값으로 v8.3.4와 똑같이 유지한다 */
+  var bandLabelY = Math.round(3 + lblAscent);              /* v8.3.4 baseline: text top sits ~3px inside the SVG */
+  var labelInkTop = bandLabelY - lblAscent;
+  var labelInkBottom = bandLabelY + lblDescent;
+  var baseY = Math.round(labelInkBottom + 14 + topInk);    /* v8.3.4와 동일한 baseY (14px 헤더 밴드) → 악보 높이 변화 없음 */
+  /* v8.3.6: 라벨 글씨만 아래로 — 잉크 아래 ~6px 여백을 두고 가장 높은 잉크(셋잇단 "3" 윗선 = baseY − topInk) 바로 위에 바짝 붙인다 */
+  var LBL_GAP = 6;
+  var labelY = Math.round((baseY - topInk - LBL_GAP - lblDescent) * 10) / 10;
   var staffBottom = baseY + 17 * s;                        /* bottom edge of the single staff line */
-  var rowH = stacked ? Math.round(staffBottom + 14 - labelInkTop) : 0;  /* row 2 label starts 14px below row 1 staff */
+  var rowH = stacked ? Math.round(staffBottom + 14 - labelInkTop) : 0;  /* v8.3.4 그대로: row 2 오프셋 */
   var svgH = stacked ? Math.round(rowH + staffBottom + 3) : Math.round(staffBottom + 3);
   var measureW = stacked ? (w - padL - padR) : (w - padL - padR) / 2;
   var usable = w - padL - padR;
