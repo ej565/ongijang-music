@@ -410,7 +410,7 @@ body.record .rec-watermark{ display:block; }
 
 /* ================= SMALL SCREENS ================= */
 @media (max-width: 640px){
-  .stage{ --cash-w: 27vw; --cust-w: 25vw; }
+  .stage{ --cash-w: 30vw; --cust-w: 28vw; }
   .mart-sign{ display:none; }
   .title-lockup{ top: clamp(66px, 10.4vh, 92px); }
   .game-title{ flex-direction:column; align-items:center; row-gap:0; font-size: clamp(44px, 12.6vw, 60px); }
@@ -430,9 +430,9 @@ body.record .rec-watermark{ display:block; }
   .ruler{ left: 4%; width: 92%;
     bottom: calc(var(--belt-b) + var(--belt-h) - 20px + var(--cash-w) * 0.984); }
   .ruler-in{ gap: 5px; padding-top: 12px; }
-  .rbc{ height: 50px; border-radius: 11px; padding: 6px 4px 4px; gap:3px; }
+  .rbc{ height: 50px; border-radius: 11px; padding: 5px 3px 3px; gap:2px; }
   .rbc .rb-num{ min-width: 22px; height: 22px; font-size: 13px; }
-  .rbc .sc{ font-size: clamp(11px, 3.2vw, 15px); border-width:2px; border-radius:7px; }
+  .rbc .sc{ font-size: clamp(11.5px, 3.4vw, 15px); border-width:2px; border-radius:7px; }
   .stage-banner{ top: 120px; }
   .countin{ top: 31%; }
   .result-card{ gap: 5px; }
@@ -1231,7 +1231,7 @@ body.record .rec-watermark{ display:block; }
     nozzleX = cashierWrap.offsetLeft + 447.9 * sc;
     nozzleY = cashierWrap.offsetTop + 387.6 * sc;
     beltTop = belt.offsetTop; beltH = belt.offsetHeight; beltCy = beltTop + beltH * 0.52;
-    itemPx = Math.max(40, Math.min(W * 0.06, 70));
+    itemPx = Math.max(44, Math.min(W * 0.06, 70));
     approach = Math.max(0.95, Math.min(1.65, scanX / 430));
     pxPerSec = scanX / approach;
     var dx = scanX - nozzleX, dy = beltCy - nozzleY;
@@ -1241,8 +1241,8 @@ body.record .rec-watermark{ display:block; }
     laser.style.top = nozzleY.toFixed(1) + 'px';
     laser.style.height = Math.max(20, dist).toFixed(1) + 'px';
     laser.style.setProperty('--ang', ang.toFixed(2) + 'deg');
-    judgeAnchor.style.left = (scanX - Math.min(64, W * 0.055)).toFixed(1) + 'px';
-    judgeAnchor.style.top = (beltTop + beltH * 0.24).toFixed(1) + 'px';
+    judgeAnchor.style.left = (scanX - (scanZone.offsetWidth / 2 + 36)).toFixed(1) + 'px';
+    judgeAnchor.style.top = (beltTop + beltH * 0.5).toFixed(1) + 'px';
     if (ruler.offsetWidth > 0){
       comboAnchor.style.left = (ruler.offsetLeft + ruler.offsetWidth / 2).toFixed(1) + 'px';
       comboAnchor.style.top = (ruler.offsetTop - Math.max(18, H * 0.036)).toFixed(1) + 'px';
