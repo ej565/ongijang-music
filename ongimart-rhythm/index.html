@@ -148,12 +148,12 @@ main{ flex:1; min-height:0; position:relative; }
 .mart-sign{ position:absolute; left:10px; top:9px; z-index:6; display:flex; align-items:center; gap:5px; font-family:var(--font-display); font-size: clamp(11px, 1.3vw, 15px); color:var(--ink); background:var(--paper); padding:1px 10px; border-radius:8px; border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); }
 .mart-sign .ms-dot{ width:7px; height:7px; border-radius:50%; background:var(--coral); border:1.5px solid var(--ink); }
 
-.cust{ position:absolute; left:0.5%; bottom:4%; width:21%; z-index:5; }
+.cust{ position:absolute; left:0.5%; bottom:4%; width:20%; z-index:5; }
 .cust svg{ width:100%; height:auto; overflow:visible; }
 .cashier{ position:absolute; right:4%; bottom:2%; width:26%; z-index:2; }
 .cashier svg{ width:100%; height:auto; overflow:visible; }
 
-.belt{ position:absolute; left:19%; right:34%; top:60%; height:15%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
+.belt{ position:absolute; left:22%; right:34%; top:60%; height:15%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
 .belt-seam{ position:absolute; inset:0; border-radius:6px; overflow:hidden; background-image: repeating-linear-gradient(102deg, #B4AB9A 0 7px, transparent 7px 30px); background-size: 74px 100%; animation: beltMove var(--stripe-dur, 520ms) linear infinite; }
 @keyframes beltMove{ from{ background-position-x:0; } to{ background-position-x:74px; } }
 .belt-rollers{ position:absolute; left:4px; right:4px; bottom:-9px; height:14px; display:flex; justify-content:space-between; align-items:center; }
@@ -182,7 +182,7 @@ main{ flex:1; min-height:0; position:relative; }
 .laser.on{ animation: laserFire .42s ease-out; }
 @keyframes laserFire{ 0%{ transform:scaleX(0); opacity:0; } 22%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
 
-.counter{ position:absolute; left:19%; right:0; bottom:0; height:25%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
+.counter{ position:absolute; left:22%; right:0; bottom:0; height:25%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
 .counter::after{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(90deg, rgba(30,27,24,.09) 0 2px, transparent 2px 32px), linear-gradient(180deg, rgba(255,255,255,.4) 0%, rgba(255,255,255,0) 9%, rgba(30,27,24,.06) 100%); }
 .bag{ position:absolute; left:66%; bottom:25%; width:7%; max-width:76px; z-index:6; pointer-events:none; }
 .bag svg{ width:100%; height:auto; overflow:visible; }
@@ -357,7 +357,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   .mart-sign{ font-size:11px; padding:0 8px; left:8px; top:7px; }
   .cust{ width:27%; }
   .cashier{ width:33%; right:2%; }
-  .belt{ left:21%; right:39%; top:60%; height:15%; }
+  .belt{ left:24%; right:39%; top:60%; height:15%; }
   .belt-item{ width:15%; min-width:40px; }
   .belt-item .bi-pill{ font-size:11px; padding:1px 7px; }
   .scan-zone{ left:47%; width:19%; top:37%; bottom:40%; }
@@ -366,7 +366,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   .laser{ left:46%; width:18%; top:50%; }
   .bag{ left:63%; width:10%; bottom:25%; }
   .monitor{ width:11.5%; right:0.6%; top:5%; }
-  .counter{ left:21%; height:25%; }
+  .counter{ left:24%; height:25%; }
   .beat-row{ min-height:24px; gap:6px; }
   .beat-dot{ width:20px; height:20px; font-size:10px; }
   .beat-note{ font-size:12px; }
@@ -805,8 +805,8 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     var apron = '<path d="M72 190 L 148 190 L 154 227 L 66 227 Z" fill="#57D2A4" ' + G + ' stroke-width="6"/>'
       + '<rect x="93" y="200" width="34" height="19" rx="5" fill="#FFF1D6" ' + G + ' stroke-width="4.5"/>'
       + '<path d="M79 196 L 141 196" stroke="#2E9C74" stroke-width="3.5" stroke-linecap="round"/>';
-    var armL = '<path d="M50 156 C 14 156, -18 136, -32 108" fill="none" ' + G + ' stroke-width="11"/>'
-      + '<circle cx="-36" cy="96" r="15" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
+    var armL = '<path d="M50 156 C 12 156, -24 132, -40 102" fill="none" ' + G + ' stroke-width="11"/>'
+      + '<circle cx="-44" cy="88" r="16" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
     var armR = '<path d="M166 152 C 188 160, 198 176, 198 194" fill="none" ' + G + ' stroke-width="11"/>'
       + '<circle cx="198" cy="200" r="14" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
     return '<svg viewBox="0 0 220 300" aria-hidden="true" focusable="false">'
@@ -1257,7 +1257,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   var beatDots, beatNoteEl, custWrap, cashierWrap;
   var scan = null;
   var COUNT_IN = 4, TRAVEL = 3, GAP = 2;
-  var ARR_X = 58, START_X = 19.5, END_X = 67;
+  var ARR_X = 58, START_X = 22.5, END_X = 67;
   var WIN_PERFECT = 155, WIN_GOOD = 420;
 
   function scanX(i, now){
