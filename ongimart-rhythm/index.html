@@ -179,7 +179,7 @@ main{ flex:1; min-height:0; position:relative; }
 .scanner.swing{ transform: rotate(11deg); }
 .scanner svg{ width:100%; height:auto; overflow:visible; }
 .laser{ position:absolute; z-index:6; left:51%; top:49%; width:14%; height:6px; border-radius:3px; background:linear-gradient(90deg, rgba(255,90,95,0) 0%, #FF5A5F 22%, #FF5A5F 78%, rgba(255,90,95,0) 100%); transform-origin:0 50%; transform:scaleX(0); opacity:0; pointer-events:none; box-shadow:0 0 12px rgba(255,90,95,.85); }
-.laser.on{ animation: laserFire .3s ease-out; }
+.laser.on{ animation: laserFire .42s ease-out; }
 @keyframes laserFire{ 0%{ transform:scaleX(0); opacity:0; } 22%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
 
 .counter{ position:absolute; left:19%; right:0; bottom:0; height:25%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
@@ -256,16 +256,16 @@ main{ flex:1; min-height:0; position:relative; }
 .float-plus{ position:fixed; z-index:81; pointer-events:none; display:flex; align-items:center; gap:3px; transform:translate(-50%,0); font-family:var(--font-display); font-size:26px; color:var(--ink); animation:floatUp .9s ease forwards; white-space:nowrap; }
 .float-plus .star-ic{ width:22px; height:22px; }
 @keyframes floatUp{ 0%{ opacity:0; transform:translate(-50%,6px) scale(.7); } 18%{ opacity:1; transform:translate(-50%,-4px) scale(1.08); } 100%{ opacity:0; transform:translate(-50%,-44px) scale(1); } }
-.pop-hit{ position:fixed; z-index:82; pointer-events:none; font-family:var(--font-display); font-size:34px; color:#fff; -webkit-text-stroke:8px var(--ink); paint-order:stroke fill; transform:translate(-50%,-50%) rotate(-8deg); animation:popHit .5s ease forwards; white-space:nowrap; }
-@keyframes popHit{ 0%{ opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(-14deg); } 30%{ opacity:1; transform:translate(-50%,-50%) scale(1.15) rotate(-6deg); } 100%{ opacity:0; transform:translate(-50%,-76%) scale(1) rotate(-4deg); } }
+.pop-hit{ position:fixed; z-index:82; pointer-events:none; font-family:var(--font-display); font-size:38px; color:#fff; -webkit-text-stroke:9px var(--ink); paint-order:stroke fill; transform:translate(-50%,-50%) rotate(-8deg); animation:popHit .85s ease forwards; white-space:nowrap; }
+@keyframes popHit{ 0%{ opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(-14deg); } 22%{ opacity:1; transform:translate(-50%,-50%) scale(1.18) rotate(-6deg); } 62%{ opacity:1; transform:translate(-50%,-62%) scale(1) rotate(-5deg); } 100%{ opacity:0; transform:translate(-50%,-88%) scale(1) rotate(-4deg); } }
 
 /* ---------- RECEIPT ---------- */
 #screen-receipt{ align-items:center; justify-content:center; }
-.receipt-wrap{ width:min(980px, 100%); display:grid; grid-template-columns:270px auto; grid-template-areas:"head card" "actions card"; align-items:center; justify-content:center; column-gap: clamp(18px, 3.4vw, 48px); row-gap:12px; padding: 4px 18px; }
+.receipt-wrap{ width:min(1000px, 100%); display:grid; grid-template-columns:300px auto; grid-template-areas:"head card" "actions card"; align-items:center; justify-content:center; column-gap: clamp(20px, 3.6vw, 52px); row-gap:14px; padding: 4px 18px; }
 .receipt-head{ grid-area:head; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; }
 .receipt-chars{ display:flex; align-items:flex-end; gap:0; }
-.receipt-chars .rc-cashier{ width: clamp(96px, 19vh, 136px); }
-.receipt-chars .rc-cust{ width: clamp(72px, 14vh, 104px); margin-left:-8px; }
+.receipt-chars .rc-cashier{ width: clamp(112px, 22vh, 158px); }
+.receipt-chars .rc-cust{ width: clamp(84px, 16vh, 120px); margin-left:-8px; }
 .receipt-chars .dance{ animation: danceA 1.1s ease-in-out infinite; transform-origin:50% 90%; }
 .receipt-chars .dance2{ animation: danceB 1.1s ease-in-out infinite; transform-origin:50% 90%; }
 @keyframes danceA{ 0%,100%{ transform:rotate(-3deg) translateY(0); } 50%{ transform:rotate(3deg) translateY(-6px); } }
@@ -273,8 +273,9 @@ main{ flex:1; min-height:0; position:relative; }
 .receipt-headline h2{ margin:0; font-family:var(--font-display); font-weight:400; font-size: clamp(30px, 3.6vw, 44px); color:var(--ink); line-height:1.08; }
 .receipt-headline p{ margin-top:4px; font-size:14px; font-weight:800; color:var(--ink-soft); }
 .receipt-shell{ grid-area:card; justify-self:center; filter:drop-shadow(0 12px 0 rgba(30,27,24,.18)); }
-.receipt-card{ background:#fff; width:min(400px, 78vw); padding: clamp(12px, 2vh, 20px) clamp(14px, 1.9vw, 24px) clamp(10px, 1.8vh, 16px); display:flex; flex-direction:column; border:3px solid var(--ink); border-bottom:0; border-radius:6px 6px 0 0; }
-.rc-zig{ width:100%; height:14px; margin-top:-1px; }
+.receipt-card{ background:#fff; width:min(446px, 78vw); padding: clamp(12px, 2vh, 20px) clamp(14px, 1.9vw, 24px) clamp(10px, 1.8vh, 16px); display:flex; flex-direction:column; border:3px solid var(--ink); border-bottom:0; border-radius:6px 6px 0 0; }
+.rc-zig{ width:100%; height:16px; margin-top:-2px; overflow:visible; }
+.rc-zig path{ stroke:var(--ink); stroke-width:2.5; stroke-linejoin:round; }
 .rc-brand{ font-family:var(--font-display); font-weight:400; font-size: clamp(18px, 1.9vw, 23px); text-align:center; letter-spacing:.02em; }
 .rc-meta{ text-align:center; font-size:11.5px; font-weight:800; color:var(--muted); margin-top:2px; }
 .rc-rule{ border-top:2.5px dashed #C6B9A2; margin:8px 0 7px; }
@@ -1142,7 +1143,6 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     var n = NOTES[noteIdx];
     return '<span class="grocery">'
       + '<svg class="g-svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GROCERY_SVG[n.id] + '</svg>'
-      + '<span class="g-tag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>'
       + '</span>';
   }
   function notePillHTML(noteIdx, extra){
@@ -1366,7 +1366,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
         el.classList.add('missed');
         setCustMood('oops');
         setCashierMood('idle');
-        setSpeech('앗, 놓쳤어요! 다음 물건을 기다려요', 'bad');
+        setSpeech('앗, 놓쳤어요!', 'bad');
         schedule(function(){ if (scan && state.screen === 'play') setCustMood('idle'); }, 900);
       }
       if (now < scan.arrivals[i] - tr){ if (!el.hidden) el.hidden = true; continue; }
@@ -1379,18 +1379,22 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     setProgress(firstOpen >= 0 ? firstOpen + 1 : scan.seq.length, scan.seq.length);
 
     // beat dots + fallback ticks
-    if (now >= scan.t0){
-      var bi = Math.floor((now - scan.t0) / beat);
-      if (bi - scan.lastBeat > 4) scan.lastBeat = bi - 1;
-      while (scan.lastBeat < bi){
-        scan.lastBeat++;
-        if (!scan.useAc) playTick(accentBeat(scan.lastBeat));
+      if (now >= scan.t0){
+        var bi = Math.floor((now - scan.t0) / beat);
+        if (bi - scan.lastBeat > 4) scan.lastBeat = bi - 1;
+        while (scan.lastBeat < bi){
+          scan.lastBeat++;
+          if (!scan.useAc) playTick(accentBeat(scan.lastBeat));
+        }
+        var phase = bi < COUNT_IN ? bi : (bi - COUNT_IN) % 4;
+        $all('.beat-dot', beatDots).forEach(function(d, k){
+          d.classList.toggle('on', k === phase);
+        });
+        if (beatNoteEl){
+          var bt = bi < COUNT_IN ? '준비!' : '박자에 맞춰 띡!';
+          if (beatNoteEl.textContent !== bt) beatNoteEl.textContent = bt;
+        }
       }
-      var phase = bi < COUNT_IN ? bi : (bi - COUNT_IN) % 4;
-      $all('.beat-dot', beatDots).forEach(function(d, k){
-        d.classList.toggle('on', k === phase);
-      });
-    }
     if (now >= scan.finishAt){ finishScan(); return; }
     scan.raf = requestAnimationFrame(scanFrame);
   }
@@ -1432,11 +1436,11 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     scanZone.classList.remove('boing'); void scanZone.offsetWidth; scanZone.classList.add('boing');
     bumpBag();
     scannerEl.classList.add('swing');
-    setTimeout(function(){ if (scannerEl) scannerEl.classList.remove('swing'); }, 170);
+    setTimeout(function(){ if (scannerEl) scannerEl.classList.remove('swing'); }, 220);
     laserEl.classList.remove('on'); void laserEl.offsetWidth; laserEl.classList.add('on');
     setCashierMood('happy');
     setCustMood('happy');
-    schedule(function(){ if (scan && state.screen === 'play'){ setCashierMood('idle'); setCustMood('idle'); } }, 620);
+    schedule(function(){ if (scan && state.screen === 'play'){ setCashierMood('idle'); setCustMood('idle'); } }, 1100);
     var mono = $('#monScreen'); if (mono) mono.setAttribute('fill', n.color);
     if (grade === 'perfect'){
       popText(rect, '딱!', '#FFD24A');
