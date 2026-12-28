@@ -93,6 +93,14 @@ body[data-screen="title"] .staffWrap,body[data-screen="result"] .staffWrap{opaci
 .staffWrap[data-turn="play"] .nt.on{color:var(--coral)}
 .staffWrap[data-turn="play"] .nt.on .halo{fill:var(--coral);opacity:.2}
 .staffWrap .tripNum{font-family:inherit;font-weight:800;font-style:italic;fill:#1B1B1F}
+.staffWrap .acc{stroke:#1B1B1F}
+.staffWrap .beatPie{transform-box:fill-box;transform-origin:50% 50%;transition:transform .12s cubic-bezier(.2,1.5,.4,1)}
+.staffWrap .beatPie .pieHit{fill:#1B1B1F;transition:fill .11s ease}
+.staffWrap .beatPie .pieBase{fill:#ECE7D8}
+.staffWrap .beatPie .pieDiv{stroke:#FFFDF6}
+.staffWrap .beatPie.on{transform:scale(1.16)}
+.staffWrap[data-turn="listen"] .beatPie.on .pieHit{fill:var(--slate)}
+.staffWrap[data-turn="play"] .beatPie.on .pieHit{fill:var(--coral)}
 .staffWrap .mlbl{font-family:inherit;font-weight:800;fill:#B3A594;letter-spacing:.04em;transition:fill .15s}
 .staffWrap[data-turn="listen"] .mlbl[data-m="L"]{fill:var(--slate)}
 .staffWrap[data-turn="play"] .mlbl[data-m="R"],.staffWrap[data-turn="play"] .mlbl[data-m="B"]{fill:var(--coral)}
@@ -171,10 +179,12 @@ body[data-screen="title"] .staffWrap,body[data-screen="result"] .staffWrap{opaci
 /* ---------- scan fx ---------- */
 .fxSvg{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;overflow:visible}
 .fxSvg .beamG{opacity:0}
-.fxSvg .beamG.on{animation:fxFade .2s ease-out forwards}
-.fxSvg .beamG.on .spark{animation:sparkPop .3s ease-out forwards}
+.fxSvg .beamG.on{animation:fxFade .1s ease-out forwards}
+.fxSvg .beamG.on .spark{animation:sparkPop .1s ease-out forwards}
+.fxSvg .beamG.on .burst{animation:burstPop .1s ease-out forwards}
 @keyframes fxFade{0%{opacity:0} 12%{opacity:1} 100%{opacity:0}}
 @keyframes sparkPop{0%{opacity:0;transform:scale(.35)} 25%{opacity:1;transform:scale(1.05)} 100%{opacity:0;transform:scale(1.55)}}
+@keyframes burstPop{0%{opacity:0;transform:scale(.45)} 30%{opacity:1;transform:scale(1)} 100%{opacity:0;transform:scale(1.9)}}
 
 /* ---------- watermark ---------- */
 .watermark{display:none;position:absolute;left:16px;bottom:14px;z-index:45;font-size:13px;font-weight:800;color:rgba(27,27,31,.55);letter-spacing:.01em;pointer-events:none}
@@ -253,6 +263,20 @@ body.rec .watermark{display:block}
   .resHead{gap:12px}
   .resStats{gap:16px 20px}
 }
+/* ---------- Reels safe zone (narrow portrait: keep bottom 20% + right 15% clear of critical UI) ---------- */
+@media (max-width:560px){
+  :root{ --safe-r:15vw; --safe-b:20vh; }
+  .topbar{left:3.5vw;right:calc(var(--safe-r) + 10px);top:12px}
+  .status{left:44vw}
+  .hint{left:44vw}
+  .title{justify-content:flex-start;padding-left:3.5vw}
+  .titleInner{width:81vw;margin-left:0}
+  .staffWrap{left:3.5vw;width:81vw;transform:none}
+  .result{justify-content:flex-start;padding-left:3.5vw}
+  .resInner{width:81vw}
+  .dots.bl,.dots.br{display:none}
+  .watermark{left:3.5vw;bottom:calc(var(--safe-b) + 10px)}
+}
 </style>
 </head>
 <body data-screen="title">
@@ -308,15 +332,20 @@ body.rec .watermark{display:block}
 
   <svg class="fxSvg" id="fxSvg" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FF9A85"/>
-        <stop offset="100%" stop-color="#FF5A40"/>
+      <linearGradient id="beamGradWarm" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFE066"/>
+        <stop offset="100%" stop-color="#7AE5C2"/>
+      </linearGradient>
+      <linearGradient id="beamGradMint" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7AE5C2"/>
+        <stop offset="100%" stop-color="#FFE066"/>
       </linearGradient>
     </defs>
     <g class="beamG" id="beamG">
-      <line id="beamGlow" x1="0" y1="0" x2="0" y2="0" stroke="#FF6A52" stroke-width="12" stroke-linecap="round" opacity=".28"/>
-      <line id="beamCore" x1="0" y1="0" x2="0" y2="0" stroke="url(#beamGrad)" stroke-width="4.5" stroke-linecap="round"/>
-      <circle class="spark" id="spark" cx="0" cy="0" r="13" fill="#FF7A63" opacity="0"/>
+      <line id="beamGlow" x1="0" y1="0" x2="0" y2="0" stroke="#7AE5C2" stroke-width="12" stroke-linecap="round" opacity=".34"/>
+      <line id="beamCore" x1="0" y1="0" x2="0" y2="0" stroke="url(#beamGradWarm)" stroke-width="4.5" stroke-linecap="round"/>
+      <circle class="burst" id="burst" cx="0" cy="0" r="14" fill="none" stroke="#FFE066" stroke-width="3.5" opacity="0"/>
+      <circle class="spark" id="spark" cx="0" cy="0" r="13" fill="#FFE066" opacity="0"/>
     </g>
   </svg>
 
@@ -399,7 +428,7 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: 'final-1.0', errors: [], ready: false,
+  version: 'final-2.0', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0,
   bpm: 96, mode: 'basic', single: null, counts: { perfect: 0, good: 0, miss: 0 },
@@ -408,10 +437,14 @@ var __om = window.__om = {
   chart: [], previews: [], stages: [], chartBeats: 0, totalBeats: 0,
   staffNotes: [], activeNote: -1, turn: 'count', playheadTurn: 'count',
   pxPerBeatStaff: 0, layout: null,
-  voiceCounts: { kick: 0, clap: 0, hat: 0, bass: 0, chord: 0, beep: 0, previewCue: 0, missTap: 0, fanfare: 0 },
+  voiceCounts: { kick: 0, clap: 0, hat: 0, bass: 0, chord: 0, beep: 0, previewCue: 0, missTap: 0, fanfare: 0, preCue: 0, unlock: 0 },
   audioParams: null, lastPreview: null, lastBeep: null, placeCount: 0, lastPlace: null,
   record: false, soundOn: true, basket: 'red', mood: {},
-  itemsOnBelt: [], time: 0, seed: null
+  itemsOnBelt: [], time: 0, seed: null,
+  measures: [], runMode: null, measureCount: 0, activePie: -1, pieCount: 0, pieSize: 0,
+  flashCount: 0, lastFlash: null, unlock: null, audioUnlocked: false,
+  isTouch: false, touchOffsetSec: 0, touchOffsetMs: 0,
+  preCueBeats: [], preCues: [], lastPreCue: null, preCueLog: [], preCueScheduled: 0, pieDraws: 0
 };
 function logError(msg){
   try { if (__om.errors.length < 12 && __om.errors.indexOf(String(msg)) < 0) __om.errors.push(String(msg)); } catch (_) {}
@@ -424,153 +457,311 @@ try {
 } catch (_) {}
 
 /* =========================================================
-   rhythm cell library (each cell = onsets inside one beat,
-   in 1/12-beat units) + stage catalog
+   rhythm constants + RHYTHM_CELLS_50 library + shuffle rules
    ========================================================= */
 var COUNT_BEATS = 4;
 var OUTRO_BEATS = 4;
 var BPM_CHOICES = [80, 96, 112];
 var SETTINGS_KEY = 'ongimart-rhythm-final';
+var TOUCH_OFFSET_SEC = 0.025; /* +25ms judgment-center shift on touch devices */
 
-var CELLS = {
-  q:       { code: '4beat',   steps: [0] },              // quarter note (4beat)
-  e8:      { code: '8beat',   steps: [0, 6] },           // two 8ths (8beat)
-  tri:     { code: 'Triplet', steps: [0, 4, 8] },        // triplet
-  s16:     { code: '16beat',  steps: [0, 3, 6, 9] },     // four 16ths (16beat)
-  e16:     { code: 'E16',     steps: [0, 6, 9] },        // 8th + 16th + 16th (E16)
-  e16r:    { code: 'E16R',    steps: [0, 3, 6] },        // 16th + 16th + 8th (E16R)
-  dot:     { code: 'DOT',     steps: [0, 9] },           // dotted 8th + 16th (DOT)
-  rdot:    { code: 'RDOT',    steps: [0, 3] },           // 16th + dotted 8th (RDOT)
-  sync:    { code: 'SYNC',    steps: [0, 3, 9] },        // 16-8-16 syncopation
-  r16_3:   { code: 'R16-3',   steps: [3, 6, 9] },        // 16th rest + three 16ths
-  r8_8:    { code: 'R8-8',    steps: [6] },              // 8th rest + 8th
-  r16_8:   { code: 'R16-8',   steps: [3, 6] },           // 16th rest + 16th + 8th
-  r8_16:   { code: 'R8-16',   steps: [6, 9] },           // 8th rest + two 16ths
-  r16_dot: { code: 'R16-DOT', steps: [3, 9] },           // 16th rest + 8th + 16th
-  e_r8:    { code: 'E-R8',    steps: [0], tailRest: 6 }, // 8th + 8th rest (flagged 8th)
-  rest:    { code: 'REST',    steps: [] }                // quarter rest (breath)
-};
-
-/* ---- 랜덤 rhythm pool: 42 curated 4-beat measure templates (easy / mid / groove) ---- */
-var MEASURE_BANK = [
-  /* easy: 4beat, 8beat, Triplet, 16beat and simple combinations */
-  { lvl: 'easy', cells: ['q', 'q', 'q', 'q'] },
-  { lvl: 'easy', cells: ['e8', 'e8', 'e8', 'e8'] },
-  { lvl: 'easy', cells: ['tri', 'tri', 'tri', 'tri'] },
-  { lvl: 'easy', cells: ['s16', 's16', 's16', 's16'] },
-  { lvl: 'easy', cells: ['q', 'q', 'e8', 'e8'] },
-  { lvl: 'easy', cells: ['e8', 'e8', 'q', 'q'] },
-  { lvl: 'easy', cells: ['q', 'e8', 'e8', 'q'] },
-  { lvl: 'easy', cells: ['e8', 'q', 'q', 'e8'] },
-  { lvl: 'easy', cells: ['q', 'q', 'q', 'rest'] },
-  { lvl: 'easy', cells: ['q', 'rest', 'q', 'q'] },
-  /* mid: dotted, E16, E16R, RDOT and gentle mixes */
-  { lvl: 'mid', cells: ['dot', 'dot', 'dot', 'dot'] },
-  { lvl: 'mid', cells: ['rdot', 'rdot', 'rdot', 'rdot'] },
-  { lvl: 'mid', cells: ['e16', 'e16', 'e16', 'e16'] },
-  { lvl: 'mid', cells: ['e16r', 'e16r', 'e16r', 'e16r'] },
-  { lvl: 'mid', cells: ['q', 'q', 'dot', 'dot'] },
-  { lvl: 'mid', cells: ['e8', 'e8', 'dot', 'dot'] },
-  { lvl: 'mid', cells: ['dot', 'dot', 'e8', 'e8'] },
-  { lvl: 'mid', cells: ['e16', 'e16', 'e8', 'e8'] },
-  { lvl: 'mid', cells: ['e16r', 'e16r', 'q', 'q'] },
-  { lvl: 'mid', cells: ['s16', 's16', 'e8', 'q'] },
-  { lvl: 'mid', cells: ['q', 'e16', 'e16', 'q'] },
-  { lvl: 'mid', cells: ['e8', 'q', 'e16', 'e16'] },
-  /* groove: syncopation, 16th/8th rests, 8th + rest */
-  { lvl: 'groove', cells: ['sync', 'sync', 'sync', 'sync'] },
-  { lvl: 'groove', cells: ['r16_3', 'r16_3', 'r16_3', 'r16_3'] },
-  { lvl: 'groove', cells: ['r8_8', 'r8_8', 'r8_8', 'r8_8'] },
-  { lvl: 'groove', cells: ['r16_8', 'r16_8', 'r16_8', 'r16_8'] },
-  { lvl: 'groove', cells: ['e8', 'e8', 'e16', 'e16'] },
-  { lvl: 'groove', cells: ['dot', 'dot', 'r8_16', 'r8_16'] },
-  { lvl: 'groove', cells: ['e16', 'e16r', 'sync', 'dot'] },
-  { lvl: 'groove', cells: ['q', 'sync', 'q', 'sync'] },
-  { lvl: 'groove', cells: ['e8', 'r8_16', 'e8', 'r8_16'] },
-  { lvl: 'groove', cells: ['r8_8', 'e8', 'r8_8', 'e8'] },
-  { lvl: 'groove', cells: ['e_r8', 'e_r8', 'e_r8', 'e_r8'] },
-  { lvl: 'groove', cells: ['e_r8', 'e8', 'e_r8', 'e8'] },
-  { lvl: 'groove', cells: ['r16_dot', 'r16_dot', 'e16', 'e16'] },
-  { lvl: 'groove', cells: ['tri', 'e8', 'tri', 'e8'] },
-  { lvl: 'groove', cells: ['tri', 'tri', 'e8', 'e8'] },
-  { lvl: 'groove', cells: ['s16', 'e16', 's16', 'sync'] },
-  { lvl: 'groove', cells: ['e16', 'r16_dot', 'sync', 'r8_16'] },
-  { lvl: 'groove', cells: ['q', 'e8', 'e16', 'e16'] },
-  { lvl: 'groove', cells: ['e_r8', 'e16', 'e16', 'q'] },
-  { lvl: 'groove', cells: ['r16_3', 'sync', 'e16r', 'dot'] }
+/* =========================================================
+   RHYTHM_CELLS_50 — 50 one-beat rhythm cells (C01-C50)
+   4/4, one cell = 1 beat. All onsets are in beat fractions [0..1).
+   - group: basic (C01-C18) | applied (C19-C50)
+   - subdiv: smallest grid per beat (1 quarter, 2 eighth, 3 triplet, 4 sixteenth)
+   - slices: exact pie-badge division [{t0,t1,rest}] (active vs rest)
+   - onsets: hit positions, accents: indices into onsets, rests: rest spans
+   - notation: engraved parts [{t,d,k,v}] (v: q, 8, 16, 8., 8t, qt / qr, 8r, 16r, 8tr)
+   ========================================================= */
+const RHYTHM_CELLS_50 = [
+  { id: 'C01', group: 'basic', label: '8분×2', subdiv: 2,
+    onsets: [0, 0.5], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'note', v: '8' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C02', group: 'basic', label: '16분×4', subdiv: 4,
+    onsets: [0, 0.25, 0.5, 0.75], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C03', group: 'basic', label: '8분+16분×2', subdiv: 4,
+    onsets: [0, 0.5, 0.75], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'note', v: '8' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C04', group: 'basic', label: '16분×2+8분', subdiv: 4,
+    onsets: [0, 0.25, 0.5], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C05', group: 'basic', label: '16분쉼표+16분×3', subdiv: 4,
+    onsets: [0.25, 0.5, 0.75], accents: [], rests: [{ t0: 0, t1: 0.25 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C06', group: 'basic', label: '점8분+16분', subdiv: 4,
+    onsets: [0, 0.75], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.75, k: 'note', v: '8.' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C07', group: 'basic', label: '16분+점8분', subdiv: 4,
+    onsets: [0, 0.25], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.75, k: 'note', v: '8.' }] },
+  { id: 'C08', group: 'basic', label: '16분쉼표+8분+16분', subdiv: 4,
+    onsets: [0.25, 0.75], accents: [], rests: [{ t0: 0, t1: 0.25 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.5, k: 'note', v: '8' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C09', group: 'basic', label: '8분쉼표+8분', subdiv: 2,
+    onsets: [0.5], accents: [], rests: [{ t0: 0, t1: 0.5 }],
+    slices: [{ t0: 0, t1: 0.5, rest: true }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'rest', v: '8r' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C10', group: 'basic', label: '4분', subdiv: 1,
+    onsets: [0], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 1, k: 'note', v: 'q' }] },
+  { id: 'C11', group: 'basic', label: '4분쉼표', subdiv: 1,
+    onsets: [], accents: [], rests: [{ t0: 0, t1: 1 }],
+    slices: [{ t0: 0, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 1, k: 'rest', v: 'qr' }] },
+  { id: 'C12', group: 'basic', label: '16분+8분+16분', subdiv: 4,
+    onsets: [0, 0.25, 0.75], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.5, k: 'note', v: '8' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C13', group: 'basic', label: '16분쉼표+16분+8분', subdiv: 4,
+    onsets: [0.25, 0.5], accents: [], rests: [{ t0: 0, t1: 0.25 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C14', group: 'basic', label: '16분×3+16분쉼표', subdiv: 4,
+    onsets: [0, 0.25, 0.5], accents: [], rests: [{ t0: 0.75, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'rest', v: '16r' }] },
+  { id: 'C15', group: 'basic', label: '8분+16분쉼표+16분', subdiv: 4,
+    onsets: [0, 0.75], accents: [], rests: [{ t0: 0.5, t1: 0.75 }],
+    slices: [{ t0: 0, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: true }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'note', v: '8' }, { t: 0.5, d: 0.25, k: 'rest', v: '16r' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C16', group: 'basic', label: '16분+16분쉼표+8분', subdiv: 4,
+    onsets: [0, 0.5], accents: [], rests: [{ t0: 0.25, t1: 0.5 }],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: true }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'rest', v: '16r' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C17', group: 'basic', label: '8분쉼표+16분×2', subdiv: 4,
+    onsets: [0.5, 0.75], accents: [], rests: [{ t0: 0, t1: 0.5 }],
+    slices: [{ t0: 0, t1: 0.5, rest: true }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'rest', v: '8r' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C18', group: 'basic', label: '16분×2+8분쉼표', subdiv: 4,
+    onsets: [0, 0.25], accents: [], rests: [{ t0: 0.5, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.5, k: 'rest', v: '8r' }] },
+  { id: 'C19', group: 'applied', label: '셋잇단', subdiv: 3,
+    onsets: [0, 0.3333, 0.6667], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C20', group: 'applied', label: '셋잇단 쉼표+2', subdiv: 3,
+    onsets: [0.3333, 0.6667], accents: [], rests: [{ t0: 0, t1: 0.3333 }],
+    slices: [{ t0: 0, t1: 0.3333, rest: true }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'rest', v: '8tr' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C21', group: 'applied', label: '셋잇단 1+쉼표+1', subdiv: 3,
+    onsets: [0, 0.6667], accents: [], rests: [{ t0: 0.3333, t1: 0.6667 }],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: true }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'rest', v: '8tr' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C22', group: 'applied', label: '셋잇단 2+쉼표', subdiv: 3,
+    onsets: [0, 0.3333], accents: [], rests: [{ t0: 0.6667, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'rest', v: '8tr' }] },
+  { id: 'C23', group: 'applied', label: '셋잇단 쉼표+1+쉼표', subdiv: 3,
+    onsets: [0.3333], accents: [], rests: [{ t0: 0, t1: 0.3333 }, { t0: 0.6667, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.3333, rest: true }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.3333, k: 'rest', v: '8tr' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'rest', v: '8tr' }] },
+  { id: 'C24', group: 'applied', label: '셋잇단 쉼표×2+1', subdiv: 3,
+    onsets: [0.6667], accents: [], rests: [{ t0: 0, t1: 0.3333 }, { t0: 0.3333, t1: 0.6667 }],
+    slices: [{ t0: 0, t1: 0.3333, rest: true }, { t0: 0.3333, t1: 0.6667, rest: true }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'rest', v: '8tr' }, { t: 0.3333, d: 0.3334, k: 'rest', v: '8tr' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C25', group: 'applied', label: '셋잇단 1+쉼표×2', subdiv: 3,
+    onsets: [0], accents: [], rests: [{ t0: 0.3333, t1: 0.6667 }, { t0: 0.6667, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: true }, { t0: 0.6667, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'rest', v: '8tr' }, { t: 0.6667, d: 0.3333, k: 'rest', v: '8tr' }] },
+  { id: 'C26', group: 'applied', label: '셋잇단 강세1', subdiv: 3,
+    onsets: [0, 0.3333, 0.6667], accents: [0], rests: [],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C27', group: 'applied', label: '셋잇단 강세2', subdiv: 3,
+    onsets: [0, 0.3333, 0.6667], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C28', group: 'applied', label: '셋잇단 강세3', subdiv: 3,
+    onsets: [0, 0.3333, 0.6667], accents: [2], rests: [],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.3334, k: 'note', v: '8t' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C29', group: 'applied', label: '셋잇단 2/3+1/3', subdiv: 3,
+    onsets: [0, 0.6667], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.6667, rest: false }, { t0: 0.6667, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.6667, k: 'note', v: 'qt' }, { t: 0.6667, d: 0.3333, k: 'note', v: '8t' }] },
+  { id: 'C30', group: 'applied', label: '셋잇단 1/3+2/3', subdiv: 3,
+    onsets: [0, 0.3333], accents: [], rests: [],
+    slices: [{ t0: 0, t1: 0.3333, rest: false }, { t0: 0.3333, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.3333, k: 'note', v: '8t' }, { t: 0.3333, d: 0.6667, k: 'note', v: 'qt' }] },
+  { id: 'C31', group: 'applied', label: '16분 하나 s2', subdiv: 4,
+    onsets: [0.25], accents: [], rests: [{ t0: 0, t1: 0.25 }, { t0: 0.5, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.5, k: 'rest', v: '8r' }] },
+  { id: 'C32', group: 'applied', label: '16분 하나 s3', subdiv: 4,
+    onsets: [0.5], accents: [], rests: [{ t0: 0, t1: 0.5 }, { t0: 0.75, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.5, rest: true }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.5, k: 'rest', v: '8r' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'rest', v: '16r' }] },
+  { id: 'C33', group: 'applied', label: '16분 하나 s4', subdiv: 4,
+    onsets: [0.75], accents: [], rests: [{ t0: 0, t1: 0.5 }, { t0: 0.5, t1: 0.75 }],
+    slices: [{ t0: 0, t1: 0.5, rest: true }, { t0: 0.5, t1: 0.75, rest: true }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'rest', v: '8r' }, { t: 0.5, d: 0.25, k: 'rest', v: '16r' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C34', group: 'applied', label: '16분+쉼표+16분+쉼표', subdiv: 4,
+    onsets: [0, 0.5], accents: [], rests: [{ t0: 0.25, t1: 0.5 }, { t0: 0.75, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: true }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'rest', v: '16r' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'rest', v: '16r' }] },
+  { id: 'C35', group: 'applied', label: '16분+8분쉼표+16분', subdiv: 4,
+    onsets: [0, 0.75], accents: [], rests: [{ t0: 0.25, t1: 0.75 }],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.75, rest: true }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.5, k: 'rest', v: '8r' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C36', group: 'applied', label: '쉼표16+16분+쉼표16+16분', subdiv: 4,
+    onsets: [0.25, 0.75], accents: [], rests: [{ t0: 0, t1: 0.25 }, { t0: 0.5, t1: 0.75 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: true }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'rest', v: '16r' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C37', group: 'applied', label: '쉼표16+16분+16분+쉼표16', subdiv: 4,
+    onsets: [0.25, 0.5], accents: [], rests: [{ t0: 0, t1: 0.25 }, { t0: 0.75, t1: 1 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: true }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'rest', v: '16r' }] },
+  { id: 'C38', group: 'applied', label: 'C01 뒷박 강세', subdiv: 2,
+    onsets: [0, 0.5], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'note', v: '8' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C39', group: 'applied', label: 'C02 둘째16 강세', subdiv: 4,
+    onsets: [0, 0.25, 0.5, 0.75], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C40', group: 'applied', label: 'C02 뒷반 강세', subdiv: 4,
+    onsets: [0, 0.25, 0.5, 0.75], accents: [2], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C41', group: 'applied', label: 'C02 끝16 강세', subdiv: 4,
+    onsets: [0, 0.25, 0.5, 0.75], accents: [3], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C42', group: 'applied', label: 'C03 뒷박 강세', subdiv: 4,
+    onsets: [0, 0.5, 0.75], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'note', v: '8' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C43', group: 'applied', label: 'C03 끝16 강세', subdiv: 4,
+    onsets: [0, 0.5, 0.75], accents: [2], rests: [],
+    slices: [{ t0: 0, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.5, k: 'note', v: '8' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C44', group: 'applied', label: 'C04 둘째16 강세', subdiv: 4,
+    onsets: [0, 0.25, 0.5], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C45', group: 'applied', label: 'C04 뒷박 강세', subdiv: 4,
+    onsets: [0, 0.25, 0.5], accents: [2], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.5, k: 'note', v: '8' }] },
+  { id: 'C46', group: 'applied', label: 'C05 끝16 강세', subdiv: 4,
+    onsets: [0.25, 0.5, 0.75], accents: [2], rests: [{ t0: 0, t1: 0.25 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C47', group: 'applied', label: 'C06 끝16 강세', subdiv: 4,
+    onsets: [0, 0.75], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.75, k: 'note', v: '8.' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C48', group: 'applied', label: 'C07 둘째16 강세', subdiv: 4,
+    onsets: [0, 0.25], accents: [1], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.75, k: 'note', v: '8.' }] },
+  { id: 'C49', group: 'applied', label: 'C12 끝16 강세', subdiv: 4,
+    onsets: [0, 0.25, 0.75], accents: [2], rests: [],
+    slices: [{ t0: 0, t1: 0.25, rest: false }, { t0: 0.25, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'note', v: '16' }, { t: 0.25, d: 0.5, k: 'note', v: '8' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] },
+  { id: 'C50', group: 'applied', label: 'C05 진입 강세', subdiv: 4,
+    onsets: [0.25, 0.5, 0.75], accents: [0], rests: [{ t0: 0, t1: 0.25 }],
+    slices: [{ t0: 0, t1: 0.25, rest: true }, { t0: 0.25, t1: 0.5, rest: false }, { t0: 0.5, t1: 0.75, rest: false }, { t0: 0.75, t1: 1, rest: false }],
+    notation: [{ t: 0, d: 0.25, k: 'rest', v: '16r' }, { t: 0.25, d: 0.25, k: 'note', v: '16' }, { t: 0.5, d: 0.25, k: 'note', v: '16' }, { t: 0.75, d: 0.25, k: 'note', v: '16' }] }
 ];
 
-/* cute grocery silhouettes used purely as belt props in 랜덤 (10 kinds) */
+/* fast lookup by cell id (C01..C50) */
+var RHYTHM_CELL_BY_ID = {};
+for (var _ci = 0; _ci < RHYTHM_CELLS_50.length; _ci++) RHYTHM_CELL_BY_ID[RHYTHM_CELLS_50[_ci].id] = RHYTHM_CELLS_50[_ci];
+var REST_PIE_CELL = { id: 'REST', slices: [{ t0: 0, t1: 1, rest: true }] };
+
+/* cute grocery silhouettes used purely as belt props (10 kinds, internal keys only) */
 var RANDOM_ITEMS = ['pear', 'strawberry', 'banana', 'pineapple', 'galbi', 'clam', 'coconut', 'mango', 'cucumber', 'apple'];
 var RANDOM_ITEM_SIZE = { pear: 1.00, strawberry: 0.88, banana: 0.78, pineapple: 0.66, galbi: 0.80, clam: 0.70, coconut: 0.70, mango: 0.74, cucumber: 0.74, apple: 0.88 };
 var RANDOM_BASKETS = ['red', 'blue', 'orange', 'green'];
-var DYN_BEATS_EASY = ['q', 'e8', 'e8', 'q', 's16', 'tri'];
-var DYN_BEATS_MID = ['e16', 'e16r', 'dot', 'rdot', 's16', 'e_r8'];
-var DYN_BEATS_GROOVE = ['sync', 'r16_3', 'r8_8', 'r16_8', 'r8_16', 'r16_dot', 'e_r8', 'dot', 'e16'];
 
 function shuffleArr(a, rnd){
   for (var q = a.length - 1; q > 0; q--){ var r = Math.floor(rnd() * (q + 1)); var tmp = a[q]; a[q] = a[r]; a[r] = tmp; }
   return a;
 }
 function pickOne(arr, rnd){ return arr[Math.floor(rnd() * arr.length)]; }
-function composeMeasure(rnd){
-  var m = [pickOne(DYN_BEATS_EASY, rnd), pickOne(DYN_BEATS_EASY, rnd), pickOne(DYN_BEATS_MID, rnd), pickOne(DYN_BEATS_GROOVE, rnd)];
-  if (m[0] === 'tri' && m[1] === 'tri') m[1] = 'q';
-  if (m[0] === m[1] && m[1] === m[2] && m[2] === m[3]) m[3] = 'q';
-  return m;
+function makeRng(seed){
+  var s = (seed >>> 0) || 1;
+  return function (){ s ^= (s << 13); s >>>= 0; s ^= (s >>> 17); s ^= (s << 5); s >>>= 0; return s / 4294967296; };
 }
-function arrangeMeasures(list, rnd){
-  for (var attempt = 0; attempt < 80; attempt++){
-    shuffleArr(list, rnd);
-    if (list[0].lvl !== 'easy') continue;
-    var ok = true, heavy = 0, prevSig = '';
-    for (var q = 0; q < list.length; q++){
-      var sig = list[q].cells.join(',');
-      if (sig === prevSig){ ok = false; break; }
-      if (list[q].lvl === 'groove' || list[q].lvl === 'dyn') heavy++; else heavy = 0;
-      if (heavy >= 3){ ok = false; break; }
-      prevSig = sig;
-    }
-    if (ok) return list;
+
+/* =========================================================
+   shuffle rules — every run = 10-12 measures (even count)
+   - no measure repeats any of the previous 3 measures
+   - no 3 consecutive measures share the same opening cell (m[0].id)
+   pools: 기본 = C01-C18 | 응용 = C19-C50 | 전체 = C01-C50 | 랜덤 = C01-C50 (4 distinct cells per measure)
+   ========================================================= */
+var SHUFFLE_RULES = { minMeasures: 10, maxMeasures: 12, noRepeatWindow: 3, maxSameOpeningInRow: 2 };
+function modePool(mode){
+  if (mode === 'basic') return RHYTHM_CELLS_50.filter(function (c){ return c.group === 'basic'; });
+  if (mode === 'applied') return RHYTHM_CELLS_50.filter(function (c){ return c.group === 'applied'; });
+  return RHYTHM_CELLS_50;
+}
+function measureSig(cells){ return cells.join('|'); }
+function violatesShuffle(cand, prevList){
+  var sig = measureSig(cand), n = prevList.length, k;
+  for (k = 1; k <= SHUFFLE_RULES.noRepeatWindow && k <= n; k++){
+    if (measureSig(prevList[n - k]) === sig) return true;
   }
-  return list;
+  if (n >= SHUFFLE_RULES.maxSameOpeningInRow && prevList[n - 1][0] === cand[0] && prevList[n - 2][0] === cand[0]) return true;
+  return false;
 }
-
-/* 13 single-cell practice rhythms (9 foods + 4 rhythm cells) */
-var PRACTICE = [
-  { word: '배',       code: '4beat',  item: 'pear',       size: 1.00, syll: ['배'],              beats: ['q', 'q', 'q', 'q'],             basket: 'red' },
-  { word: '딸기',     code: '8beat',  item: 'strawberry', size: 0.88, syll: ['딸', '기'],        beats: ['e8', 'e8', 'e8', 'e8'],         basket: 'blue' },
-  { word: '바나나',   code: 'Triplet',item: 'banana',     size: 0.78, syll: ['바', '나', '나'],  beats: ['tri', 'tri', 'tri', 'tri'],     basket: 'orange' },
-  { word: '파인애플', code: '16beat', item: 'pineapple',  size: 0.66, syll: ['파', '인', '애', '플'], beats: ['s16', 's16', 's16', 's16'], basket: 'green' },
-  { word: '갈비',     code: 'DOT',    item: 'galbi',      size: 0.80, syll: ['갈', '비'],        beats: ['dot', 'dot', 'dot', 'dot'],     basket: 'red' },
-  { word: '봉골레',   code: 'E16',    item: 'clam',       size: 0.70, syll: ['봉', '골', '레'],  beats: ['e16', 'e16', 'e16', 'e16'],     basket: 'blue' },
-  { word: '코코넛',   code: 'E16R',   item: 'coconut',    size: 0.70, syll: ['코', '코', '넛'],  beats: ['e16r', 'e16r', 'e16r', 'e16r'], basket: 'orange' },
-  { word: '망고',     code: 'DOT',    item: 'mango',      size: 0.74, syll: ['망', '고'],        beats: ['dot', 'dot', 'dot', 'dot'],     basket: 'green' },
-  { word: '오이',     code: 'RDOT',   item: 'cucumber',   size: 0.74, syll: ['오', '이'],        beats: ['rdot', 'rdot', 'rdot', 'rdot'], basket: 'red' },
-  { word: '싱커',     code: '16-8-16',item: 'ticket',     size: 0.72, syll: [],                  beats: ['sync', 'sync', 'sync', 'sync'], basket: 'blue' },
-  { word: '쉼표16×3', code: 'R16-3',  item: 'ticket',     size: 0.72, syll: [],                  beats: ['r16_3', 'r16_3', 'r16_3', 'r16_3'], basket: 'orange' },
-  { word: '쉼표+8분', code: 'R8-8',   item: 'ticket',     size: 0.72, syll: [],                  beats: ['r8_8', 'r8_8', 'r8_8', 'r8_8'], basket: 'red' },
-  { word: '쉼표+16·8',code: 'R16-8',  item: 'ticket',     size: 0.72, syll: [],                  beats: ['r16_8', 'r16_8', 'r16_8', 'r16_8'], basket: 'green' }
-];
-
-/* 응용 (마트 특선): 5 mixed 4-beat measures, cells mixed within each measure */
-var MIXED = [
-  { word: '봉골레', code: 'E16믹스',   item: 'clam',     size: 0.70, syll: ['봉', '골', '레'], beats: ['e16', 'e16', 'sync', 'e16'],     basket: 'blue' },
-  { word: '코코넛', code: 'E16R믹스',  item: 'coconut',  size: 0.70, syll: ['코', '코', '넛'],  beats: ['e16r', 'e16r', 'r16_3', 'e16r'], basket: 'orange' },
-  { word: '갈비',   code: 'DOT믹스',   item: 'galbi',    size: 0.80, syll: ['갈', '비'],        beats: ['dot', 'dot', 'r16_8', 'dot'],    basket: 'red' },
-  { word: '망고',   code: 'DOT믹스',   item: 'mango',    size: 0.74, syll: ['망', '고'],        beats: ['dot', 'dot', 'rest', 'dot'],     basket: 'green' },
-  { word: '오이',   code: 'RDOT믹스',  item: 'cucumber', size: 0.74, syll: ['오', '이'],        beats: ['rdot', 'rdot', 'r16_8', 'rdot'], basket: 'red' }
-];
-var APPLIED_BARS = [3, 3, 4, 3, 3];
-
-/* 전체 (course): 4 mixed fruit measures + the 5 mixed specials */
-var COURSE = [
-  { word: '배',       code: '4beat믹스',  item: 'pear',       size: 1.00, syll: ['배'],              beats: ['q', 'q', 'e8', 'sync'],        basket: 'red' },
-  { word: '딸기',     code: '8beat믹스',  item: 'strawberry', size: 0.88, syll: ['딸', '기'],        beats: ['r8_8', 'e8', 'r16_3', 'q'],    basket: 'blue' },
-  { word: '바나나',   code: 'Triplet믹스',item: 'banana',     size: 0.78, syll: ['바', '나', '나'],  beats: ['e8', 'tri', 'e8', 'tri'],      basket: 'orange' },
-  { word: '파인애플', code: '16beat믹스', item: 'pineapple',  size: 0.66, syll: ['파', '인', '애', '플'], beats: ['s16', 'e16', 's16', 'sync'], basket: 'green' }
-].concat(MIXED);
-var COURSE_BARS = [2, 2, 2, 2, 3, 3, 4, 3, 3];
+function sampleMeasure(pool, rnd, distinct){
+  var ids = pool.map(function (c){ return c.id; });
+  if (distinct){
+    var sh = shuffleArr(ids.slice(), rnd);
+    return [sh[0], sh[1], sh[2], sh[3]];
+  }
+  var cand = [], prev = null;
+  for (var b = 0; b < 4; b++){
+    var pick = null;
+    for (var tr = 0; tr < 24; tr++){
+      pick = ids[Math.floor(rnd() * ids.length)];
+      if (pick !== prev) break;
+    }
+    cand.push(pick); prev = pick;
+  }
+  return cand;
+}
+function makeMeasures(mode, seed){
+  mode = mode || cfg.mode || 'basic';
+  var rngSeed = seed != null ? (seed >>> 0) : ((((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1);
+  var rnd = makeRng(rngSeed);
+  var pool = modePool(mode);
+  var ids = pool.map(function (c){ return c.id; });
+  var N = rnd() < 0.5 ? 10 : 12;     /* 10-12 measures (even so continuous pairs stay clean) */
+  var out = [];
+  for (var mi = 0; mi < N; mi++){
+    var cells = null, attempt;
+    for (attempt = 0; attempt < 500 && !cells; attempt++){
+      var cand = sampleMeasure(pool, rnd, mode === 'random');
+      if (!violatesShuffle(cand, out)) cells = cand;
+    }
+    if (!cells){
+      /* deterministic fallback: rotate the pool until a legal measure appears */
+      for (var rot = 0; rot < ids.length * 4 && !cells; rot++){
+        var base = (mi * 4 + rot) % ids.length;
+        var cand2 = [ids[base], ids[(base + 1) % ids.length], ids[(base + 2) % ids.length], ids[(base + 3) % ids.length]];
+        if (!violatesShuffle(cand2, out)) cells = cand2;
+      }
+    }
+    if (!cells) cells = [ids[0], ids[1 % ids.length], ids[2 % ids.length], ids[3 % ids.length]];
+    out.push(cells);
+  }
+  return out;
+}
 
 var GRADE_MSG = {
   S: '완벽한 알바왕! 리듬을 정확히 알았어요!',
@@ -712,7 +903,7 @@ function itemSVG(key){
    ========================================================= */
 var stage = $('stage'), staffWrap = $('staffWrap'), staffSvg = $('staffSvg'), playhead = $('playhead');
 var hintEl = $('hint'), judgeEl = $('judge'), beltEl = $('belt'), cSeamEl = $('cSeam');
-var itemsLayer = $('items'), beamG = $('beamG'), beamGlow = $('beamGlow'), beamCore = $('beamCore'), sparkEl = $('spark');
+var itemsLayer = $('items'), beamG = $('beamG'), beamGlow = $('beamGlow'), beamCore = $('beamCore'), sparkEl = $('spark'), burstEl = $('burst');
 var screenTitle = $('screenTitle'), screenResult = $('screenResult');
 var stStage = $('stStage'), stCombo = $('stCombo');
 var btnHome = $('btnHome'), btnSound = $('btnSound'), btnRec = $('btnRec'), btnExitRec = $('btnExitRec');
@@ -728,7 +919,7 @@ var cfg = { mode: 'basic', single: null, bpm: 96, style: 'call', sound: true };
 var app = { screen: 'title', phase: 'idle', record: false };
 
 var spb = 60 / 96;
-var hits = [], previews = [], stages = [], chartBeats = 0, totalBeats = 0;
+var hits = [], previews = [], preCues = [], stages = [], chartBeats = 0, totalBeats = 0, preCueIdx = 0;
 var running = false, startAt = 0, schedBeat = 0, schedPrev = 0, idleShift = 0;
 
 /* layout */
@@ -769,18 +960,25 @@ function saveSettings(){
    ========================================================= */
 var ac = null, master = null, warmth = null, comp = null, noiseBuf = null;
 
+var HIT_BOOST_DB = 2.5;                                    /* player hit 띡! +2.5 dB vs guide/backing */
+var HIT_BOOST_LIN = Math.pow(10, HIT_BOOST_DB / 20);      /* 1.3335 */
 var AP = __om.audioParams = {
   masterGain: 0.86, warmthLowpassHz: 4200, warmthQ: 0.5,
+  hitBoostDb: HIT_BOOST_DB, hitBoostLinear: +HIT_BOOST_LIN.toFixed(4),
   kick:  { f0: 116, f1: 46, decay: 0.26, gain: 0.42, clickGain: 0.035, clickLpHz: 1300 },
   clap:  { bandHz: 1450, Q: 0.9, gain: 0.115, tail: 0.10, bodyF0: 540, bodyF1: 410, bodyGain: 0.055 },
   hat:   { onGain: 0.024, offGain: 0.040, hpHz: 7200, decay: 0.026 },
   bass:  { lpHz: 520, g0: 0.15, d0: 0.50, g1: 0.085, d1: 0.16, g2: 0.125, d2: 0.36, g3: 0.08, d3: 0.16, fifth: 1.5 },
   chord: { b1Gain: 0.036, b3Gain: 0.022, b1Decay: 0.62, b3Decay: 0.30, lpHz: 2300 },
-  previewCue: { freq: 523.25, gain: 0.20, attack: 0.006, decay: 0.15, lpHz: 2400,
+  /* guide cue: LPF opened 2400 -> 4000 Hz + gentle +2.5 dB high-shelf lift for clarity */
+  previewCue: { freq: 523.25, gain: 0.20, attack: 0.006, decay: 0.15, lpHz: 4000, hsHz: 1800, hsGainDb: 2.5,
                 partials: [[2, 0.030, 0.06], [3.93, 0.018, 0.035]], woodHz: 1500, woodGain: 0.05 },
-  scan:  { perfectFreq: 1174.66, goodFreq: 1046.5, gain: 0.20, attack: 0.008, decay: 0.07,
-           bodyRatio: 0.5, bodyGain: 0.115, bodyLpHz: 2400, partial: 1.5, partialGain: 0.028,
-           tockHz: 1900, tockGain: 0.05 },
+  /* subtle two-tock cue on the last two half-beats before 따라치기 */
+  preCue: { freq: 987.77, freq2: 880.0, gain: 0.085, decay: 0.045, lpHz: 3200, clickHz: 2100, clickGain: 0.024 },
+  /* player hit 띡! — base 0.20 x 1.3335 (+2.5 dB) */
+  scan:  { perfectFreq: 1174.66, goodFreq: 1046.5, gain: +(0.20 * HIT_BOOST_LIN).toFixed(4), attack: 0.008, decay: 0.07,
+           bodyRatio: 0.5, bodyGain: +(0.115 * HIT_BOOST_LIN).toFixed(4), bodyLpHz: 2400, partial: 1.5, partialGain: +(0.028 * HIT_BOOST_LIN).toFixed(4),
+           tockHz: 1900, tockGain: +(0.05 * HIT_BOOST_LIN).toFixed(4), baseGain: 0.20, baseBodyGain: 0.115, basePartialGain: 0.028, baseTockGain: 0.05 },
   missTap: { f0: 160, f1: 110, gain: 0.03, decay: 0.06 },
   fanfare: { notes: [523.25, 659.25, 783.99, 1046.5], gain: 0.055, decay: 0.55, step: 0.11 }
 };
@@ -909,7 +1107,10 @@ function previewCue(t){
   var P = AP.previewCue;
   var out = ac.createBiquadFilter();
   out.type = 'lowpass'; out.frequency.value = P.lpHz; out.Q.value = 0.5;
-  out.connect(master);
+  /* opened guide top: gentle high-shelf lift after the LPF for extra clarity */
+  var hs = ac.createBiquadFilter();
+  hs.type = 'highshelf'; hs.frequency.value = P.hsHz; hs.gain.value = P.hsGainDb;
+  out.connect(hs); hs.connect(master);
   var o = ac.createOscillator(), g = ac.createGain();
   o.type = 'sine'; o.frequency.setValueAtTime(P.freq, t);
   g.gain.setValueAtTime(0.0001, t);
@@ -1001,101 +1202,122 @@ function sfxFanfare(){
   __om.voiceCounts.fanfare++;
 }
 
+function preCueTock(t, second){
+  if (!ac) return;
+  var P = AP.preCue, f = second ? P.freq2 : P.freq;
+  var o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+  o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+  o.frequency.exponentialRampToValueAtTime(f * 0.80, t + 0.04);
+  lp.type = 'lowpass'; lp.frequency.value = P.lpHz;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(P.gain, t + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + P.decay);
+  o.connect(lp); lp.connect(g); g.connect(master);
+  o.start(t); o.stop(t + P.decay + 0.03);
+  var s = noiseSrc(), bp = ac.createBiquadFilter(), g2 = ac.createGain();
+  bp.type = 'bandpass'; bp.frequency.value = P.clickHz; bp.Q.value = 1.1;
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.exponentialRampToValueAtTime(P.clickGain, t + 0.0015);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.011);
+  s.connect(bp); bp.connect(g2); g2.connect(master);
+  s.start(t); s.stop(t + 0.02);
+  __om.voiceCounts.preCue++;
+  var rec = { which: second ? 2 : 1, beat: __om.preCueBeatRef, at: Date.now(), freq: f };
+  __om.lastPreCue = rec;
+  __om.preCueLog.push(rec);
+  if (__om.preCueLog.length > 24) __om.preCueLog.shift();
+  __om.preCueScheduled = preCueIdx;
+}
+
+/* iOS Safari audio unlock — call synchronously inside the user gesture (시작 button) */
+function iosAudioUnlockSync(){
+  var ctx = ensureAudio();
+  if (!ctx) return false;
+  try { var p = ctx.resume(); if (p && p.catch) p.catch(function () {}); } catch (_) {}
+  var ok = false;
+  try {
+    var buf = ctx.createBuffer(1, 1, ctx.sampleRate);
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    src.start(0);
+    ok = true;
+  } catch (e) { logError('unlock: ' + e); }
+  __om.voiceCounts.unlock++;
+  __om.unlock = { at: Date.now(), frames: 1, channels: 1, sampleRate: ctx.sampleRate, silentBufferPlayed: ok, ctxState: ctx.state };
+  __om.audioUnlocked = ok;
+  return ok;
+}
+
 /* =========================================================
-   chart
+   chart — 10-12 dynamically shuffled measures from the mode's cells
    ========================================================= */
-function resolvePlan(){
-  var list = [], i, k, t;
-  if (cfg.single !== null && PRACTICE[cfg.single]){
-    list.push({ def: PRACTICE[cfg.single], bars: 8 });
-    __om.seed = null;
-    return list;
-  }
-  __om.seed = null;
-  if (cfg.mode === 'applied'){
-    for (i = 0; i < MIXED.length; i++) list.push({ def: MIXED[i], bars: APPLIED_BARS[i] });
-  } else if (cfg.mode === 'course'){
-    for (i = 0; i < COURSE.length; i++) list.push({ def: COURSE[i], bars: COURSE_BARS[i] });
-  } else if (cfg.mode === 'random'){
-    var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
-    __om.seed = seed;
-    var s = seed;
-    function rnd(){ s ^= (s << 13); s >>>= 0; s ^= (s >>> 17); s ^= (s << 5); s >>>= 0; return s / 4294967296; }
-    var N = 10 + Math.floor(rnd() * 3);            /* 10..12 measures per random run */
-    var buckets = { easy: [], mid: [], groove: [] };
-    for (var bi = 0; bi < MEASURE_BANK.length; bi++) buckets[MEASURE_BANK[bi].lvl].push(MEASURE_BANK[bi]);
-    shuffleArr(buckets.easy, rnd); shuffleArr(buckets.mid, rnd); shuffleArr(buckets.groove, rnd);
-    var nEasy = 3 + Math.floor(rnd() * 2);         /* 3..4 easy */
-    var nGroove = 3 + Math.floor(rnd() * 2);       /* 3..4 groove */
-    var nMixed = N - nEasy - nGroove;              /* 2..6 mid */
-    var picked = [], pk = 0;
-    for (pk = 0; pk < nEasy; pk++) picked.push({ lvl: 'easy', cells: buckets.easy[pk].cells.slice() });
-    for (pk = 0; pk < nMixed; pk++) picked.push({ lvl: 'mid', cells: buckets.mid[pk].cells.slice() });
-    for (pk = 0; pk < nGroove; pk++) picked.push({ lvl: 'groove', cells: buckets.groove[pk].cells.slice() });
-    /* two extra dynamically composed measures (fresh every run) */
-    for (pk = 0; pk < 2 && picked.length > 4; pk++){ picked.pop(); picked.push({ lvl: 'dyn', cells: composeMeasure(rnd) }); }
-    arrangeMeasures(picked, rnd);
-    /* guard: never two identical measures in a row */
-    for (pk = 1; pk < picked.length; pk++){
-      if (picked[pk].cells.join(',') === picked[pk - 1].cells.join(',')){
-        for (var alt = 0; alt < buckets.mid.length; alt++){
-          var cand = buckets.mid[alt];
-          if (cand.cells.join(',') !== picked[pk - 1].cells.join(',')){ picked[pk] = { lvl: 'mid', cells: cand.cells.slice() }; break; }
-        }
-      }
-    }
-    var itemPool = shuffleArr(RANDOM_ITEMS.slice(), rnd);
-    var basketStart = Math.floor(rnd() * RANDOM_BASKETS.length);
-    __om.randomPlan = [];
-    for (pk = 0; pk < picked.length; pk++){
-      var ik = itemPool[pk % itemPool.length];
-      var bk = RANDOM_BASKETS[(basketStart + pk * 3) % RANDOM_BASKETS.length];
-      list.push({ def: { word: '랜덤', code: '무대' + (pk + 1), item: ik, size: RANDOM_ITEM_SIZE[ik], basket: bk, beats: picked[pk].cells.slice(), lvl: picked[pk].lvl }, bars: 1 });
-      __om.randomPlan.push({ lvl: picked[pk].lvl, beats: picked[pk].cells.slice(), item: ik, basket: bk });
-    }
-  } else {
-    for (i = 0; i < 4; i++) list.push({ def: PRACTICE[i], bars: 4 });
+function resolvePlan(modeOpt, seedOpt){
+  var mode = modeOpt || cfg.mode || 'basic';
+  var seed = seedOpt != null ? (seedOpt >>> 0) : ((((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1);
+  __om.seed = seed;
+  __om.runMode = mode;
+  var measures = makeMeasures(mode, seed);
+  __om.measures = measures.map(function (m){ return m.slice(); });
+  __om.measureCount = measures.length;
+  var itemRnd = makeRng((seed ^ 0x9e3779b9) >>> 0);
+  var itemPool = shuffleArr(RANDOM_ITEMS.slice(), itemRnd);
+  var basketStart = Math.floor(itemRnd() * RANDOM_BASKETS.length);
+  var list = [];
+  for (var pk = 0; pk < measures.length; pk++){
+    var ik = itemPool[pk % itemPool.length];
+    var bk = RANDOM_BASKETS[(basketStart + pk * 3) % RANDOM_BASKETS.length];
+    list.push({
+      def: { word: '무대', code: (pk + 1) + '번', item: ik, size: RANDOM_ITEM_SIZE[ik], basket: bk, beats: measures[pk].slice(), lvl: 'mix' },
+      bars: 1
+    });
   }
   return list;
 }
 
 function buildChart(){
-  hits = []; previews = []; stages = [];
+  hits = []; previews = []; preCues = []; stages = [];
   var plan = resolvePlan();
   var call = cfg.style === 'call';
   var beatCursor = 0, idx = 0;
   for (var si = 0; si < plan.length; si++){
     var def = plan[si].def, bars = plan[si].bars;
     var startBeat = beatCursor, perBar = 0, b0;
-    for (b0 = 0; b0 < 4; b0++) perBar += CELLS[def.beats[b0]].steps.length;
+    for (b0 = 0; b0 < 4; b0++){
+      var c0 = RHYTHM_CELL_BY_ID[def.beats[b0]];
+      perBar += c0 ? c0.onsets.length : 0;
+    }
     var st = { def: def, word: def.word, code: def.code, item: def.item, size: def.size, basket: def.basket,
                startBeat: startBeat, endBeat: startBeat, bars: bars, cycles: bars, perBar: perBar, total: perBar * bars,
-               perfect: 0, good: 0, miss: 0, u: 0, launchX: 0, sizePx: 0, qGap: 0 };
+               perfect: 0, good: 0, miss: 0, u: 0, launchX: 0, sizePx: 0, qGap: 0, cells: def.beats.slice() };
     for (var bar = 0; bar < bars; bar++){
-      var b, k, stp;
+      var b, k, ons;
       if (call){
         var lb = beatCursor;
         for (b = 0; b < 4; b++){
-          stp = CELLS[def.beats[b]].steps;
-          for (k = 0; k < stp.length; k++){
-            previews.push({ beat: lb + b + stp[k] / 12, stage: si, cell: def.beats[b], b: b, k: k, word: def.word });
+          ons = RHYTHM_CELL_BY_ID[def.beats[b]].onsets;
+          for (k = 0; k < ons.length; k++){
+            previews.push({ beat: lb + b + ons[k], stage: si, cell: def.beats[b], b: b, k: k, word: def.word });
           }
         }
         for (b = 0; b < 4; b++){
-          stp = CELLS[def.beats[b]].steps;
-          for (k = 0; k < stp.length; k++){
-            hits.push({ idx: idx, beat: lb + 4 + b + stp[k] / 12, stage: si, cell: def.beats[b], b: b, k: k,
+          ons = RHYTHM_CELL_BY_ID[def.beats[b]].onsets;
+          for (k = 0; k < ons.length; k++){
+            hits.push({ idx: idx, beat: lb + 4 + b + ons[k], stage: si, cell: def.beats[b], b: b, k: k,
                         word: def.word, judged: false, result: null, t: 0 });
             idx++;
           }
         }
+        /* 톡-톡 pre-play cue: last two half-beats right before 따라치기 begins */
+        preCues.push({ beat: lb + 3, stage: si, which: 1 });
+        preCues.push({ beat: lb + 3.5, stage: si, which: 2 });
         beatCursor += 8;
       } else {
         var pb0 = beatCursor;
         for (b = 0; b < 4; b++){
-          stp = CELLS[def.beats[b]].steps;
-          for (k = 0; k < stp.length; k++){
-            hits.push({ idx: idx, beat: pb0 + b + stp[k] / 12, stage: si, cell: def.beats[b], b: b, k: k,
+          ons = RHYTHM_CELL_BY_ID[def.beats[b]].onsets;
+          for (k = 0; k < ons.length; k++){
+            hits.push({ idx: idx, beat: pb0 + b + ons[k], stage: si, cell: def.beats[b], b: b, k: k,
                         word: def.word, judged: false, result: null, t: 0 });
             idx++;
           }
@@ -1110,7 +1332,9 @@ function buildChart(){
   totalBeats = COUNT_BEATS + chartBeats + OUTRO_BEATS;
   __om.chart = hits;
   __om.previews = previews;
-  __om.stages = stages.map(function (s, i){ return { word: s.word, code: s.code, item: s.item, bars: s.bars, startBeat: s.startBeat, endBeat: s.endBeat, total: s.total, index: i }; });
+  __om.preCueBeats = preCues.map(function (p){ return +p.beat.toFixed(3); });
+  __om.preCues = preCues.map(function (p){ return { beat: +p.beat.toFixed(3), which: p.which, stage: p.stage }; });
+  __om.stages = stages.map(function (s, i){ return { word: s.word, code: s.code, item: s.item, cells: s.cells.slice(), bars: s.bars, startBeat: s.startBeat, endBeat: s.endBeat, total: s.total, index: i }; });
   __om.chartBeats = chartBeats;
   __om.totalBeats = totalBeats;
   __om.style = cfg.style;
@@ -1141,8 +1365,9 @@ function stageAtBeat(beat){
 function minGapOf(def){
   var ons = [], b, k, i;
   for (b = 0; b < 4; b++){
-    var stp = CELLS[def.beats[b]].steps;
-    for (k = 0; k < stp.length; k++) ons.push(b + stp[k] / 12);
+    var cc = RHYTHM_CELL_BY_ID[def.beats[b]];
+    if (!cc) continue;
+    for (k = 0; k < cc.onsets.length; k++) ons.push(b + cc.onsets[k]);
   }
   if (ons.length < 2) return 1;
   var mg = 99;
@@ -1179,22 +1404,70 @@ function rest16Glyph(s){
        + '<path d="' + d + '" fill="none" stroke="#17191E" stroke-width="' + (2.5 * s).toFixed(2) + '" stroke-linecap="round"/>';
 }
 
+/* =========================================================
+   circular beat-slice badge — standalone drawBeatPie(cell, size)
+   dark ink #1B1B1F active slices, soft pale #ECE7D8 rest slices,
+   crisp cream hairlines separating 2 / 3 / 4 parts, dotted 3:1 / 1:3,
+   or a full / empty circle.
+   ========================================================= */
+function drawBeatPie(cell, size){
+  size = size || 20;
+  var r = size / 2, cx = r, cy = r;
+  var inner = r - Math.max(0.45, size * 0.03);
+  var sl = (cell && cell.slices) ? cell.slices : [{ t0: 0, t1: 1, rest: true }];
+  var out = '<g class="pieRoot" data-cell="' + ((cell && cell.id) || '') + '" data-parts="' + sl.length + '">';
+  out += '<circle class="pieBase" cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + inner.toFixed(2) + '" fill="#ECE7D8" stroke="#D8CDB5" stroke-width="' + (size * 0.05).toFixed(2) + '"/>';
+  var i, s;
+  for (i = 0; i < sl.length; i++){
+    s = sl[i];
+    if (s.rest) continue;
+    var f0 = clamp(s.t0, 0, 1), f1 = clamp(s.t1, 0, 1);
+    if (f1 <= f0) continue;
+    if (f1 - f0 >= 0.999){
+      out += '<circle class="pieHit" cx="' + cx.toFixed(2) + '" cy="' + cy.toFixed(2) + '" r="' + inner.toFixed(2) + '" fill="#1B1B1F"/>';
+    } else {
+      var a0 = (f0 * 360 - 90) * Math.PI / 180, a1 = (f1 * 360 - 90) * Math.PI / 180;
+      var x0 = cx + inner * Math.cos(a0), y0 = cy + inner * Math.sin(a0);
+      var x1 = cx + inner * Math.cos(a1), y1 = cy + inner * Math.sin(a1);
+      var large = (f1 - f0) > 0.5 ? 1 : 0;
+      out += '<path class="pieHit" d="M ' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ' L ' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A ' + inner.toFixed(2) + ' ' + inner.toFixed(2) + ' 0 ' + large + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' Z" fill="#1B1B1F"/>';
+    }
+  }
+  if (sl.length > 1){
+    var divW = Math.max(1.2, size * 0.085);
+    for (i = 0; i < sl.length; i++){
+      var ang = (sl[i].t0 * 360 - 90) * Math.PI / 180;
+      var dx = cx + inner * Math.cos(ang), dy = cy + inner * Math.sin(ang);
+      out += '<line class="pieDiv" x1="' + cx.toFixed(2) + '" y1="' + cy.toFixed(2) + '" x2="' + dx.toFixed(2) + '" y2="' + dy.toFixed(2) + '" stroke="#FFFDF6" stroke-width="' + divW.toFixed(2) + '" stroke-linecap="butt"/>';
+    }
+  }
+  out += '</g>';
+  __om.pieDraws++;
+  return out;
+}
+
+function cellIsBeamable(v){ return v === '8' || v === '16' || v === '8.' || v === '8t'; }
+
 function renderStaff(defL, defR, labelMode){
   var w = staffWrap.clientWidth;
   if (!w) return;
   var stacked = w < 520;                       /* narrow (phone portrait): one crisp full-width measure per row */
-  var s = stacked ? 0.78 : (w < 700 ? 0.86 : 1);
+  var s = stacked ? (w < 340 ? 0.72 : 0.78) : (w < 700 ? 0.86 : 1);
+  var pieSize = 20;                            /* 20px circular division badge (18-22px) under every beat */
+  var pieGap = 26 * s;
   var padL = Math.round(42 * s);
   var padR = stacked ? Math.round(14 * s) : Math.round(24 * s);
   var baseY = stacked ? Math.round(40 + 46 * s) : Math.round(22 + 74 * s);
-  var rowH = stacked ? Math.round(baseY + 16 * s) : 0;
-  var svgH = stacked ? (rowH * 2 + Math.round(4 * s)) : Math.round(baseY + 14 * s);
+  var bottomPad = pieGap + pieSize + 4;
+  var rowH = stacked ? Math.round(baseY + bottomPad + 8) : 0;
+  var svgH = stacked ? (rowH * 2 + Math.round(2 * s)) : Math.round(baseY + bottomPad);
   var measureW = stacked ? (w - padL - padR) : (w - padL - padR) / 2;
   var usable = w - padL - padR;
   ST.W = w; ST.s = s; ST.stacked = stacked; ST.baseY = baseY; ST.rowH = rowH;
   ST.H = svgH; ST.padL = padL; ST.padR = padR; ST.usable = usable; ST.halfW = measureW;
   ST.labelY = stacked ? 12 : Math.round(10 + 3 * s);
   ST.labelMode = labelMode;
+  ST.pieSize = pieSize; ST.pieGap = pieGap;
   staffSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + svgH);
   staffSvg.style.height = svgH + 'px';
   staffWrap.style.height = svgH + 'px';
@@ -1202,13 +1475,14 @@ function renderStaff(defL, defR, labelMode){
   __om.staffLabelMode = labelMode;
   __om.staffStacked = stacked;
   __om.pxPerBeatStaff = +((measureW - 12 * s) / 4).toFixed(3);
+  __om.pieSize = pieSize;
 
   var rx = 9.0 * s, ry = 6.7 * s, stemLen = 46 * s, beamT = 6.0 * s, stemDx = rx * 0.74;
   var beatW = (measureW - 12 * s) / 4;
   function rowOff(m){ return stacked ? m * rowH : 0; }
   function xOf(m, b){ return padL + (stacked ? 0 : m * measureW) + 6 * s + (b / 4) * (measureW - 12 * s); }
 
-  var out = [], beamOut = [], noteOut = [], notes = [];
+  var out = [], beamOut = [], noteOut = [], accOut = [], pieOut = [], notes = [];
   var lw = (2.2 * s).toFixed(2);
   var rows = stacked ? 2 : 1;
   for (var rr = 0; rr < rows; rr++){
@@ -1245,7 +1519,7 @@ function renderStaff(defL, defR, labelMode){
 
   var restQ = restQuarterD(s);
   function quarterRest(x, by){
-    return '<g transform="translate(' + x.toFixed(2) + ' ' + by.toFixed(1) + ')"><path d="' + restQ + '" fill="none" stroke="#17191E" stroke-width="' + (3 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
+    return '<g class="rgl" data-v="qr" transform="translate(' + x.toFixed(2) + ' ' + by.toFixed(1) + ')"><path d="' + restQ + '" fill="none" stroke="#17191E" stroke-width="' + (3 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
   }
 
   var defs = [defL, defR];
@@ -1254,91 +1528,148 @@ function renderStaff(defL, defR, labelMode){
     var by = rowOff(m) + baseY;
     var stemTop = by - stemLen;
     for (var b = 0; b < 4; b++){
-      if (!def){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
-      var cid = def.beats[b], cell = CELLS[cid] || CELLS.q, stp = cell.steps, n = stp.length;
-      if (n === 0){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
-      if (stp[0] > 0){
-        var rcx = xOf(m, b) + (stp[0] / 12) * 0.5 * beatW;
-        var glyph = (stp[0] <= 3) ? rest16Glyph(s) : rest8Glyph(s);
-        out.push('<g transform="translate(' + rcx.toFixed(2) + ' ' + by.toFixed(1) + ')">' + glyph + '</g>');
+      var cid = def ? def.beats[b] : null;
+      var cell = cid ? RHYTHM_CELL_BY_ID[cid] : null;
+      if (!def || !cell){
+        out.push(quarterRest(xOf(m, b + 0.5), by));
+        continue;
       }
-      var xs = [], durs = [], nidx = [], k;
-      var beatEnd = (cell.tailRest != null) ? cell.tailRest : 12;
-      for (k = 0; k < n; k++){
-        var sb = b + stp[k] / 12;
-        xs.push(xOf(m, sb));
-        durs.push(((k + 1 < n ? stp[k + 1] : beatEnd) - stp[k]) / 12);
-        nidx.push(notes.length);
-        notes.push({ m: m, beat: sb, x: xs[k], dur: durs[k], cell: cid, k: k });
+      var parts = cell.notation || [];
+      var xs = [], partNoteIdx = [];
+      var p, ni;
+      /* pre-compute beam groups (adjacent beamable notes without a rest between) */
+      var gStart = {}, gEnd = {};
+      p = 0;
+      while (p < parts.length){
+        if (parts[p].k === 'note' && cellIsBeamable(parts[p].v)){
+          var j = p;
+          while (j + 1 < parts.length && parts[j + 1].k === 'note' && cellIsBeamable(parts[j + 1].v)
+                 && Math.abs(parts[j + 1].t - (parts[j].t + parts[j].d)) < 0.002) j++;
+          if (j > p){ for (var qg = p; qg <= j; qg++){ gStart[qg] = p; gEnd[qg] = j; } }
+          p = j + 1;
+        } else p++;
       }
-      if (n >= 2){
-        var x0s = xs[0] + stemDx, xns = xs[n - 1] + stemDx;
-        beamOut.push('<rect x="' + (x0s - beamT / 2).toFixed(2) + '" y="' + (stemTop - beamT / 2).toFixed(2) + '" width="' + (xns - x0s + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-        var y2 = stemTop + 10.5 * s - beamT / 2;
-        var i2 = 0;
-        while (i2 < n){
-          if (durs[i2] <= 0.26){
-            var j2 = i2;
-            while (j2 + 1 < n && durs[j2 + 1] <= 0.26) j2++;
-            if (j2 > i2){
-              var xa = xs[i2] + stemDx, xb = xs[j2] + stemDx;
-              beamOut.push('<rect x="' + (xa - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (xb - xa + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-            } else {
-              var stx = xs[i2] + stemDx;
-              if (i2 + 1 < n){
-                var nx2 = xs[i2 + 1] + stemDx, w2 = (nx2 - stx) * 0.56;
-                beamOut.push('<rect x="' + (stx - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w2 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-              } else if (i2 > 0){
-                var pv2 = xs[i2 - 1] + stemDx, w3 = (stx - pv2) * 0.56;
-                beamOut.push('<rect x="' + (stx - w3 - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w3 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-              }
-            }
-            i2 = j2 + 1;
-          } else i2++;
+      var onsetOrd = 0;
+      for (p = 0; p < parts.length; p++){
+        var prt = parts[p];
+        if (prt.k === 'rest'){
+          var cxr = xOf(m, b + prt.t + prt.d / 2);
+          if (prt.v === 'qr') out.push(quarterRest(xOf(m, b + 0.5), by));
+          else if (prt.v === '8r') out.push('<g class="rgl" data-v="8r" transform="translate(' + cxr.toFixed(2) + ' ' + by.toFixed(1) + ')">' + rest8Glyph(s) + '</g>');
+          else if (prt.v === '16r') out.push('<g class="rgl" data-v="16r" transform="translate(' + cxr.toFixed(2) + ' ' + by.toFixed(1) + ')">' + rest16Glyph(s) + '</g>');
+          else if (prt.v === '8tr') out.push('<g class="rgl" data-v="8tr" transform="translate(' + cxr.toFixed(2) + ' ' + by.toFixed(1) + ')" opacity=".92">' + rest8Glyph(s * 0.9) + '</g>');
+          continue;
         }
-      }
-      if (n === 3 && Math.abs(durs[0] - 1 / 3) < 0.02 && Math.abs(durs[1] - 1 / 3) < 0.02 && Math.abs(durs[2] - 1 / 3) < 0.02){
-        var tx0 = xs[0] + stemDx, tx2 = xs[2] + stemDx, txm = (tx0 + tx2) / 2;
-        var ty = stemTop - 10 * s;
-        beamOut.push('<path d="M ' + tx0.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + txm.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + tx2.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
-        beamOut.push('<text class="tripNum" x="' + txm.toFixed(2) + '" y="' + (ty - 13 * s).toFixed(2) + '" text-anchor="middle" font-size="' + (16 * s).toFixed(1) + '">3</text>');
-      }
-      for (var k2 = 0; k2 < n; k2++){
-        var ni = nidx[k2];
-        var dotted = Math.abs(durs[k2] - 0.75) < 0.01;
-        var flagged = (n === 1 && durs[0] <= 0.51);
-        var html = '<g class="nt" data-i="' + ni + '" transform="translate(' + xs[k2].toFixed(2) + ' 0)"><g class="nk">'
+        var x = xOf(m, b + prt.t);
+        xs[p] = x;
+        ni = notes.length;
+        partNoteIdx[p] = ni;
+        notes.push({ m: m, b: b, beat: b + prt.t, x: x, dur: prt.d, cell: cid, k: p, v: prt.v, onsetIdx: onsetOrd });
+        var beamed = (gEnd[p] !== undefined);
+        var html = '<g class="nt" data-i="' + ni + '" data-v="' + prt.v + '" transform="translate(' + x.toFixed(2) + ' 0)"><g class="nk">'
           + '<circle class="halo" cx="0" cy="' + by.toFixed(1) + '" r="' + (15 * s).toFixed(1) + '"/>'
           + '<ellipse class="nh" cx="0" cy="' + by.toFixed(1) + '" rx="' + rx.toFixed(2) + '" ry="' + ry.toFixed(2) + '" transform="rotate(-22 0 ' + by.toFixed(1) + ')"/>'
           + '<line class="stm" x1="' + stemDx.toFixed(2) + '" y1="' + (by - ry * 0.2).toFixed(2) + '" x2="' + stemDx.toFixed(2) + '" y2="' + stemTop.toFixed(2) + '" stroke-width="' + (2.1 * s).toFixed(2) + '"/>';
-        if (flagged){
-          html += '<path class="flg" d="M ' + stemDx.toFixed(2) + ' ' + stemTop.toFixed(2)
-            + ' C ' + (stemDx + 10 * s).toFixed(2) + ' ' + (stemTop + 6 * s).toFixed(2)
-            + ' ' + (stemDx + 11 * s).toFixed(2) + ' ' + (stemTop + 15 * s).toFixed(2)
-            + ' ' + (stemDx + 4 * s).toFixed(2) + ' ' + (stemTop + 23 * s).toFixed(2)
-            + '" fill="none" stroke="currentColor" stroke-width="' + (2.6 * s).toFixed(2) + '" stroke-linecap="round"/>';
+        if (!beamed){
+          if (prt.v === '8' || prt.v === '8t' || prt.v === '8.'){
+            html += flagPath(0);
+          } else if (prt.v === '16'){
+            html += flagPath(0) + flagPath(8.6 * s);
+          }
         }
-        if (dotted) html += '<circle class="dt" cx="' + (rx + 5.5 * s).toFixed(2) + '" cy="' + (by - 1.2 * s).toFixed(2) + '" r="' + (2.5 * s).toFixed(2) + '"/>';
+        if (prt.v === '8.'){
+          html += '<circle class="dt" cx="' + (rx + 5.5 * s).toFixed(2) + '" cy="' + (by - 1.2 * s).toFixed(2) + '" r="' + (2.5 * s).toFixed(2) + '"/>';
+        }
         html += '</g></g>';
         noteOut.push(html);
+        if (cell.accents && cell.accents.indexOf(onsetOrd) >= 0){
+          var ay = by + ry + 6 * s;
+          accOut.push('<path class="acc" d="M ' + (x - 4.8 * s).toFixed(2) + ' ' + ay.toFixed(2)
+            + ' L ' + (x + 4.8 * s).toFixed(2) + ' ' + (ay + 5 * s).toFixed(2)
+            + ' L ' + (x - 4.8 * s).toFixed(2) + ' ' + (ay + 10 * s).toFixed(2)
+            + '" fill="none" stroke="#1B1B1F" stroke-width="' + (2.3 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+        }
+        onsetOrd++;
       }
-      if (cell.tailRest != null){
-        var trx = xOf(m, b + cell.tailRest / 12);
-        out.push('<g transform="translate(' + trx.toFixed(2) + ' ' + by.toFixed(1) + ')">' + rest8Glyph(s) + '</g>');
+      /* beams for every multi-note group in this beat */
+      for (p = 0; p < parts.length; p++){
+        if (gEnd[p] === undefined || gStart[p] !== p) continue;
+        var g0 = p, g1 = gEnd[p];
+        var xa = xs[g0] + stemDx, xb = xs[g1] + stemDx;
+        beamOut.push('<rect x="' + (xa - beamT / 2).toFixed(2) + '" y="' + (stemTop - beamT / 2).toFixed(2) + '" width="' + (xb - xa + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+        var y2 = stemTop + 10.5 * s - beamT / 2;
+        var q2 = g0;
+        while (q2 <= g1){
+          if (parts[q2].v === '16'){
+            var q3 = q2;
+            while (q3 + 1 <= g1 && parts[q3 + 1].v === '16') q3++;
+            if (q3 > q2){
+              var xc = xs[q2] + stemDx, xd = xs[q3] + stemDx;
+              beamOut.push('<rect x="' + (xc - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (xd - xc + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+            } else {
+              var stx = xs[q2] + stemDx;
+              if (q2 < g1){
+                var nx2 = xs[q2 + 1] + stemDx, w2 = (nx2 - stx) * 0.56;
+                beamOut.push('<rect x="' + (stx - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w2 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+              } else if (q2 > g0){
+                var pv2 = xs[q2 - 1] + stemDx, w3 = (stx - pv2) * 0.56;
+                beamOut.push('<rect x="' + (stx - w3 - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w3 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+              }
+            }
+            q2 = q3 + 1;
+          } else q2++;
+        }
       }
+      /* triplet bracket + 3 above the beat (subdiv 3) */
+      if (cell.subdiv === 3){
+        var tS = xOf(m, b) + stemDx, tE = xOf(m, b + 2 / 3) + stemDx, tM = (tS + tE) / 2;
+        var ty = stemTop - 10 * s;
+        beamOut.push('<path class="tripArc" d="M ' + tS.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + tM.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + tE.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
+        beamOut.push('<text class="tripNum" x="' + tM.toFixed(2) + '" y="' + (ty - 13 * s).toFixed(2) + '" text-anchor="middle" font-size="' + (16 * s).toFixed(1) + '">3</text>');
+      }
+    }
+    /* circular beat-slice badges: one directly beneath every 1-beat cell */
+    var pieTop = rowOff(m) + baseY + pieGap;
+    for (var b2 = 0; b2 < 4; b2++){
+      var cid2 = def ? def.beats[b2] : null;
+      var pieCell = (cid2 && RHYTHM_CELL_BY_ID[cid2]) ? RHYTHM_CELL_BY_ID[cid2] : REST_PIE_CELL;
+      var pieX = xOf(m, b2 + 0.5) - pieSize / 2;
+      pieOut.push('<g class="pieWrap" transform="translate(' + pieX.toFixed(2) + ' ' + pieTop.toFixed(2) + ')">'
+        + '<g class="beatPie" data-m="' + m + '" data-b="' + b2 + '" data-cell="' + (pieCell.id || 'REST') + '">'
+        + drawBeatPie(pieCell, pieSize) + '</g></g>');
     }
   }
 
-  staffSvg.innerHTML = out.join('') + '<g class="beams" fill="#17191E">' + beamOut.join('') + '</g>' + noteOut.join('');
+  function flagPath(dy){
+    return '<path class="flg" d="M ' + stemDx.toFixed(2) + ' ' + (stemTop + dy).toFixed(2)
+      + ' C ' + (stemDx + 10 * s).toFixed(2) + ' ' + (stemTop + dy + 6 * s).toFixed(2)
+      + ' ' + (stemDx + 11 * s).toFixed(2) + ' ' + (stemTop + dy + 15 * s).toFixed(2)
+      + ' ' + (stemDx + 4 * s).toFixed(2) + ' ' + (stemTop + dy + 23 * s).toFixed(2)
+      + '" fill="none" stroke="currentColor" stroke-width="' + (2.6 * s).toFixed(2) + '" stroke-linecap="round"/>';
+  }
+
+  staffSvg.innerHTML = out.join('')
+    + '<g class="beams" fill="#17191E">' + beamOut.join('') + '</g>'
+    + noteOut.join('')
+    + '<g class="accs">' + accOut.join('') + '</g>'
+    + '<g class="pies">' + pieOut.join('') + '</g>';
   ST.notes = notes;
   ST.els = [];
   var ntEls = staffSvg.querySelectorAll('.nt');
-  for (var q = 0; q < ntEls.length; q++) ST.els.push(ntEls[q]);
+  for (var qi = 0; qi < ntEls.length; qi++) ST.els.push(ntEls[qi]);
+  ST.pies = staffSvg.querySelectorAll('.beatPie');
+  ST.pieOn = -1;
   ST.onIdx = -1;
+  ST.pieSize = pieSize;
   playhead.style.height = (32 * s) + 'px';
-  __om.staffNotes = notes.map(function (nt){ return { m: nt.m, beat: +nt.beat.toFixed(3), x: +nt.x.toFixed(1), cell: nt.cell, dur: +nt.dur.toFixed(3) }; });
+  __om.staffNotes = notes.map(function (nt){ return { m: nt.m, beat: +nt.beat.toFixed(3), x: +nt.x.toFixed(1), cell: nt.cell, dur: +nt.dur.toFixed(3), v: nt.v, onsetIdx: nt.onsetIdx }; });
+  __om.staffCells = [defL ? defL.beats.slice() : null, defR ? defR.beats.slice() : null];
+  __om.pieCount = ST.pies.length;
+  __om.pieIds = [];
+  for (var pi = 0; pi < ST.pies.length; pi++) __om.pieIds.push(ST.pies[pi].getAttribute('data-cell'));
   __om.staffRhythm = null;
   __om.activeNote = -1;
+  __om.activePie = -1;
 }
 
 function setPlayhead(frac, turn){
@@ -1366,7 +1697,19 @@ function setTurn(turn){
   __om.turn = turn;
 }
 function setActiveNote(pairBeat){
-  if (!ST.notes.length || pairBeat < 0){ clearActiveNote(); return; }
+  if (pairBeat < 0){ clearActiveNote(); return; }
+  /* highlight the circular badge of the active beat (subtle scale + ink color) */
+  var pm = pairBeat < 4 ? 0 : 1;
+  var pbLoc = pairBeat - pm * 4;
+  var pIdx = pm * 4 + Math.min(3, Math.floor(pbLoc));
+  if (!ST.pies) ST.pies = [];
+  if (pIdx !== ST.pieOn){
+    if (ST.pieOn >= 0 && ST.pies[ST.pieOn]) ST.pies[ST.pieOn].classList.remove('on');
+    ST.pieOn = pIdx;
+    if (ST.pies[pIdx]) ST.pies[pIdx].classList.add('on');
+    __om.activePie = pIdx;
+  }
+  if (!ST.notes.length){ return; }
   var m = pairBeat < 4 ? 0 : 1;
   var lb = pairBeat - m * 4;
   var idx = -1;
@@ -1384,6 +1727,9 @@ function clearActiveNote(){
   if (ST.onIdx >= 0 && ST.els[ST.onIdx]) ST.els[ST.onIdx].classList.remove('on');
   ST.onIdx = -1;
   __om.activeNote = -1;
+  if (ST.pies && ST.pieOn >= 0 && ST.pies[ST.pieOn]) ST.pies[ST.pieOn].classList.remove('on');
+  ST.pieOn = -1;
+  __om.activePie = -1;
 }
 
 /* =========================================================
@@ -1429,6 +1775,8 @@ function layout(){
   beamCore.setAttribute('x2', targetX.toFixed(1)); beamCore.setAttribute('y2', targetY.toFixed(1));
   sparkEl.setAttribute('cx', targetX.toFixed(1)); sparkEl.setAttribute('cy', targetY.toFixed(1));
   sparkEl.style.transformOrigin = targetX.toFixed(1) + 'px ' + targetY.toFixed(1) + 'px';
+  burstEl.setAttribute('cx', targetX.toFixed(1)); burstEl.setAttribute('cy', targetY.toFixed(1));
+  burstEl.style.transformOrigin = targetX.toFixed(1) + 'px ' + targetY.toFixed(1) + 'px';
   judgeEl.style.left = seamX.toFixed(1) + 'px';
   judgeEl.style.top = (beltTopPx - 74) + 'px';
 
@@ -1529,10 +1877,20 @@ function showJudge(kind){
   judgeEl.classList.add('pop');
   __om.lastJudge = { kind: kind, text: txt, at: Date.now() };
 }
-function flashBeam(){
+function flashBeam(grade){
+  /* 0.1s warm yellow (#FFE066) / mint (#7AE5C2) scanner flash burst from the v6 purple nozzle to the counter seam */
+  var warm = grade !== 'mint';   /* perfect = warm yellow core, good = mint core */
+  beamGlow.setAttribute('stroke', warm ? '#7AE5C2' : '#FFE066');
+  beamCore.setAttribute('stroke', warm ? 'url(#beamGradWarm)' : 'url(#beamGradMint)');
+  sparkEl.setAttribute('fill', warm ? '#FFE066' : '#7AE5C2');
+  burstEl.setAttribute('stroke', warm ? '#7AE5C2' : '#FFE066');
   beamG.classList.remove('on');
   void beamG.getBoundingClientRect();
   beamG.classList.add('on');
+  __om.flashCount++;
+  __om.lastFlash = { grade: grade === 'mint' ? 'mint' : 'warm', tone: warm ? 'warm' : 'mint',
+    colors: warm ? ['#FFE066', '#7AE5C2'] : ['#7AE5C2', '#FFE066'], at: Date.now(), durationMs: 100,
+    from: [+nozzleX.toFixed(1), +nozzleY.toFixed(1)], to: [+targetX.toFixed(1), +targetY.toFixed(1)] };
 }
 function cashScanPulse(){
   if (!cashierSvg) return;
@@ -1599,13 +1957,13 @@ function judgeHit(h, grade, dt){
   __om.combo++;
   if (__om.combo > __om.maxCombo) __om.maxCombo = __om.combo;
   stages[h.stage][grade]++;
-  __om.lastTap = { hit: true, grade: grade, dt: +dt.toFixed(3), word: h.word, idx: h.idx, at: Date.now(), beat: +h.beat.toFixed(3) };
+  __om.lastTap = { hit: true, grade: grade, dt: +dt.toFixed(3), offsetSec: __om.touchOffsetSec || 0, word: h.word, idx: h.idx, at: Date.now(), beat: +h.beat.toFixed(3) };
   __om.hitLog.push({ grade: grade, dt: +dt.toFixed(3), word: h.word, idx: h.idx });
   if (__om.hitLog.length > 16) __om.hitLog.shift();
   updateCombo();
   showJudge(grade);
   sfxBeep(grade === 'perfect');
-  flashBeam();
+  flashBeam(grade === 'perfect' ? 'warm' : 'mint');
   cashScanPulse();
   setMood('cashier', 'happy', 380);
   setMood('cust', 'happy', 380);
@@ -1633,7 +1991,11 @@ function missHit(h){
 function onTap(){
   if (app.screen !== 'play' || !running || !ac) return;
   if (ac.state === 'suspended'){ try { ac.resume(); } catch (_) {} }
-  var t = playTimeNow();
+  var rawT = playTimeNow();
+  var off = __om.touchOffsetSec || 0;
+  /* mobile touch latency compensation: judgment center is shifted +25ms on touch
+     (an event that lands +25ms after the nominal hit is judged as dead-center) */
+  var t = rawT - off;
   var best = null, bestAbs = 1e9;
   for (var i = 0; i < hits.length; i++){
     var h = hits[i];
@@ -1645,7 +2007,7 @@ function onTap(){
     if (ad <= goodWin(h) && ad < bestAbs){ best = h; bestAbs = ad; }
   }
   if (!best){
-    __om.lastTap = { hit: false, t: +t.toFixed(3), at: Date.now(), phrase: __om.phrase, pb: +(t / spb).toFixed(3) };
+    __om.lastTap = { hit: false, t: +t.toFixed(3), rawT: +rawT.toFixed(3), offsetSec: off, at: Date.now(), phrase: __om.phrase, pb: +(t / spb).toFixed(3) };
     return; /* during 듣기: never penalized */
   }
   var grade = bestAbs <= perfWin(best) ? 'perfect' : 'good';
@@ -1653,11 +2015,13 @@ function onTap(){
 }
 
 function missCheck(pt){
+  var off = __om.touchOffsetSec || 0;
+  var adj = pt - off;
   for (var i = 0; i < hits.length; i++){
     var h = hits[i];
     if (h.judged) continue;
-    if (pt - h.t > goodWin(h)) missHit(h);
-    else if (h.t - pt > 0.4) break;
+    if (adj - h.t > goodWin(h)) missHit(h);
+    else if (h.t - adj > 0.4) break;
   }
 }
 
@@ -1700,6 +2064,17 @@ function schedTick(){
     if (pt > ac.currentTime - 0.03) previewCue(Math.max(pt, ac.currentTime + 0.003));
     schedPrev++;
   }
+  /* 톡-톡: last two half-beats right before 따라치기 starts (듣고 따라치기 only) */
+  while (preCueIdx < preCues.length && startAt + (COUNT_BEATS + preCues[preCueIdx].beat) * spb < horizon){
+    var pc = preCues[preCueIdx];
+    var ct = startAt + (COUNT_BEATS + pc.beat) * spb;
+    if (ct > ac.currentTime - 0.03){
+      __om.preCueBeatRef = pc.beat;
+      preCueTock(Math.max(ct, ac.currentTime + 0.003), pc.which === 2);
+    }
+    preCueIdx++;
+    __om.preCueScheduled = preCueIdx;
+  }
 }
 
 function resetRun(){
@@ -1708,6 +2083,7 @@ function resetRun(){
   __om.grade = null; __om.lastJudge = null; __om.lastTap = null; __om.hitLog = [];
   __om.activeNote = -1; __om.stageIndex = 0; __om.barIndex = -1;
   __om.itemsOnBelt = []; __om.placeCount = 0; __om.lastPlace = null;
+  preCueIdx = 0; __om.preCueScheduled = 0; __om.preCueLog = []; __om.lastPreCue = null;
   for (var i = 0; i < stages.length; i++){ stages[i].perfect = 0; stages[i].good = 0; stages[i].miss = 0; }
   clearItems();
   clearActiveNote();
@@ -1740,6 +2116,9 @@ function setupPair(pairIdx){
 
 function startGame(){
   if (app.screen === 'play') return;
+  /* iOS Safari unlock — VERY FIRST action, synchronously inside the 시작 gesture:
+     audioCtx.resume() + one 1-sample silent buffer */
+  iosAudioUnlockSync();
   if (document.activeElement && document.activeElement.blur) { try { document.activeElement.blur(); } catch (_) {} }
   ensureAudio();
   spb = 60 / cfg.bpm;
@@ -2018,9 +2397,31 @@ function bindUI(){
 }
 
 /* =========================================================
+   touch detection (+25ms judgment-center shift on coarse pointer / touch)
+   ========================================================= */
+function readTouchDevice(){
+  var coarse = false;
+  try { coarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches); } catch (_) {}
+  var touch = ('ontouchstart' in window) || !!(navigator.maxTouchPoints && navigator.maxTouchPoints > 0);
+  return !!(coarse || touch);
+}
+function applyTouchOffset(){
+  var isTouch = readTouchDevice();
+  __om.isTouch = isTouch;
+  __om.touchOffsetSec = isTouch ? TOUCH_OFFSET_SEC : 0;
+  __om.touchOffsetMs = isTouch ? 25 : 0;
+  return __om.touchOffsetSec;
+}
+
+/* =========================================================
    init
    ========================================================= */
 function init(){
+  applyTouchOffset();
+  try {
+    var mq = window.matchMedia ? window.matchMedia('(pointer: coarse)') : null;
+    if (mq){ if (mq.addEventListener) mq.addEventListener('change', applyTouchOffset); else if (mq.addListener) mq.addListener(applyTouchOffset); }
+  } catch (_) {}
   loadSettings();
   chWrap.innerHTML = cashierBaseHTML;
   cashierSvg = chWrap.querySelector('svg');
@@ -2029,9 +2430,13 @@ function init(){
   syncUI();
   buildChart();
   layout();
-  __om.poolSize = Object.keys(CELLS).length;
-  __om.bankSize = MEASURE_BANK.length;
-  __om.cellPool = Object.keys(CELLS);
+  __om.RHYTHM_CELLS_50 = RHYTHM_CELLS_50;
+  __om.drawBeatPie = drawBeatPie;
+  __om.makeMeasures = makeMeasures;
+  __om.applyTouchOffset = applyTouchOffset;
+  __om.rules = SHUFFLE_RULES;
+  __om.poolSize = RHYTHM_CELLS_50.length;
+  __om.cellPool = RHYTHM_CELLS_50.map(function (c){ return c.id; });
   __om.ready = true;
   requestAnimationFrame(tick);
 }
@@ -2040,10 +2445,19 @@ function init(){
 __om.debugFinish = function () { if (app.screen === 'play') finishRun(); };
 __om.debugFreeze = function () { if (ac && ac.state === 'running'){ try { ac.suspend(); } catch (_) {} } return ac ? ac.state : 'none'; };
 __om.debugResume = function () { if (ac && ac.state === 'suspended'){ try { ac.resume(); } catch (_) {} } return ac ? ac.state : 'none'; };
+__om.debugShowCells = function (ids){
+  if (!ids || ids.length < 4) return false;
+  var L = { beats: ids.slice(0, 4) };
+  var R = { beats: ids.length >= 8 ? ids.slice(4, 8) : ids.slice(0, 4) };
+  renderStaff(L, R, 'cont');
+  return true;
+};
 __om.debugState = function () {
   return { screen: app.screen, phase: app.phase, phrase: __om.phrase, style: cfg.style, turn: __om.turn,
     bpm: cfg.bpm, mode: cfg.mode, single: cfg.single, counts: __om.counts, score: __om.score, combo: __om.combo,
-    pair: __om.pair, activeNote: __om.activeNote, basket: __om.basket };
+    pair: __om.pair, activeNote: __om.activeNote, activePie: __om.activePie, basket: __om.basket,
+    touchOffsetSec: __om.touchOffsetSec, pieCount: __om.pieCount, pieSize: __om.pieSize,
+    measureCount: __om.measureCount, flashCount: __om.flashCount, preCue: __om.voiceCounts.preCue, unlock: __om.voiceCounts.unlock };
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
