@@ -200,16 +200,16 @@ body.rec .watermark{display:block}
 .btnStart:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(228,87,61,.34)}
 .btnStart:active{transform:scale(.97)}
 @media (max-width:640px){
-  .titleInner{margin-top:52px}
+  .titleInner{margin-top:52px;width:96vw}
   .tTitle{font-size:28px}
   .tSub{margin-top:4px;font-size:12px}
   .modeRow{margin-top:8px;gap:5px}
   .modePill{padding:7px 10px;font-size:12px}
   .chips{margin-top:7px;gap:4px}
-  .chip{padding:5px 7px;font-size:11px}
+  .chip{padding:4px 6px;font-size:10.5px}
   .chip i{font-size:.76em;margin-left:2px}
-  .chipRow{gap:4px}
-  .chipLbl{font-size:10.5px;margin-right:0}
+  .chipRow{gap:3px}
+  .chipLbl{font-size:10px;margin-right:0}
   .bpmRow{margin-top:6px}
   .bpm{padding:6px 12px}
   .btnStart{margin-top:9px;padding:11px 36px}
@@ -1289,7 +1289,7 @@ function layout(){
   sparkEl.setAttribute('cx', targetX.toFixed(1)); sparkEl.setAttribute('cy', targetY.toFixed(1));
   sparkEl.style.transformOrigin = targetX.toFixed(1) + 'px ' + targetY.toFixed(1) + 'px';
   judgeEl.style.left = seamX.toFixed(1) + 'px';
-  judgeEl.style.top = (beltTopPx - 46) + 'px';
+  judgeEl.style.top = (beltTopPx - 74) + 'px';
 
   if (app.screen === 'play' && ST.pairIdx >= 0) setupPair(ST.pairIdx);
   else renderStaff(null, null, 'count');
