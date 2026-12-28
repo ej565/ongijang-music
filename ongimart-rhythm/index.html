@@ -942,7 +942,7 @@ var bagX = 1146, placeX = 168, itemPx = 62, itemFoot = 506, targetX = 1146, targ
 var T_LAUNCH = 1.0; /* beats from launch to the bag hit */
 
 /* staff */
-var ST = { W: 0, s: 1, baseY: 103, labelY: 21, labelFs: 12.5, H: 123, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
+var ST = { W: 0, s: 1, baseY: 103, labelY: 23, labelFs: 12.5, H: 123, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
            notes: [], els: [], onIdx: -1, pairIdx: -1, labelMode: 'count', turnState: 'count' };
 
 /* items */
@@ -1641,8 +1641,8 @@ function renderStaff(beatsL, beatsR, labelMode){
   var labelInkTop = bandLabelY - lblAscent;
   var labelInkBottom = bandLabelY + lblDescent;
   var baseY = Math.round(labelInkBottom + 14 + topInk);    /* v8.3.4와 동일한 baseY (14px 헤더 밴드) → 악보 높이 변화 없음 */
-  /* v8.3.6: 라벨 글씨만 아래로 — 잉크 아래 ~6px 여백을 두고 가장 높은 잉크(셋잇단 "3" 윗선 = baseY − topInk) 바로 위에 바짝 붙인다 */
-  var LBL_GAP = 6;
+  /* v8.3.6: 라벨 글씨만 아래로 — 라벨 잉크 아래 실측 약 5~6px 빈 여백(보수 계산 4px)을 두고 가장 높은 잉크(셋잇단 "3" 윗선 = baseY − topInk) 바로 위에 바짝 붙인다 */
+  var LBL_GAP = 4;
   var labelY = Math.round((baseY - topInk - LBL_GAP - lblDescent) * 10) / 10;
   var staffBottom = baseY + 17 * s;                        /* bottom edge of the single staff line */
   var rowH = stacked ? Math.round(staffBottom + 14 - labelInkTop) : 0;  /* v8.3.4 그대로: row 2 오프셋 */
