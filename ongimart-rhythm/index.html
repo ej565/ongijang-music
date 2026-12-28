@@ -1686,7 +1686,8 @@ function renderStaff(beatsL, beatsR, labelMode){
         }
         gi = gj + 1;
       }
-      /* ---- tuplet bracket + "3": spans the whole triplet group (including a leading rest) ---- */
+      /* ---- tuplet bracket + "3": spans the whole triplet group (including a leading rest) ----
+         v8.3.2: 곡선 슬러(Q 아크) 대신 악보 표준 직선 셋잇단 괄호(┌─ 3 ─┐) — 사용자 시트(IMG_4507)의 셋잇단 표기 ---- */
       if (tuplet){
         var bx0;
         if (leadU > 0){
@@ -1698,8 +1699,9 @@ function renderStaff(beatsL, beatsR, labelMode){
         var bx1 = xs[n - 1] + stemDx;
         var txm = (bx0 + bx1) / 2;
         var ty = stemTop - 10 * s;
-        beamOut.push('<path d="M ' + bx0.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + txm.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + bx1.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
-        beamOut.push('<text class="tripNum" x="' + txm.toFixed(2) + '" y="' + (ty - 13 * s).toFixed(2) + '" text-anchor="middle" font-size="' + (16 * s).toFixed(1) + '">3</text>');
+        var hk = 4.5 * s;
+        beamOut.push('<path d="M ' + bx0.toFixed(2) + ' ' + (ty + hk).toFixed(2) + ' L ' + bx0.toFixed(2) + ' ' + ty.toFixed(2) + ' L ' + bx1.toFixed(2) + ' ' + ty.toFixed(2) + ' L ' + bx1.toFixed(2) + ' ' + (ty + hk).toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+        beamOut.push('<text class="tripNum" x="' + txm.toFixed(2) + '" y="' + (ty - 4 * s).toFixed(2) + '" text-anchor="middle" font-size="' + (16 * s).toFixed(1) + '">3</text>');
       }
       /* ---- noteheads, stems, flags, augmentation dots ---- */
       for (var k2 = 0; k2 < n; k2++){
