@@ -40,11 +40,11 @@ button{font-family:inherit}
 
 .stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,#FFFAF0 0%,#FDF6E3 46%,#FBF0D6 100%);color:var(--ink);touch-action:manipulation}
 /* warm cream cover stage: soft butter halo behind the counter + faint dot clusters in far corners */
-.halo{position:absolute;left:50%;top:calc(var(--belt-top) - clamp(150px, 23vh, 210px));width:min(96vw,1180px);height:clamp(280px,46vh,460px);transform:translateX(-50%);border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%, #FFE9AC 0%, #FFEEC2 48%, rgba(255,238,194,0) 74%)}
+.stageHalo{position:absolute;left:50%;top:calc(var(--belt-top) - clamp(150px, 23vh, 210px));width:min(96vw,1180px);height:clamp(280px,46vh,460px);transform:translateX(-50%);border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%, #FFE9AC 0%, #FFEEC2 48%, rgba(255,238,194,0) 74%)}
 .dots{position:absolute;width:92px;height:76px;z-index:1;pointer-events:none;background-image:radial-gradient(circle,#E9D3A6 0 3px,transparent 3.3px);background-size:18px 18px;opacity:.8}
 .dots.tl{left:12px;top:12px}.dots.tr{right:12px;top:12px}.dots.bl{left:12px;bottom:12px}.dots.br{right:12px;bottom:12px}
 @media (max-width:640px){
-  .halo{top:calc(var(--belt-top) - clamp(120px, 20vh, 190px));height:clamp(240px,42vh,380px)}
+  .stageHalo{top:calc(var(--belt-top) - clamp(120px, 20vh, 190px));height:clamp(240px,42vh,380px)}
   .dots{width:64px;height:52px;background-size:13px 13px;background-image:radial-gradient(circle,#E7D0A2 0 2.2px,transparent 2.5px)}
   .dots.tl,.dots.tr{display:none}
   .dots.bl,.dots.br{bottom:8px}
@@ -258,7 +258,7 @@ body.rec .watermark{display:block}
 <body data-screen="title">
 <div class="stage" id="stage">
 
-  <div class="halo" aria-hidden="true"></div>
+  <div class="stageHalo" aria-hidden="true"></div>
   <div class="dots tl" aria-hidden="true"></div>
   <div class="dots tr" aria-hidden="true"></div>
   <div class="dots bl" aria-hidden="true"></div>
