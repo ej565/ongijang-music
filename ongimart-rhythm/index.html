@@ -14,7 +14,7 @@
   --belt-h:clamp(34px,5.2vh,50px);
   --cashier-w:clamp(150px,15.6vw,214px);
   --cust-w:clamp(130px,13.4vw,184px);
-  --staff-w:min(74vw,880px);
+  --staff-w:min(82vw,1000px);
   --staff-top:clamp(58px,8.4vh,76px);
   --mon-w:clamp(76px,9vw,110px);
   --cL:1.15; --cR:0.85;
@@ -49,12 +49,12 @@ button{font-family:inherit}
 .pill.off{color:var(--faint);border-color:#D8DBE1}
 .pill.off .led{background:#C3C7CF}
 .pills{display:flex;gap:7px;align-items:center}
-body[data-screen="title"] #btnHome,body[data-screen="title"] #btnLyrics,body[data-screen="title"] #btnRec,body[data-screen="title"] #btnExitRec{visibility:hidden}
-body[data-screen="result"] #btnLyrics,body[data-screen="result"] #btnRec,body[data-screen="result"] #btnExitRec{visibility:hidden}
+body[data-screen="title"] #btnHome,body[data-screen="title"] #btnRec,body[data-screen="title"] #btnExitRec{visibility:hidden}
+body[data-screen="result"] #btnRec,body[data-screen="result"] #btnExitRec{visibility:hidden}
 body:not(.rec) #btnExitRec{display:none}
 .recExit{display:inline-flex}
 body.rec #btnHome{opacity:0;pointer-events:none}
-body.rec #btnSound,body.rec #btnLyrics,body.rec #btnRec{opacity:0;pointer-events:none}
+body.rec #btnSound,body.rec #btnRec{opacity:0;pointer-events:none}
 
 .status{position:absolute;top:19px;left:50%;transform:translateX(-50%);z-index:35;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .status .sep{color:#B9BDC6}
@@ -81,8 +81,6 @@ body[data-screen="title"] .staffWrap,body[data-screen="result"] .staffWrap{opaci
 .staffWrap[data-turn="play"] .nt.on{color:var(--coral)}
 .staffWrap[data-turn="play"] .nt.on .halo{fill:var(--coral);opacity:.2}
 .staffWrap .tripNum{font-family:inherit;font-weight:800;font-style:italic;fill:#17191E}
-.staffWrap .ly{font-family:inherit;font-weight:700;fill:#8B9099;transition:opacity .2s}
-body.no-lyrics .staffWrap .ly{opacity:0}
 .staffWrap .mlbl{font-family:inherit;font-weight:700;fill:#949AA4;letter-spacing:.04em;transition:fill .15s}
 .staffWrap[data-turn="listen"] .mlbl[data-m="L"]{fill:var(--slate)}
 .staffWrap[data-turn="play"] .mlbl[data-m="R"],.staffWrap[data-turn="play"] .mlbl[data-m="B"]{fill:var(--coral)}
@@ -252,14 +250,13 @@ body.rec .watermark{display:block}
     </div>
     <div class="pills">
       <button class="pill" id="btnSound" type="button" aria-pressed="true"><span class="led"></span>소리</button>
-      <button class="pill" id="btnLyrics" type="button" aria-pressed="true">가사</button>
       <button class="pill" id="btnRec" type="button">녹화</button>
       <button class="pill recExit" id="btnExitRec" type="button">녹화 끝</button>
     </div>
   </div>
 
   <div class="status" id="status" aria-live="off">
-    <span id="stStage">1 / 4 · 딸기</span><span class="sep">·</span><span id="stCombo"><b>0</b> 콤보</span>
+    <span id="stStage">1 / 4</span><span class="sep">·</span><span id="stCombo"><b>0</b> 콤보</span>
   </div>
 
   <div class="staffWrap" id="staffWrap" data-turn="count">
@@ -318,31 +315,6 @@ body.rec .watermark{display:block}
         <button class="modePill" type="button" data-mode="applied" aria-pressed="false">응용 <span>(마트 특선)</span></button>
         <button class="modePill" type="button" data-mode="course" aria-pressed="false">전체</button>
         <button class="modePill" type="button" data-mode="random" aria-pressed="false">랜덤</button>
-      </div>
-
-      <div class="chips" role="group" aria-label="한 가지 리듬만 연습">
-        <div class="chipRow">
-          <span class="chipLbl">과일 4개</span>
-          <button class="chip" type="button" data-single="0" aria-pressed="false">배 <i>4beat</i></button>
-          <button class="chip" type="button" data-single="1" aria-pressed="false">딸기 <i>8beat</i></button>
-          <button class="chip" type="button" data-single="2" aria-pressed="false">바나나 <i>Triplet</i></button>
-          <button class="chip" type="button" data-single="3" aria-pressed="false">파인애플 <i>16beat</i></button>
-        </div>
-        <div class="chipRow">
-          <span class="chipLbl">마트 특선 5개</span>
-          <button class="chip" type="button" data-single="5" aria-pressed="false">봉골레 <i>E16</i></button>
-          <button class="chip" type="button" data-single="6" aria-pressed="false">코코넛 <i>E16R</i></button>
-          <button class="chip" type="button" data-single="4" aria-pressed="false">갈비 <i>DOT</i></button>
-          <button class="chip" type="button" data-single="7" aria-pressed="false">망고 <i>DOT</i></button>
-          <button class="chip" type="button" data-single="8" aria-pressed="false">오이 <i>RDOT</i></button>
-        </div>
-        <div class="chipRow">
-          <span class="chipLbl">리듬 조각 4개</span>
-          <button class="chip" type="button" data-single="9" aria-pressed="false">싱커 <i>16-8-16</i></button>
-          <button class="chip" type="button" data-single="10" aria-pressed="false">쉼표 <i>+16×3</i></button>
-          <button class="chip" type="button" data-single="11" aria-pressed="false">쉼표 <i>+8분</i></button>
-          <button class="chip" type="button" data-single="12" aria-pressed="false">쉼표 <i>+16·8</i></button>
-        </div>
       </div>
 
       <div class="bpmRow" role="group" aria-label="빠르기">
@@ -410,7 +382,7 @@ var __om = window.__om = {
   pxPerBeatStaff: 0, layout: null,
   voiceCounts: { kick: 0, clap: 0, hat: 0, bass: 0, chord: 0, beep: 0, previewCue: 0, missTap: 0, fanfare: 0 },
   audioParams: null, lastPreview: null, lastBeep: null, placeCount: 0, lastPlace: null,
-  record: false, soundOn: true, lyricsOn: true, basket: 'red', mood: {},
+  record: false, soundOn: true, basket: 'red', mood: {},
   itemsOnBelt: [], time: 0, seed: null
 };
 function logError(msg){
@@ -620,7 +592,7 @@ var hintEl = $('hint'), judgeEl = $('judge'), beltEl = $('belt'), cSeamEl = $('c
 var itemsLayer = $('items'), beamG = $('beamG'), beamGlow = $('beamGlow'), beamCore = $('beamCore'), sparkEl = $('spark');
 var screenTitle = $('screenTitle'), screenResult = $('screenResult');
 var stStage = $('stStage'), stCombo = $('stCombo');
-var btnHome = $('btnHome'), btnSound = $('btnSound'), btnLyrics = $('btnLyrics'), btnRec = $('btnRec'), btnExitRec = $('btnExitRec');
+var btnHome = $('btnHome'), btnSound = $('btnSound'), btnRec = $('btnRec'), btnExitRec = $('btnExitRec');
 var btnStart = $('btnStart'), btnAgain = $('btnAgain'), btnHome2 = $('btnHome2');
 var chWrap = $('cashierWrap'), cuWrap = $('custWrap');
 var cashierSvg = chWrap.querySelector('svg');
@@ -629,7 +601,7 @@ var basketBaseHTML = $('tpl-basket').innerHTML;
 /* =========================================================
    config & state
    ========================================================= */
-var cfg = { mode: 'basic', single: null, bpm: 96, style: 'call', sound: true, lyrics: true };
+var cfg = { mode: 'basic', single: null, bpm: 96, style: 'call', sound: true };
 var app = { screen: 'title', phase: 'idle', record: false };
 
 var spb = 60 / 96;
@@ -642,7 +614,7 @@ var seamX = 736, placeX = 121, itemPx = 62, itemFoot = 510, nozzleX = 0, nozzleY
 var T_LAUNCH = 1.0; /* beats from launch to scan hit */
 
 /* staff */
-var ST = { W: 0, s: 1, baseY: 96, lyY: 124, labelY: 13, H: 130, padL: 42, padR: 24, usable: 0, halfW: 0,
+var ST = { W: 0, s: 1, baseY: 96, labelY: 13, H: 110, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
            notes: [], els: [], onIdx: -1, pairIdx: -1, labelMode: 'count', turnState: 'count' };
 
 /* items */
@@ -667,11 +639,9 @@ function loadSettings(){
     if (!raw) return;
     var o = JSON.parse(raw);
     if (o.mode === 'basic' || o.mode === 'applied' || o.mode === 'course' || o.mode === 'random') cfg.mode = o.mode;
-    if (typeof o.single === 'number' && o.single >= 0 && o.single < PRACTICE.length) cfg.single = o.single;
     if (BPM_CHOICES.indexOf(o.bpm) >= 0) cfg.bpm = o.bpm;
     if (o.style === 'call' || o.style === 'continuous') cfg.style = o.style;
     if (typeof o.sound === 'boolean') cfg.sound = o.sound;
-    if (typeof o.lyrics === 'boolean') cfg.lyrics = o.lyrics;
   } catch (_) {}
 }
 function saveSettings(){
@@ -1070,64 +1040,85 @@ function rest16Glyph(s){
 function renderStaff(defL, defR, labelMode){
   var w = staffWrap.clientWidth;
   if (!w) return;
-  var s = (w < 480) ? 0.60 : (w < 700 ? 0.82 : 1);
-  var padL = Math.round(42 * s), padR = Math.round(24 * s);
-  var baseY = Math.round(22 + 74 * s);
-  var svgH = Math.round(baseY + 34 * s);
-  var usable = w - padL - padR, halfW = usable / 2;
-  ST.W = w; ST.s = s; ST.baseY = baseY; ST.H = svgH; ST.padL = padL; ST.padR = padR; ST.usable = usable; ST.halfW = halfW;
-  ST.lyY = baseY + Math.round(28 * s);
-  ST.labelY = Math.round(10 + 3 * s);
+  var stacked = w < 520;                       /* narrow (phone portrait): one crisp full-width measure per row */
+  var s = stacked ? 0.78 : (w < 700 ? 0.86 : 1);
+  var padL = Math.round(42 * s);
+  var padR = stacked ? Math.round(14 * s) : Math.round(24 * s);
+  var baseY = stacked ? Math.round(40 + 46 * s) : Math.round(22 + 74 * s);
+  var rowH = stacked ? Math.round(baseY + 16 * s) : 0;
+  var svgH = stacked ? (rowH * 2 + Math.round(4 * s)) : Math.round(baseY + 14 * s);
+  var measureW = stacked ? (w - padL - padR) : (w - padL - padR) / 2;
+  var usable = w - padL - padR;
+  ST.W = w; ST.s = s; ST.stacked = stacked; ST.baseY = baseY; ST.rowH = rowH;
+  ST.H = svgH; ST.padL = padL; ST.padR = padR; ST.usable = usable; ST.halfW = measureW;
+  ST.labelY = stacked ? 12 : Math.round(10 + 3 * s);
   ST.labelMode = labelMode;
-  ST.s = s;
   staffSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + svgH);
   staffSvg.style.height = svgH + 'px';
   staffWrap.style.height = svgH + 'px';
   __om.staffH = svgH;
   __om.staffLabelMode = labelMode;
-  __om.pxPerBeatStaff = +((halfW - 12 * s) / 4).toFixed(3);
+  __om.staffStacked = stacked;
+  __om.pxPerBeatStaff = +((measureW - 12 * s) / 4).toFixed(3);
 
   var rx = 9.0 * s, ry = 6.7 * s, stemLen = 46 * s, beamT = 6.0 * s, stemDx = rx * 0.74;
-  var stemTop = baseY - stemLen;
-  var beatW = (halfW - 12 * s) / 4;
-  function xOf(m, b){ return padL + m * halfW + 6 * s + (b / 4) * (halfW - 12 * s); }
+  var beatW = (measureW - 12 * s) / 4;
+  function rowOff(m){ return stacked ? m * rowH : 0; }
+  function xOf(m, b){ return padL + (stacked ? 0 : m * measureW) + 6 * s + (b / 4) * (measureW - 12 * s); }
 
-  var out = [], beamOut = [], noteOut = [], lyOut = [], notes = [];
-  var lw = (2.2 * s).toFixed(2), topY = (baseY - 17 * s).toFixed(1), botY = (baseY + 17 * s).toFixed(1);
+  var out = [], beamOut = [], noteOut = [], notes = [];
+  var lw = (2.2 * s).toFixed(2);
+  var rows = stacked ? 2 : 1;
+  for (var rr = 0; rr < rows; rr++){
+    var ly = rowOff(rr) + baseY;
+    var topY = (ly - 17 * s).toFixed(1), botY = (ly + 17 * s).toFixed(1);
+    /* staff line + barlines: ||  measure  |  */
+    out.push('<line x1="0" y1="' + ly.toFixed(1) + '" x2="' + w + '" y2="' + ly.toFixed(1) + '" stroke="#17191E" stroke-width="' + lw + '"/>');
+    out.push('<line x1="' + (8 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (8 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.3 * s).toFixed(2) + '"/>');
+    out.push('<line x1="' + (14 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (14 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.3 * s).toFixed(2) + '"/>');
+    if (!stacked){
+      var cLine = (padL + measureW).toFixed(1);
+      out.push('<line x1="' + cLine + '" y1="' + topY + '" x2="' + cLine + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.2 * s).toFixed(2) + '"/>');
+    }
+    out.push('<line x1="' + (w - 4 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (w - 4 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.6 * s).toFixed(2) + '"/>');
+  }
 
-  /* staff line + barlines: ||  measure 1  |  measure 2  | */
-  out.push('<line x1="0" y1="' + baseY + '" x2="' + w + '" y2="' + baseY + '" stroke="#17191E" stroke-width="' + lw + '"/>');
-  out.push('<line x1="' + (8 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (8 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.3 * s).toFixed(2) + '"/>');
-  out.push('<line x1="' + (14 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (14 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.3 * s).toFixed(2) + '"/>');
-  var cLine = (padL + halfW).toFixed(1);
-  out.push('<line x1="' + cLine + '" y1="' + topY + '" x2="' + cLine + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.2 * s).toFixed(2) + '"/>');
-  out.push('<line x1="' + (w - 4 * s).toFixed(1) + '" y1="' + topY + '" x2="' + (w - 4 * s).toFixed(1) + '" y2="' + botY + '" stroke="#17191E" stroke-width="' + (2.6 * s).toFixed(2) + '"/>');
-
-  /* tiny muted labels above each half */
-  var lblFs = (12.5 * s).toFixed(1);
+  /* tiny muted labels: 듣기 / 따라치기 */
   if (labelMode === 'call'){
-    out.push('<text class="mlbl" data-m="L" x="' + (padL + halfW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">듣기</text>');
-    out.push('<text class="mlbl" data-m="R" x="' + (padL + halfW + halfW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">따라치기</text>');
+    if (stacked){
+      out.push('<text class="mlbl" data-m="L" x="4" y="' + ST.labelY + '" text-anchor="start" font-size="11">듣기</text>');
+      out.push('<text class="mlbl" data-m="R" x="4" y="' + (rowH + ST.labelY) + '" text-anchor="start" font-size="11">따라치기</text>');
+    } else {
+      var lblFs = (12.5 * s).toFixed(1);
+      out.push('<text class="mlbl" data-m="L" x="' + (padL + measureW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">듣기</text>');
+      out.push('<text class="mlbl" data-m="R" x="' + (padL + measureW + measureW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">따라치기</text>');
+    }
   } else if (labelMode === 'cont'){
-    out.push('<text class="mlbl" data-m="B" x="' + (w / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">따라치기</text>');
+    if (stacked){
+      out.push('<text class="mlbl" data-m="B" x="4" y="' + ST.labelY + '" text-anchor="start" font-size="11">따라치기</text>');
+    } else {
+      out.push('<text class="mlbl" data-m="B" x="' + (w / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + (12.5 * s).toFixed(1) + '">따라치기</text>');
+    }
   }
 
   var restQ = restQuarterD(s);
-  function quarterRest(x){
-    return '<g transform="translate(' + x.toFixed(2) + ' ' + baseY + ')"><path d="' + restQ + '" fill="none" stroke="#17191E" stroke-width="' + (3 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  function quarterRest(x, by){
+    return '<g transform="translate(' + x.toFixed(2) + ' ' + by.toFixed(1) + ')"><path d="' + restQ + '" fill="none" stroke="#17191E" stroke-width="' + (3 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
   }
 
   var defs = [defL, defR];
   for (var m = 0; m < 2; m++){
     var def = defs[m];
+    var by = rowOff(m) + baseY;
+    var stemTop = by - stemLen;
     for (var b = 0; b < 4; b++){
-      if (!def){ out.push(quarterRest(xOf(m, b + 0.5))); continue; }
+      if (!def){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
       var cid = def.beats[b], cell = CELLS[cid] || CELLS.q, stp = cell.steps, n = stp.length;
-      if (n === 0){ out.push(quarterRest(xOf(m, b + 0.5))); continue; }
+      if (n === 0){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
       if (stp[0] > 0){
         var rcx = xOf(m, b) + (stp[0] / 12) * 0.5 * beatW;
         var glyph = (stp[0] <= 3) ? rest16Glyph(s) : rest8Glyph(s);
-        out.push('<g transform="translate(' + rcx.toFixed(2) + ' ' + baseY + ')">' + glyph + '</g>');
+        out.push('<g transform="translate(' + rcx.toFixed(2) + ' ' + by.toFixed(1) + ')">' + glyph + '</g>');
       }
       var xs = [], durs = [], nidx = [], k;
       for (k = 0; k < n; k++){
@@ -1135,8 +1126,7 @@ function renderStaff(defL, defR, labelMode){
         xs.push(xOf(m, sb));
         durs.push(((k + 1 < n ? stp[k + 1] : 12) - stp[k]) / 12);
         nidx.push(notes.length);
-        notes.push({ m: m, beat: sb, x: xs[k], dur: durs[k], cell: cid, k: k,
-                     syll: (def.syll && def.syll.length) ? def.syll[k % def.syll.length] : '' });
+        notes.push({ m: m, beat: sb, x: xs[k], dur: durs[k], cell: cid, k: k });
       }
       if (n >= 2){
         var x0s = xs[0] + stemDx, xns = xs[n - 1] + stemDx;
@@ -1175,9 +1165,9 @@ function renderStaff(defL, defR, labelMode){
         var dotted = Math.abs(durs[k2] - 0.75) < 0.01;
         var flagged = (n === 1 && durs[0] <= 0.51);
         var html = '<g class="nt" data-i="' + ni + '" transform="translate(' + xs[k2].toFixed(2) + ' 0)"><g class="nk">'
-          + '<circle class="halo" cx="0" cy="' + baseY + '" r="' + (15 * s).toFixed(1) + '"/>'
-          + '<ellipse class="nh" cx="0" cy="' + baseY + '" rx="' + rx.toFixed(2) + '" ry="' + ry.toFixed(2) + '" transform="rotate(-22 0 ' + baseY + ')"/>'
-          + '<line class="stm" x1="' + stemDx.toFixed(2) + '" y1="' + (baseY - ry * 0.2).toFixed(2) + '" x2="' + stemDx.toFixed(2) + '" y2="' + stemTop.toFixed(2) + '" stroke-width="' + (2.1 * s).toFixed(2) + '"/>';
+          + '<circle class="halo" cx="0" cy="' + by.toFixed(1) + '" r="' + (15 * s).toFixed(1) + '"/>'
+          + '<ellipse class="nh" cx="0" cy="' + by.toFixed(1) + '" rx="' + rx.toFixed(2) + '" ry="' + ry.toFixed(2) + '" transform="rotate(-22 0 ' + by.toFixed(1) + ')"/>'
+          + '<line class="stm" x1="' + stemDx.toFixed(2) + '" y1="' + (by - ry * 0.2).toFixed(2) + '" x2="' + stemDx.toFixed(2) + '" y2="' + stemTop.toFixed(2) + '" stroke-width="' + (2.1 * s).toFixed(2) + '"/>';
         if (flagged){
           html += '<path class="flg" d="M ' + stemDx.toFixed(2) + ' ' + stemTop.toFixed(2)
             + ' C ' + (stemDx + 10 * s).toFixed(2) + ' ' + (stemTop + 6 * s).toFixed(2)
@@ -1185,26 +1175,22 @@ function renderStaff(defL, defR, labelMode){
             + ' ' + (stemDx + 4 * s).toFixed(2) + ' ' + (stemTop + 23 * s).toFixed(2)
             + '" fill="none" stroke="currentColor" stroke-width="' + (2.6 * s).toFixed(2) + '" stroke-linecap="round"/>';
         }
-        if (dotted) html += '<circle class="dt" cx="' + (rx + 5.5 * s).toFixed(2) + '" cy="' + (baseY - 1.2 * s).toFixed(2) + '" r="' + (2.5 * s).toFixed(2) + '"/>';
+        if (dotted) html += '<circle class="dt" cx="' + (rx + 5.5 * s).toFixed(2) + '" cy="' + (by - 1.2 * s).toFixed(2) + '" r="' + (2.5 * s).toFixed(2) + '"/>';
         html += '</g></g>';
         noteOut.push(html);
-        if (notes[ni].syll){
-          lyOut.push('<text class="ly" x="' + xs[k2].toFixed(2) + '" y="' + ST.lyY + '" text-anchor="middle" font-size="' + (13.5 * s).toFixed(1) + '">' + notes[ni].syll + '</text>');
-        }
       }
     }
   }
 
-  staffSvg.innerHTML = out.join('') + '<g class="beams" fill="#17191E">' + beamOut.join('') + '</g>' + noteOut.join('') + '<g class="lyrics">' + lyOut.join('') + '</g>';
+  staffSvg.innerHTML = out.join('') + '<g class="beams" fill="#17191E">' + beamOut.join('') + '</g>' + noteOut.join('');
   ST.notes = notes;
   ST.els = [];
   var ntEls = staffSvg.querySelectorAll('.nt');
   for (var q = 0; q < ntEls.length; q++) ST.els.push(ntEls[q]);
   ST.onIdx = -1;
-  playhead.style.top = (baseY - 16 * s) + 'px';
   playhead.style.height = (32 * s) + 'px';
-  __om.staffNotes = notes.map(function (nt){ return { m: nt.m, beat: +nt.beat.toFixed(3), x: +nt.x.toFixed(1), cell: nt.cell, syll: nt.syll, dur: +nt.dur.toFixed(3) }; });
-  __om.staffRhythm = defR ? defR.word : null;
+  __om.staffNotes = notes.map(function (nt){ return { m: nt.m, beat: +nt.beat.toFixed(3), x: +nt.x.toFixed(1), cell: nt.cell, dur: +nt.dur.toFixed(3) }; });
+  __om.staffRhythm = null;
   __om.activeNote = -1;
 }
 
@@ -1212,12 +1198,20 @@ function setPlayhead(frac, turn){
   frac = clamp(frac, 0, 1);
   var m = frac < 0.5 ? 0 : 1;
   var local = frac < 0.5 ? frac * 2 : (frac - 0.5) * 2;
-  var x = ST.padL + m * ST.halfW + 6 * ST.s + local * (ST.halfW - 12 * ST.s);
-  playhead.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+  var x, y;
+  if (ST.stacked){
+    x = ST.padL + 6 * ST.s + local * (ST.halfW - 12 * ST.s);
+    y = m * ST.rowH + ST.baseY - 16 * ST.s;
+  } else {
+    x = ST.padL + m * ST.halfW + 6 * ST.s + local * (ST.halfW - 12 * ST.s);
+    y = ST.baseY - 16 * ST.s;
+  }
+  playhead.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
   var cl = 'playhead on ' + turn;
   if (playhead.className !== cl) playhead.className = cl;
   __om.playheadTurn = turn;
 }
+
 function setTurn(turn){
   if (curTurn === turn) return;
   curTurn = turn;
@@ -1446,8 +1440,7 @@ function updateCombo(){
 }
 function updateStageLabel(){
   var si = clamp(__om.stageIndex || 0, 0, stages.length - 1);
-  var st = stages[si];
-  stStage.textContent = (si + 1) + ' / ' + stages.length + ' · ' + (st ? st.word : '');
+  stStage.textContent = (si + 1) + ' / ' + stages.length;
 }
 
 function judgeHit(h, grade, dt){
@@ -1683,10 +1676,10 @@ function showResult(){
     var st = stages[i];
     var ok = st.perfect + st.good;
     var ratio = st.total ? ok / st.total : 0;
-    out.push('<span' + (ratio < 0.6 ? ' class="low"' : '') + '>' + st.word + ' ' + ok + '/' + st.total + '</span>');
+    out.push('<span' + (ratio < 0.6 ? ' class="low"' : '') + '>' + (st.code || (i + 1)) + ' ' + ok + '/' + st.total + '</span>');
   }
   $('resBreak').innerHTML = out.join('');
-  __om.breakdown = stages.map(function (s){ return { word: s.word, perfect: s.perfect, good: s.good, miss: s.miss, total: s.total }; });
+  __om.breakdown = stages.map(function (s){ return { code: s.code, perfect: s.perfect, good: s.good, miss: s.miss, total: s.total }; });
 }
 
 /* =========================================================
@@ -1798,17 +1791,13 @@ function syncUI(){
   btnSound.setAttribute('aria-pressed', cfg.sound ? 'true' : 'false');
   btnSound.className = 'pill' + (cfg.sound ? '' : ' off');
   btnSound.innerHTML = '<span class="led"></span>' + (cfg.sound ? '소리' : '소리 끔');
-  btnLyrics.setAttribute('aria-pressed', cfg.lyrics ? 'true' : 'false');
-  btnLyrics.className = 'pill' + (cfg.lyrics ? '' : ' off');
   btnRec.setAttribute('aria-pressed', app.record ? 'true' : 'false');
   btnRec.className = 'pill' + (app.record ? ' on' : '');
-  document.body.classList.toggle('no-lyrics', !cfg.lyrics);
   __om.mode = cfg.single !== null ? 'single' : cfg.mode;
   __om.single = cfg.single;
   __om.bpm = cfg.bpm;
   __om.style = cfg.style;
   __om.soundOn = cfg.sound;
-  __om.lyricsOn = cfg.lyrics;
 }
 
 function bindUI(){
@@ -1853,9 +1842,6 @@ function bindUI(){
   btnSound.addEventListener('click', function () {
     cfg.sound = !cfg.sound;
     ensureAudio(); applySound(); saveSettings(); syncUI();
-  });
-  btnLyrics.addEventListener('click', function () {
-    cfg.lyrics = !cfg.lyrics; saveSettings(); syncUI();
   });
   btnRec.addEventListener('click', function () { setRecord(!app.record); syncUI(); });
   btnExitRec.addEventListener('click', function () { setRecord(false); syncUI(); });
