@@ -142,7 +142,7 @@ body.rec .watermark{display:block}
 /* ---------- title screen ---------- */
 .screen{position:absolute;inset:0;z-index:30}
 .title{display:flex;justify-content:center;overflow:hidden;
-  background:linear-gradient(180deg,rgba(234,235,238,.97) 0%,rgba(233,235,238,.93) 40%,rgba(232,234,238,.6) 64%,rgba(232,234,238,0) 86%)}
+  background:linear-gradient(180deg,rgba(234,235,238,.98) 0%,rgba(233,235,238,.96) 32%,rgba(233,235,238,.88) 41%,rgba(233,235,238,.52) 47%,rgba(233,235,238,.14) 53%,rgba(233,235,238,0) 59%)}
 .titleInner{width:min(94vw,780px);margin-top:clamp(18px,3.4vh,44px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .tTitle{margin:0;font-size:clamp(30px,3.1vw,42px);font-weight:900;letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
 .tTitle em{font-style:normal;color:var(--coral)}
@@ -166,13 +166,15 @@ body.rec .watermark{display:block}
 .btnStart:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(228,87,61,.34)}
 .btnStart:active{transform:scale(.97)}
 @media (max-width:640px){
-  .titleInner{margin-top:clamp(30px,5vh,52px)}
+  .titleInner{margin-top:clamp(58px,8.2vh,82px)}
   .tTitle{font-size:29px}
-  .tSub{margin-top:6px}
+  .tSub{margin-top:5px}
   .modeRow{margin-top:10px;gap:6px}
   .modePill{padding:8px 11px}
   .chips{margin-top:9px;gap:5px}
-  .chip{padding:6px 9px}
+  .chip{padding:5px 8px;font-size:11.5px}
+  .chip i{font-size:.8em;margin-left:2px}
+  .chipRow{gap:5px}
   .bpmRow{margin-top:7px}
   .bpm{padding:6px 12px}
   .btnStart{margin-top:10px;padding:12px 38px}
