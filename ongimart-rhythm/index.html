@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8EB">
-<title>온기 마트 리듬 알바 v8 — 듣고 따라치기 리듬 스캔 | 온기장이 음악놀이 (@ongijang)</title>
+<title>온기 마트 리듬 알바 v8 — 듣고 따라치기 리듬 놀이 | 온기장이 음악놀이 (@ongijang)</title>
 <style>
 :root{
   --ink:#1B1B1F; --ink2:#33323A; --muted:#8A7C70; --faint:#A99C8E;
@@ -13,8 +13,9 @@
   --pill-bg:#FFFDF6; --pill-bd:#1B1B1F;
   --belt-top:70%;
   --belt-h:clamp(34px,5.2vh,50px);
-  --cashier-w:clamp(150px,15.6vw,214px);
-  --cust-w:clamp(130px,13.4vw,184px);
+  --giver-w:clamp(130px,13.4vw,184px);
+  --bagger-w:clamp(150px,15.6vw,214px);
+  --bag-w:clamp(60px,calc(var(--bagger-w) * 0.56),116px);
   --staff-w:min(82vw,1000px);
   --staff-top:clamp(58px,8.4vh,76px);
   --mon-w:clamp(76px,9vw,110px);
@@ -24,7 +25,7 @@
 @media (max-width:640px){
   :root{
     --staff-w:94vw; --staff-top:clamp(68px,8.8vh,90px);
-    --cashier-w:clamp(112px,29vw,134px); --cust-w:clamp(84px,22vw,104px);
+    --giver-w:clamp(84px,22vw,104px); --bagger-w:clamp(112px,29vw,134px);
     --mon-w:clamp(58px,16vw,72px);
     --cL:1.85; --cR:0.9;
     --veil1:44%; --veil2:48%; --veil3:53%; --veil4:58%;
@@ -121,17 +122,19 @@ body[data-screen="title"] .staffWrap,body[data-screen="result"] .staffWrap{opaci
 .char[data-mood="happy"] [data-m~="happy"],
 .char[data-mood="oops"] [data-m~="oops"],
 .char[data-mood="cheer"] [data-m~="cheer"]{display:inline}
-.cust{left:clamp(8px,1.4vw,20px);width:var(--cust-w);height:calc(var(--cust-w) * 460 / 400);top:calc(var(--belt-top) + 10px - var(--cust-w) * 460 / 400)}
-.cashier{left:calc(57.5% + 24px);width:var(--cashier-w);height:calc(var(--cashier-w) * 500 / 400);top:calc(var(--belt-top) + 26px - var(--cashier-w) * 500 / 400)}
-.cust.place svg{animation:custPlace .2s ease-out}
-@keyframes custPlace{0%{transform:scale(1,1) translateY(0)}30%{transform:scale(1.07,.92) translateY(3px)}62%{transform:scale(.985,1.03) translateY(-2px)}100%{transform:scale(1,1) translateY(0)}}
-.cashier svg.scan{animation:cashScan .16s ease-out}
-@keyframes cashScan{0%{transform:rotate(0deg) translateY(0)}40%{transform:rotate(-1.6deg) translateY(-4px)}100%{transform:rotate(0deg) translateY(0)}}
-@media (max-width:640px){
-  .cashier{left:calc(67.3% + 2px)}
-}
+.giver{left:clamp(8px,1.4vw,20px);width:var(--giver-w);height:calc(var(--giver-w) * 500 / 400);top:calc(var(--belt-top) + 10px - var(--giver-w) * 500 / 400)}
+.bagger{right:clamp(10px,2.6vw,34px);width:var(--bagger-w);height:calc(var(--bagger-w) * 460 / 400);top:calc(var(--belt-top) + 14px - var(--bagger-w) * 460 / 400)}
+.giver.place svg{animation:giverPlace .22s ease-out}
+@keyframes giverPlace{0%{transform:scale(1,1) translateY(0)}30%{transform:scale(1.05,.94) translate(3px,2px)}62%{transform:scale(.99,1.02) translate(1px,-1px)}100%{transform:scale(1,1) translateY(0)}}
+.bagger svg.pouch{animation:baggerPouch .26s cubic-bezier(.2,1.5,.4,1)}
+@keyframes baggerPouch{0%{transform:scale(1,1) translateY(0)}35%{transform:scale(1.04,.95) translateY(2px)}70%{transform:scale(.99,1.03) translateY(-2px)}100%{transform:scale(1,1) translateY(0)}}
+/* ---------- shopping bag (held open by the bagger on the right) ---------- */
+.bagWrap{position:absolute;z-index:7;width:var(--bag-w);pointer-events:none;transform:translateX(-50%);will-change:transform}
+.bagWrap svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
+.bagWrap.pop svg{animation:bagBounce .34s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bagBounce{0%{transform:scale(1,1) translateY(0)}20%{transform:scale(1.09,.9) translateY(5px)}52%{transform:scale(.97,1.05) translateY(-4px)}78%{transform:scale(1.02,.99) translateY(1px)}100%{transform:scale(1,1) translateY(0)}}
 
-.monitor{position:absolute;right:clamp(14px,5vw,92px);width:var(--mon-w);height:calc(var(--mon-w) * 0.843);top:calc(var(--belt-top) - var(--mon-w) * 0.843 + 6px);z-index:4;pointer-events:none}
+.monitor{position:absolute;right:calc(clamp(10px,2.6vw,34px) + var(--bagger-w) + 20px);width:var(--mon-w);height:calc(var(--mon-w) * 0.843);top:calc(var(--belt-top) - var(--mon-w) * 0.843 + 6px);z-index:4;pointer-events:none}
 .monitor svg{display:block;width:100%;height:100%;overflow:visible}
 @media (max-width:640px){ .monitor{display:none} }
 
@@ -156,11 +159,11 @@ body[data-screen="title"] .staffWrap,body[data-screen="result"] .staffWrap{opaci
   55%{opacity:1;transform:scale(1.12) translateY(0)}
   100%{opacity:1;transform:scale(1) translateY(0)}
 }
-.item.hit svg{animation:itemPop .24s ease-out forwards}
-@keyframes itemPop{
-  0%{opacity:1;transform:scale(1)}
-  30%{opacity:1;transform:scale(1.14)}
-  100%{opacity:0;transform:scale(.68)}
+.item.hit svg{animation:itemBag .26s cubic-bezier(.35,0,.6,1) forwards}
+@keyframes itemBag{
+  0%{opacity:1;transform:scale(1) translateY(0) rotate(0deg)}
+  30%{opacity:1;transform:scale(1.1) translateY(-12px) rotate(-5deg)}
+  100%{opacity:0;transform:scale(.5) translateY(20px) rotate(7deg)}
 }
 .item.missed svg{filter:grayscale(.75);opacity:.38}
 
@@ -169,8 +172,10 @@ body[data-screen="title"] .staffWrap,body[data-screen="result"] .staffWrap{opaci
 .fxSvg .beamG{opacity:0}
 .fxSvg .beamG.on{animation:fxFade .2s ease-out forwards}
 .fxSvg .beamG.on .spark{animation:sparkPop .3s ease-out forwards}
+.fxSvg .beamG.on .ring{animation:ringPop .34s ease-out forwards}
 @keyframes fxFade{0%{opacity:0} 12%{opacity:1} 100%{opacity:0}}
 @keyframes sparkPop{0%{opacity:0;transform:scale(.35)} 25%{opacity:1;transform:scale(1.05)} 100%{opacity:0;transform:scale(1.55)}}
+@keyframes ringPop{0%{opacity:0;transform:scale(.3)} 25%{opacity:.95} 100%{opacity:0;transform:scale(1.5)}}
 
 /* ---------- watermark ---------- */
 .watermark{display:none;position:absolute;left:16px;bottom:14px;z-index:45;font-size:13px;font-weight:800;color:rgba(27,27,31,.55);letter-spacing:.01em;pointer-events:none}
@@ -180,18 +185,21 @@ body.rec .watermark{display:block}
 .screen{position:absolute;inset:0;z-index:30}
 .title{display:flex;justify-content:center;overflow:hidden;
   background:linear-gradient(180deg,rgba(255,249,238,.99) 0%,rgba(255,248,235,.96) 24%,rgba(255,248,235,.86) var(--veil1),rgba(255,248,235,.46) var(--veil2),rgba(255,248,235,.1) var(--veil3),rgba(255,248,235,0) var(--veil4))}
-.titleInner{width:min(94vw,780px);margin-top:clamp(12px,1.9vh,22px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.titleInner{width:min(94vw,900px);margin-top:clamp(12px,1.9vh,22px);display:flex;flex-direction:column;align-items:center;text-align:center}
 .tTitle{margin:0;font-size:clamp(28px,2.85vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.06;color:var(--ink)}
 .tTitle em{font-style:normal;color:var(--coral)}
 .tSub{margin:3px 0 0;font-size:clamp(12px,1.15vw,13px);font-weight:700;color:var(--muted)}
-.modeRow{margin-top:clamp(6px,1vh,9px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.modePill{border:2.5px solid var(--ink);background:#FFFDF6;color:var(--ink);font:800 clamp(12.5px,1.15vw,13.5px)/1 inherit;padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:background .15s,color .15s,border-color .15s,transform .1s}
-.modePill span{font-weight:700;color:#A2958A;font-size:.86em;margin-left:2px}
+.stageRow{margin-top:clamp(8px,1.3vh,13px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.modePill{border:2.5px solid var(--ink);background:#FFFDF6;color:var(--ink);font:800 clamp(12.5px,1.1vw,13.5px)/1 inherit;padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:background .15s,color .15s,border-color .15s,transform .1s}
 .modePill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FFF8EB}
-.modePill[aria-pressed="true"] span{color:rgba(255,248,235,.72)}
-.styleRow{margin-top:clamp(6px,1vh,10px)}
-.stylePill{background:#EAF7FF}
-.stylePill[aria-pressed="true"]{background:var(--teal);border-color:var(--ink);color:#FFFDF6}
+.modePill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.stagePill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 8px}
+.stagePill .pillIco{width:34px;height:17px;flex:none;display:block;overflow:visible}
+.stagePill .pillMain{font-weight:900;letter-spacing:-.01em}
+.stagePill .pillSub{font-weight:700;color:#A2958A;font-size:.8em}
+.stagePill[aria-pressed="true"] .pillSub{color:rgba(255,248,235,.72)}
+.tempoWrap{margin-top:clamp(10px,1.5vh,15px);padding-top:clamp(8px,1.2vh,12px);border-top:2px dashed #E3D3B9;display:flex;justify-content:center;width:min(88%,560px)}
+.tempoWrap .bpmRow{margin-top:0}
 .chips{margin-top:clamp(5px,0.8vh,8px);display:flex;flex-direction:column;gap:5px;align-items:center;width:100%}
 .chipRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px}
 .chipLbl{font-size:11px;font-weight:800;color:var(--muted);margin-right:1px;white-space:nowrap}
@@ -206,19 +214,18 @@ body.rec .watermark{display:block}
 .btnStart:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
 .btnStart:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 @media (max-width:640px){
-  .titleInner{margin-top:52px;width:96vw}
+  .titleInner{margin-top:44px;width:96vw}
   .tTitle{font-size:28px}
   .tSub{margin-top:4px;font-size:12px}
-  .modeRow{margin-top:8px;gap:5px}
-  .modePill{padding:7px 10px;font-size:12px}
-  .chips{margin-top:7px;gap:4px}
-  .chip{padding:4px 6px;font-size:10.5px}
-  .chip i{font-size:.76em;margin-left:2px}
-  .chipRow{gap:3px}
-  .chipLbl{font-size:10px;margin-right:0}
-  .bpmRow{margin-top:6px}
-  .bpm{padding:6px 12px}
-  .btnStart{margin-top:9px;padding:11px 36px}
+  .stageRow{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:94vw}
+  .stagePill{flex-direction:column;gap:1px;padding:6px 4px;font-size:12px;justify-content:center}
+  .stagePill .pillIco{width:40px;height:19px}
+  .stagePill .pillSub{font-size:10.5px}
+  .tempoWrap{margin-top:10px;padding-top:9px;width:94vw}
+  .bpmRow{margin-top:6px;gap:5px}
+  .chipLbl{font-size:11px;margin-right:0}
+  .bpm{padding:6px 10px;font-size:12px}
+  .btnStart{margin-top:10px;padding:11px 36px}
   .judge{font-size:20px}
 }
 
@@ -267,7 +274,7 @@ body.rec .watermark{display:block}
   </div>
 
   <div class="status" id="status" aria-live="off">
-    <span id="stStage">1 / 4</span><span class="sep">·</span><span id="stCombo"><b>0</b> 콤보</span>
+    <span id="stStage">4분음표</span><span class="sep">·</span><span id="stCombo"><b>0</b> 콤보</span>
   </div>
 
   <div class="staffWrap" id="staffWrap" data-turn="count">
@@ -278,8 +285,7 @@ body.rec .watermark{display:block}
   <div class="hint" id="hint">화면 탭 또는 스페이스</div>
   <div class="judge" id="judge" aria-live="polite"></div>
 
-  <div class="char cust" id="custWrap" data-mood="idle" aria-hidden="true"></div>
-  <div class="char cashier" id="cashierWrap" data-mood="idle" aria-hidden="true"><svg class="ch-svg" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g stroke="#1B1B1F" stroke-linejoin="round" stroke-linecap="round">
+  <div class="char giver" id="giverWrap" data-mood="idle" aria-hidden="true"><svg class="ch-svg" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g stroke="#1B1B1F" stroke-linejoin="round" stroke-linecap="round">
 <!-- fluffy green hair (outline pass then fill pass) -->
 <g fill="#1B1B1F"><ellipse cx="200" cy="135" rx="116" ry="96"/><circle cx="112" cy="102" r="44"/><circle cx="150" cy="58" r="46"/><circle cx="202" cy="42" r="48"/><circle cx="252" cy="58" r="46"/><circle cx="290" cy="102" r="44"/></g>
 <g fill="#3DC77B" stroke="none"><ellipse cx="200" cy="135" rx="112" ry="92"/><circle cx="112" cy="102" r="40"/><circle cx="150" cy="58" r="42"/><circle cx="202" cy="42" r="44"/><circle cx="252" cy="58" r="42"/><circle cx="290" cy="102" r="40"/></g>
@@ -331,18 +337,29 @@ body.rec .watermark{display:block}
 <path d="M 130 292 Q 96 318 84 376" fill="none" stroke="#6EC4FF" stroke-width="30"/>
 <path d="M 88 356 L 80 372" fill="none" stroke="#FFD84D" stroke-width="18"/>
 <circle cx="82" cy="394" r="20" fill="#FFE0C2" stroke-width="7"/>
-<!-- right arm + scanner -->
-<path d="M 276 294 Q 312 282 322 240" fill="none" stroke="#1B1B1F" stroke-width="42"/>
-<path d="M 276 294 Q 312 282 322 240" fill="none" stroke="#6EC4FF" stroke-width="30"/>
-<g transform="translate(305 215) rotate(-28)">
-<rect x="-70" y="-24" width="118" height="48" rx="14" fill="#FFD84D" stroke-width="7"/>
-<rect x="-94" y="-16" width="28" height="32" rx="8" fill="#2EC4B6" stroke-width="7"/>
-<circle cx="-88" cy="0" r="6.5" fill="#1B1B1F" stroke="none"/>
-<rect x="16" y="-12" width="18" height="24" rx="6" fill="#F2664E" stroke-width="5"/>
-<path d="M -50 -13 L 6 -13" fill="none" stroke="#FFF3B8" stroke-width="5"/>
-</g>
-<circle cx="322" cy="230" r="19" fill="#FFE0C2" stroke-width="7"/>
+<!-- right arm reaching out to place groceries on the belt -->
+<path d="M 276 294 Q 332 308 348 366" fill="none" stroke="#1B1B1F" stroke-width="42"/>
+<path d="M 276 294 Q 332 308 348 366" fill="none" stroke="#6EC4FF" stroke-width="30"/>
+<path d="M 340 342 L 350 362" fill="none" stroke="#FFD84D" stroke-width="18"/>
+<circle cx="354" cy="384" r="20" fill="#FFE0C2" stroke-width="7"/>
 </g></svg></div>
+
+  <div class="char bagger" id="baggerWrap" data-mood="idle" aria-hidden="true"></div>
+
+  <div class="bagWrap" id="bagWrap" aria-hidden="true"><svg class="bagSvg" viewBox="0 0 200 236" aria-hidden="true" focusable="false">
+<!-- handles -->
+<path d="M 58 70 C 58 6 142 6 142 70" fill="none" stroke="#1B1B1F" stroke-width="15" stroke-linecap="round"/>
+<path d="M 58 70 C 58 6 142 6 142 70" fill="none" stroke="#2EC4B6" stroke-width="7" stroke-linecap="round"/>
+<!-- back rim + dark opening -->
+<path d="M 24 56 L 176 56 L 176 74 Q 100 92 24 74 Z" fill="#FFE7A6" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"/>
+<path d="M 32 61 L 168 61 L 168 73 Q 100 90 32 73 Z" fill="#8A5A33"/>
+<!-- front panel -->
+<path d="M 26 80 Q 100 100 174 80 L 164 212 Q 162 225 149 225 L 51 225 Q 38 225 36 212 Z" fill="#FFD98A" stroke="#1B1B1F" stroke-width="6" stroke-linejoin="round"/>
+<path d="M 52 104 L 50 214 L 60 214 L 60 104 Z" fill="#F7C46B" opacity=".6"/>
+<path d="M 148 104 L 150 214 L 140 214 L 140 104 Z" fill="#F7C46B" opacity=".6"/>
+<!-- heart patch -->
+<path transform="translate(100 156)" d="M 0 14 C -17 0 -22 -14 -11 -21 C -4 -25 0 -19 0 -14 C 0 -19 4 -25 11 -21 C 22 -14 17 0 0 14 Z" fill="#F2664E" stroke="#1B1B1F" stroke-width="5" stroke-linejoin="round"/>
+</svg></div>
 
   <div class="monitor" aria-hidden="true">
     <svg viewBox="0 0 140 118" focusable="false">
@@ -361,15 +378,8 @@ body.rec .watermark{display:block}
   <div class="items" id="items" aria-hidden="true"></div>
 
   <svg class="fxSvg" id="fxSvg" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FF9A85"/>
-        <stop offset="100%" stop-color="#FF5A40"/>
-      </linearGradient>
-    </defs>
     <g class="beamG" id="beamG">
-      <line id="beamGlow" x1="0" y1="0" x2="0" y2="0" stroke="#FF6A52" stroke-width="12" stroke-linecap="round" opacity=".28"/>
-      <line id="beamCore" x1="0" y1="0" x2="0" y2="0" stroke="url(#beamGrad)" stroke-width="4.5" stroke-linecap="round"/>
+      <circle class="ring" id="ring" cx="0" cy="0" r="18" fill="none" stroke="#FFD84D" stroke-width="5" opacity="0"/>
       <circle class="spark" id="spark" cx="0" cy="0" r="13" fill="#FF7A63" opacity="0"/>
     </g>
   </svg>
@@ -377,25 +387,24 @@ body.rec .watermark{display:block}
   <section class="screen title" id="screenTitle" aria-label="시작 화면">
     <div class="titleInner">
       <h1 class="tTitle">온기 마트 <em>리듬 알바</em></h1>
-      <p class="tSub">듣고, 따라치며 띡! 스캔해요</p>
+      <p class="tSub">듣고 따라치며 띡! 쇼핑백에 담아요</p>
 
-      <div class="modeRow styleRow" role="group" aria-label="따라치기 방식">
-        <button class="modePill stylePill" type="button" data-style="call" aria-pressed="true">듣고 따라치기 <span>(기본)</span></button>
-        <button class="modePill stylePill" type="button" data-style="continuous" aria-pressed="false">계속 치기 <span>(연속)</span></button>
+      <div class="stageRow" role="group" aria-label="단계 선택">
+        <button class="modePill stagePill" type="button" data-stage="s1" aria-pressed="true"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">1단계</b><span class="pillSub">4분음표</span></button>
+        <button class="modePill stagePill" type="button" data-stage="s2" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">2단계</b><span class="pillSub">8분음표</span></button>
+        <button class="modePill stagePill" type="button" data-stage="s3" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">3단계</b><span class="pillSub">셋잇단음표</span></button>
+        <button class="modePill stagePill" type="button" data-stage="s4" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">4단계</b><span class="pillSub">16분음표</span></button>
+        <button class="modePill stagePill" type="button" data-stage="random" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">랜덤</b><span class="pillSub">50가지</span></button>
+        <button class="modePill stagePill" type="button" data-stage="bonus" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">도전</b><span class="pillSub">고난도</span></button>
       </div>
 
-      <div class="modeRow" role="group" aria-label="놀이 선택">
-        <button class="modePill" type="button" data-mode="basic" aria-pressed="true">기본 <span>(4·8·3·16)</span></button>
-        <button class="modePill" type="button" data-mode="applied" aria-pressed="false">응용 <span>(마트 특선)</span></button>
-        <button class="modePill" type="button" data-mode="course" aria-pressed="false">전체</button>
-        <button class="modePill" type="button" data-mode="random" aria-pressed="false">랜덤</button>
-      </div>
-
-      <div class="bpmRow" role="group" aria-label="빠르기">
-        <span class="chipLbl">빠르기</span>
-        <button class="bpm" type="button" data-bpm="80" aria-pressed="false">80</button>
-        <button class="bpm" type="button" data-bpm="96" aria-pressed="true">96</button>
-        <button class="bpm" type="button" data-bpm="112" aria-pressed="false">112</button>
+      <div class="tempoWrap">
+        <div class="bpmRow" role="group" aria-label="박자">
+          <span class="chipLbl">박자</span>
+          <button class="bpm" type="button" data-bpm="76" aria-pressed="false">느리게 76</button>
+          <button class="bpm" type="button" data-bpm="92" aria-pressed="true">보통 92</button>
+          <button class="bpm" type="button" data-bpm="108" aria-pressed="false">빠르게 108</button>
+        </div>
       </div>
 
       <button class="btnStart" id="btnStart" type="button">시작</button>
@@ -480,14 +489,14 @@ body.rec .watermark{display:block}
 <path d="M 153 149 Q 167 132 181 149" fill="none" stroke-width="7"/><path d="M 219 149 Q 233 132 247 149" fill="none" stroke-width="7"/>
 <path d="M 175 168 Q 200 206 225 168 Z" fill="#FF6B7E" stroke-width="7"/>
 </g>
-<!-- left arm waving -->
-<path d="M 134 262 Q 96 240 80 214" fill="none" stroke="#1B1B1F" stroke-width="40"/>
-<path d="M 134 262 Q 96 240 80 214" fill="none" stroke="#6EC4FF" stroke-width="28"/>
-<circle cx="74" cy="204" r="18" fill="#FFE0C2" stroke-width="7"/>
-<!-- right arm reaching to the belt -->
-<path d="M 266 262 Q 312 276 334 296" fill="none" stroke="#1B1B1F" stroke-width="40"/>
-<path d="M 266 262 Q 312 276 334 296" fill="none" stroke="#6EC4FF" stroke-width="28"/>
-<circle cx="342" cy="302" r="18" fill="#FFE0C2" stroke-width="7"/>
+<!-- left arm holding the bag handle -->
+<path d="M 136 258 Q 118 310 150 350" fill="none" stroke="#1B1B1F" stroke-width="40"/>
+<path d="M 136 258 Q 118 310 150 350" fill="none" stroke="#6EC4FF" stroke-width="28"/>
+<circle cx="152" cy="358" r="18" fill="#FFE0C2" stroke-width="7"/>
+<!-- right arm holding the bag handle -->
+<path d="M 264 258 Q 282 310 250 350" fill="none" stroke="#1B1B1F" stroke-width="40"/>
+<path d="M 264 258 Q 282 310 250 350" fill="none" stroke="#6EC4FF" stroke-width="28"/>
+<circle cx="248" cy="358" r="18" fill="#FFE0C2" stroke-width="7"/>
 </g></svg></div>
 
 <script>
@@ -503,19 +512,19 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.0.0', errors: [], ready: false,
+  version: '8.1.0', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
   score: 0, combo: 0, maxCombo: 0,
-  bpm: 96, mode: 'basic', single: null, counts: { perfect: 0, good: 0, miss: 0 },
-  grade: null, lastJudge: null, lastTap: null, hitLog: [],
+  bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
+  grade: null, lastJudge: null, lastTap: null, hitLog: [], bagCount: 0, lastBag: null,
   audio: 'none', songBeat: 0, playBeat: -4, barIndex: -1, stageIndex: 0, pair: -1,
-  chart: [], previews: [], stages: [], chartBeats: 0, totalBeats: 0,
+  chart: [], previews: [], stages: [], bars: [], cells50: [], chartBeats: 0, totalBeats: 0,
   staffNotes: [], activeNote: -1, turn: 'count', playheadTurn: 'count',
-  pxPerBeatStaff: 0, layout: null,
+  pxPerBeatStaff: 0, layout: null, seed: null, planKind: null,
   voiceCounts: { kick: 0, clap: 0, hat: 0, bass: 0, chord: 0, beep: 0, previewCue: 0, missTap: 0, fanfare: 0 },
   audioParams: null, lastPreview: null, lastBeep: null, placeCount: 0, lastPlace: null,
   record: false, soundOn: true, basket: 'red', mood: {},
-  itemsOnBelt: [], time: 0, seed: null
+  itemsOnBelt: [], time: 0
 };
 function logError(msg){
   try { if (__om.errors.length < 12 && __om.errors.indexOf(String(msg)) < 0) __om.errors.push(String(msg)); } catch (_) {}
@@ -528,65 +537,102 @@ try {
 } catch (_) {}
 
 /* =========================================================
-   rhythm cell library (each cell = onsets inside one beat,
-   in 1/12-beat units) + stage catalog
+   RHYTHM_CELLS_50 — 50 distinct one-beat rhythm cells (C01~C50).
+   steps: onsets inside one beat in 1/12-beat units (16th = 3, 8th = 6, triplet 8th = 4)
+   acc:   accented onset positions (same 1/12-beat units)
+   tuplet:3 -> triplet bracket "3"
    ========================================================= */
 var COUNT_BEATS = 4;
 var OUTRO_BEATS = 4;
-var BPM_CHOICES = [80, 96, 112];
-var SETTINGS_KEY = 'ongimart-rhythm-v8';
+var BPM_CHOICES = [76, 92, 108];
+var STAGE_BARS = 8;
+var SETTINGS_KEY = 'ongimart-rhythm-v8s';
 
-var CELLS = {
-  q:     { steps: [0] },           // quarter note (4beat)
-  e8:    { steps: [0, 6] },        // two 8ths (8beat)
-  tri:   { steps: [0, 4, 8] },     // triplet
-  s16:   { steps: [0, 3, 6, 9] },  // four 16ths (16beat)
-  dot:   { steps: [0, 9] },        // dotted 8th + 16th (DOT)
-  e16:   { steps: [0, 6, 9] },     // 8th + 16th + 16th (E16)
-  e16r:  { steps: [0, 3, 6] },     // 16th + 16th + 8th (E16R)
-  rdot:  { steps: [0, 3] },        // 16th + dotted 8th (RDOT)
-  sync:  { steps: [0, 3, 9] },     // 16-8-16 syncopation
-  r16_3: { steps: [3, 6, 9] },     // 16th rest + three 16ths
-  r8_8:  { steps: [6] },           // 8th rest + 8th
-  r16_8: { steps: [3, 6] },        // 16th rest + 16th + 8th
-  rest:  { steps: [] }             // quarter rest (breath)
+var RHYTHM_CELLS_50 = [
+  { id: 'C01', steps: [0],        acc: [] ,     name: '4분음표' },
+  { id: 'C02', steps: [0, 6],     acc: [],      name: '8분음표' },
+  { id: 'C03', steps: [0, 4, 8],  acc: [],      name: '셋잇단음표', tuplet: 3 },
+  { id: 'C04', steps: [0, 3, 6, 9], acc: [],    name: '16분음표' },
+  { id: 'C05', steps: [0, 9],     acc: [],      name: '점8분+16분' },
+  { id: 'C06', steps: [0, 3],     acc: [],      name: '16분+점8분' },
+  { id: 'C07', steps: [0, 6, 9],  acc: [],      name: '8+16+16' },
+  { id: 'C08', steps: [0, 3, 6],  acc: [],      name: '16+16+8' },
+  { id: 'C09', steps: [0, 3, 9],  acc: [],      name: '16-8-16' },
+  { id: 'C10', steps: [3, 6, 9],  acc: [],      name: '쉼표16+16×3' },
+  { id: 'C11', steps: [3, 6],     acc: [],      name: '쉼표16+16+8' },
+  { id: 'C12', steps: [3, 9],     acc: [],      name: '쉼표16+8+16' },
+  { id: 'C13', steps: [6, 9],     acc: [],      name: '쉼표8+16+16' },
+  { id: 'C14', steps: [6],        acc: [],      name: '쉼표8+한점' },
+  { id: 'C15', steps: [],         acc: [],      name: '한박쉼표' },
+  { id: 'C16', steps: [3],        acc: [],      name: '쉼표16+점8' },
+  { id: 'C17', steps: [9],        acc: [],      name: '마지막16분' },
+  { id: 'C18', steps: [0, 4],     acc: [],      name: '셋잇단1:2', tuplet: 3 },
+  { id: 'C19', steps: [0, 8],     acc: [],      name: '셋잇단2:1', tuplet: 3 },
+  { id: 'C20', steps: [4, 8],     acc: [],      name: '쉼표+셋잇단2', tuplet: 3 },
+  { id: 'C21', steps: [4],        acc: [],      name: '쉼표+셋잇단1', tuplet: 3 },
+  { id: 'C22', steps: [8],        acc: [],      name: '쉼표2+셋잇단1', tuplet: 3 },
+  { id: 'C23', steps: [0, 6],     acc: [6],     name: '8분음표 강세' },
+  { id: 'C24', steps: [0, 3, 6, 9], acc: [3],   name: '16분음표 강세2' },
+  { id: 'C25', steps: [0, 3, 6, 9], acc: [3, 9], name: '16분음표 강세2·4' },
+  { id: 'C26', steps: [0, 3, 6, 9], acc: [0, 6], name: '16분음표 강세1·3' },
+  { id: 'C27', steps: [0, 6, 9],  acc: [6],     name: '8+16+16 강세' },
+  { id: 'C28', steps: [0, 6, 9],  acc: [0],     name: '8+16+16 첫강세' },
+  { id: 'C29', steps: [0, 3, 6],  acc: [3],     name: '16+16+8 강세' },
+  { id: 'C30', steps: [0, 3, 6],  acc: [0],     name: '16+16+8 첫강세' },
+  { id: 'C31', steps: [0, 3, 9],  acc: [0],     name: '16-8-16 첫강세' },
+  { id: 'C32', steps: [0, 3, 9],  acc: [9],     name: '16-8-16 끝강세' },
+  { id: 'C33', steps: [0, 3, 9],  acc: [3],     name: '16-8-16 가운데강세' },
+  { id: 'C34', steps: [3, 6],     acc: [3],     name: '쉼표16+16+8 강세' },
+  { id: 'C35', steps: [3, 9],     acc: [9],     name: '쉼표16+8+16 끝강세' },
+  { id: 'C36', steps: [6, 9],     acc: [6],     name: '쉼표8+16+16 첫강세' },
+  { id: 'C37', steps: [6, 9],     acc: [9],     name: '쉼표8+16+16 끝강세' },
+  { id: 'C38', steps: [3, 6, 9],  acc: [3],     name: '쉼표16+16×3 첫강세' },
+  { id: 'C39', steps: [3, 6, 9],  acc: [6],     name: '쉼표16+16×3 가운데강세' },
+  { id: 'C40', steps: [0, 9],     acc: [9],     name: '점8+16 끝강세' },
+  { id: 'C41', steps: [0, 9],     acc: [0],     name: '점8+16 첫강세' },
+  { id: 'C42', steps: [0, 3],     acc: [3],     name: '16+점8 점8강세' },
+  { id: 'C43', steps: [0, 3],     acc: [0],     name: '16+점8 16강세' },
+  { id: 'C44', steps: [0, 6],     acc: [0],     name: '8분음표 첫강세' },
+  { id: 'C45', steps: [0, 4, 8],  acc: [4],     name: '셋잇단 가운데강세', tuplet: 3 },
+  { id: 'C46', steps: [0, 4, 8],  acc: [0, 8],  name: '셋잇단 1·3강세', tuplet: 3 },
+  { id: 'C47', steps: [4, 8],     acc: [8],     name: '쉼표+셋잇단 강세', tuplet: 3 },
+  { id: 'C48', steps: [0, 4],     acc: [4],     name: '셋잇단1:2 긴음강세', tuplet: 3 },
+  { id: 'C49', steps: [0, 8],     acc: [0],     name: '셋잇단2:1 긴음강세', tuplet: 3 },
+  { id: 'C50', steps: [0, 8],     acc: [8],     name: '셋잇단2:1 짧은음강세', tuplet: 3 }
+];
+var CELLS = {};
+for (var ci = 0; ci < RHYTHM_CELLS_50.length; ci++) CELLS[RHYTHM_CELLS_50[ci].id] = RHYTHM_CELLS_50[ci];
+var ALL_IDS = RHYTHM_CELLS_50.map(function (c){ return c.id; });
+
+/* fixed stages 1~4 (notes only) + 랜덤 (all 50 cells) + 도전 (harder cells only) */
+var STAGES = [
+  { key: 's1', label: '1단계', code: '4분음표',    cell: 'C01', item: 'pear',       size: 1.00, basket: 'red' },
+  { key: 's2', label: '2단계', code: '8분음표',    cell: 'C02', item: 'strawberry', size: 0.88, basket: 'blue' },
+  { key: 's3', label: '3단계', code: '셋잇단음표',  cell: 'C03', item: 'banana',     size: 0.78, basket: 'orange' },
+  { key: 's4', label: '4단계', code: '16분음표',   cell: 'C04', item: 'pineapple',  size: 0.66, basket: 'green' }
+];
+var ITEMS = {
+  pear: { key: 'pear', size: 1.00 }, strawberry: { key: 'strawberry', size: 0.88 }, banana: { key: 'banana', size: 0.78 },
+  pineapple: { key: 'pineapple', size: 0.66 }, galbi: { key: 'galbi', size: 0.80 }, clam: { key: 'clam', size: 0.70 },
+  coconut: { key: 'coconut', size: 0.70 }, mango: { key: 'mango', size: 0.74 }, cucumber: { key: 'cucumber', size: 0.74 },
+  ticket: { key: 'ticket', size: 0.72 }
 };
+var RANDOM_ITEM_KEYS = ['pear', 'strawberry', 'banana', 'pineapple', 'galbi', 'clam', 'coconut', 'mango', 'cucumber'];
+var BASKET_CYCLE = ['red', 'blue', 'orange', 'green'];
 
-/* 13 single-cell practice rhythms (9 foods + 4 rhythm cells) */
-var PRACTICE = [
-  { word: '배',       code: '4beat',  item: 'pear',       size: 1.00, syll: ['배'],              beats: ['q', 'q', 'q', 'q'],             basket: 'red' },
-  { word: '딸기',     code: '8beat',  item: 'strawberry', size: 0.88, syll: ['딸', '기'],        beats: ['e8', 'e8', 'e8', 'e8'],         basket: 'blue' },
-  { word: '바나나',   code: 'Triplet',item: 'banana',     size: 0.78, syll: ['바', '나', '나'],  beats: ['tri', 'tri', 'tri', 'tri'],     basket: 'orange' },
-  { word: '파인애플', code: '16beat', item: 'pineapple',  size: 0.66, syll: ['파', '인', '애', '플'], beats: ['s16', 's16', 's16', 's16'], basket: 'green' },
-  { word: '갈비',     code: 'DOT',    item: 'galbi',      size: 0.80, syll: ['갈', '비'],        beats: ['dot', 'dot', 'dot', 'dot'],     basket: 'red' },
-  { word: '봉골레',   code: 'E16',    item: 'clam',       size: 0.70, syll: ['봉', '골', '레'],  beats: ['e16', 'e16', 'e16', 'e16'],     basket: 'blue' },
-  { word: '코코넛',   code: 'E16R',   item: 'coconut',    size: 0.70, syll: ['코', '코', '넛'],  beats: ['e16r', 'e16r', 'e16r', 'e16r'], basket: 'orange' },
-  { word: '망고',     code: 'DOT',    item: 'mango',      size: 0.74, syll: ['망', '고'],        beats: ['dot', 'dot', 'dot', 'dot'],     basket: 'green' },
-  { word: '오이',     code: 'RDOT',   item: 'cucumber',   size: 0.74, syll: ['오', '이'],        beats: ['rdot', 'rdot', 'rdot', 'rdot'], basket: 'red' },
-  { word: '싱커',     code: '16-8-16',item: 'ticket',     size: 0.72, syll: [],                  beats: ['sync', 'sync', 'sync', 'sync'], basket: 'blue' },
-  { word: '쉼표16×3', code: 'R16-3',  item: 'ticket',     size: 0.72, syll: [],                  beats: ['r16_3', 'r16_3', 'r16_3', 'r16_3'], basket: 'orange' },
-  { word: '쉼표+8분', code: 'R8-8',   item: 'ticket',     size: 0.72, syll: [],                  beats: ['r8_8', 'r8_8', 'r8_8', 'r8_8'], basket: 'red' },
-  { word: '쉼표+16·8',code: 'R16-8',  item: 'ticket',     size: 0.72, syll: [],                  beats: ['r16_8', 'r16_8', 'r16_8', 'r16_8'], basket: 'green' }
+/* 도전 (extra hard) — 8 curated measures drawn ONLY from RHYTHM_CELLS_50:
+   점8분+16분 · 16분+점8분 · 16-8-16 싱커페이션 · 8+16+16 · 16+16+8 ·
+   16분 쉼표 이동 · 16분 강세 이동 · 셋잇단 2:1 / 1:2 · 셋잇단 쉼표(+강세) */
+var BONUS_MEASURES = [
+  { beats: ['C05', 'C41', 'C05', 'C40'], item: 'mango' },
+  { beats: ['C06', 'C06', 'C43', 'C42'], item: 'coconut' },
+  { beats: ['C09', 'C31', 'C32', 'C33'], item: 'clam' },
+  { beats: ['C07', 'C07', 'C08', 'C08'], item: 'cucumber' },
+  { beats: ['C10', 'C11', 'C12', 'C13'], item: 'galbi' },
+  { beats: ['C34', 'C35', 'C36', 'C37'], item: 'coconut' },
+  { beats: ['C18', 'C19', 'C48', 'C49'], item: 'mango' },
+  { beats: ['C20', 'C47', 'C21', 'C22'], item: 'clam' }
 ];
-
-/* 응용 (마트 특선): 5 mixed 4-beat measures, cells mixed within each measure */
-var MIXED = [
-  { word: '봉골레', code: 'E16믹스',   item: 'clam',     size: 0.70, syll: ['봉', '골', '레'], beats: ['e16', 'e16', 'sync', 'e16'],     basket: 'blue' },
-  { word: '코코넛', code: 'E16R믹스',  item: 'coconut',  size: 0.70, syll: ['코', '코', '넛'],  beats: ['e16r', 'e16r', 'r16_3', 'e16r'], basket: 'orange' },
-  { word: '갈비',   code: 'DOT믹스',   item: 'galbi',    size: 0.80, syll: ['갈', '비'],        beats: ['dot', 'dot', 'r16_8', 'dot'],    basket: 'red' },
-  { word: '망고',   code: 'DOT믹스',   item: 'mango',    size: 0.74, syll: ['망', '고'],        beats: ['dot', 'dot', 'rest', 'dot'],     basket: 'green' },
-  { word: '오이',   code: 'RDOT믹스',  item: 'cucumber', size: 0.74, syll: ['오', '이'],        beats: ['rdot', 'rdot', 'r16_8', 'rdot'], basket: 'red' }
-];
-var APPLIED_BARS = [3, 3, 4, 3, 3];
-
-/* 전체 (course): 4 mixed fruit measures + the 5 mixed specials */
-var COURSE = [
-  { word: '배',       code: '4beat믹스',  item: 'pear',       size: 1.00, syll: ['배'],              beats: ['q', 'q', 'e8', 'sync'],        basket: 'red' },
-  { word: '딸기',     code: '8beat믹스',  item: 'strawberry', size: 0.88, syll: ['딸', '기'],        beats: ['r8_8', 'e8', 'r16_3', 'q'],    basket: 'blue' },
-  { word: '바나나',   code: 'Triplet믹스',item: 'banana',     size: 0.78, syll: ['바', '나', '나'],  beats: ['e8', 'tri', 'e8', 'tri'],      basket: 'orange' },
-  { word: '파인애플', code: '16beat믹스', item: 'pineapple',  size: 0.66, syll: ['파', '인', '애', '플'], beats: ['s16', 'e16', 's16', 'sync'], basket: 'green' }
-].concat(MIXED);
-var COURSE_BARS = [2, 2, 2, 2, 3, 3, 4, 3, 3];
 
 var GRADE_MSG = {
   S: '완벽한 알바왕! 리듬을 정확히 알았어요!',
@@ -720,30 +766,30 @@ function itemSVG(key){
    DOM refs
    ========================================================= */
 var stage = $('stage'), staffWrap = $('staffWrap'), staffSvg = $('staffSvg'), playhead = $('playhead');
-var hintEl = $('hint'), judgeEl = $('judge'), beltEl = $('belt'), cSeamEl = $('cSeam');
-var itemsLayer = $('items'), beamG = $('beamG'), beamGlow = $('beamGlow'), beamCore = $('beamCore'), sparkEl = $('spark');
+var hintEl = $('hint'), judgeEl = $('judge'), beltEl = $('belt');
+var itemsLayer = $('items'), beamG = $('beamG'), sparkEl = $('spark'), ringEl = $('ring');
 var screenTitle = $('screenTitle'), screenResult = $('screenResult');
 var stStage = $('stStage'), stCombo = $('stCombo');
 var btnHome = $('btnHome'), btnSound = $('btnSound'), btnRec = $('btnRec'), btnExitRec = $('btnExitRec');
 var btnStart = $('btnStart'), btnAgain = $('btnAgain'), btnHome2 = $('btnHome2');
-var chWrap = $('cashierWrap'), cuWrap = $('custWrap');
-var cashierSvg = chWrap.querySelector('svg');
+var giverWrap = $('giverWrap'), baggerWrap = $('baggerWrap'), bagWrap = $('bagWrap');
+var giverSvg = giverWrap.querySelector('svg');
 var basketBaseHTML = $('tpl-basket').innerHTML;
 
 /* =========================================================
    config & state
    ========================================================= */
-var cfg = { mode: 'basic', single: null, bpm: 96, style: 'call', sound: true };
+var cfg = { stage: 's1', bpm: 92, sound: true };
 var app = { screen: 'title', phase: 'idle', record: false };
 
-var spb = 60 / 96;
-var hits = [], previews = [], stages = [], chartBeats = 0, totalBeats = 0;
+var spb = 60 / 92;
+var hits = [], previews = [], stages = [], bars = [], chartBeats = 0, totalBeats = 0;
 var running = false, startAt = 0, schedBeat = 0, schedPrev = 0, idleShift = 0;
 
 /* layout */
 var W = 1280, H = 720, narrow = false;
-var seamX = 736, placeX = 121, itemPx = 62, itemFoot = 510, nozzleX = 0, nozzleY = 0, targetX = 0, targetY = 0;
-var T_LAUNCH = 1.0; /* beats from launch to scan hit */
+var bagX = 1146, placeX = 168, itemPx = 62, itemFoot = 506, targetX = 1146, targetY = 470;
+var T_LAUNCH = 1.0; /* beats from launch to the bag hit */
 
 /* staff */
 var ST = { W: 0, s: 1, baseY: 96, labelY: 13, H: 110, padL: 42, padR: 24, usable: 0, halfW: 0, stacked: false, rowH: 0,
@@ -752,10 +798,10 @@ var ST = { W: 0, s: 1, baseY: 96, labelY: 13, H: 110, padL: 42, padR: 24, usable
 /* items */
 var IT = { createIdx: 0, removeIdx: 0, els: {} };
 
-/* moods / basket */
-var moodTimer = { cashier: 0, cust: 0 }, moodTok = { cashier: 0, cust: 0 };
+/* moods / outfit tone */
+var moodTimer = { giver: 0, bagger: 0 }, moodTok = { giver: 0, bagger: 0 };
 var curBasket = '', basketCache = {};
-/* customer outfit tone per stage (sky-blue base outfit recolored) */
+/* bagger outfit tone per measure (sky-blue base outfit recolored) */
 var BASKET_COLORS = {
   red:    '#FF8B7B',
   blue:   '#6EC4FF',
@@ -771,9 +817,8 @@ function loadSettings(){
     var raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return;
     var o = JSON.parse(raw);
-    if (o.mode === 'basic' || o.mode === 'applied' || o.mode === 'course' || o.mode === 'random') cfg.mode = o.mode;
+    if (o.stage === 's1' || o.stage === 's2' || o.stage === 's3' || o.stage === 's4' || o.stage === 'random' || o.stage === 'bonus') cfg.stage = o.stage;
     if (BPM_CHOICES.indexOf(o.bpm) >= 0) cfg.bpm = o.bpm;
-    if (o.style === 'call' || o.style === 'continuous') cfg.style = o.style;
     if (typeof o.sound === 'boolean') cfg.sound = o.sound;
   } catch (_) {}
 }
@@ -819,8 +864,20 @@ function ensureAudio(){
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
   if (ac.state === 'suspended'){ try { ac.resume(); } catch (_) {} }
+  unlockAudio();
   __om.audio = ac.state;
   return ac;
+}
+function unlockAudio(){
+  /* iOS Safari: resume + play a 1-sample silent buffer inside the user gesture */
+  if (!ac) return;
+  try {
+    if (ac.state === 'suspended') ac.resume();
+    var b = ac.createBuffer(1, 1, ac.sampleRate || 22050);
+    var src = ac.createBufferSource(); src.buffer = b;
+    src.connect(ac.destination); src.start(0);
+    __om.audioUnlocks = (__om.audioUnlocks || 0) + 1;
+  } catch (_) {}
 }
 function applySound(){
   __om.soundOn = cfg.sound;
@@ -922,7 +979,7 @@ function chord(t, barIdx, kind){
   for (var i = 0; i < notes.length; i++) epNote(notes[i], t + i * 0.005, gain, decay);
   __om.voiceCounts.chord++;
 }
-function previewCue(t){
+function previewCue(t, accent){
   var P = AP.previewCue;
   var out = ac.createBiquadFilter();
   out.type = 'lowpass'; out.frequency.value = P.lpHz; out.Q.value = 0.5;
@@ -930,7 +987,7 @@ function previewCue(t){
   var o = ac.createOscillator(), g = ac.createGain();
   o.type = 'sine'; o.frequency.setValueAtTime(P.freq, t);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.linearRampToValueAtTime(P.gain, t + P.attack);
+  g.gain.linearRampToValueAtTime(accent ? P.gain * 1.35 : P.gain, t + P.attack);
   g.gain.exponentialRampToValueAtTime(0.0001, t + P.decay);
   o.connect(g); g.connect(out);
   o.start(t); o.stop(t + P.decay + 0.04);
@@ -952,7 +1009,7 @@ function previewCue(t){
   s.connect(f); f.connect(g3); g3.connect(out);
   s.start(t); s.stop(t + 0.02);
   __om.voiceCounts.previewCue++;
-  __om.lastPreview = { at: Date.now(), freq: P.freq };
+  __om.lastPreview = { at: Date.now(), freq: P.freq, accent: !!accent };
 }
 function sfxBeep(perfect){
   if (!ac) return;
@@ -1019,92 +1076,123 @@ function sfxFanfare(){
 }
 
 /* =========================================================
-   chart
+   chart — 듣고 따라치기 (call and response) only:
+   every measure = 4-beat 듣기 (items placed on the belt by the giver)
+   + the same 4-beat 따라치기 (the bagger puts each item into her bag)
    ========================================================= */
-function resolvePlan(){
-  var list = [], i, k, t;
-  if (cfg.single !== null && PRACTICE[cfg.single]){
-    list.push({ def: PRACTICE[cfg.single], bars: 8 });
-    __om.seed = null;
-    return list;
+function makeRnd(seed){
+  var s = (seed >>> 0) || 1;
+  return function (){ s ^= (s << 13); s >>>= 0; s ^= (s >>> 17); s ^= (s << 5); s >>>= 0; return s / 4294967296; };
+}
+function pickOne(arr, rnd){ return arr[Math.floor(rnd() * arr.length) % arr.length]; }
+
+function genRandomBars(count, pool, rnd){
+  var out = [], sigs = [], firsts = [];
+  for (var i = 0; i < count; i++){
+    var cells = null, guard = 0;
+    while (guard++ < 500){
+      var c0 = pickOne(pool, rnd);
+      if (i >= 2 && firsts[i - 1] === c0 && firsts[i - 2] === c0) continue;   /* no 3-same-starts in a row */
+      var c = [c0, pickOne(pool, rnd), pickOne(pool, rnd), pickOne(pool, rnd)];
+      var sig = c.join('|'), dup = false;
+      for (var j = Math.max(0, sigs.length - 3); j < sigs.length; j++) if (sigs[j] === sig) dup = true; /* no recent-3-measure repeat */
+      if (dup) continue;
+      cells = c; break;
+    }
+    if (!cells) cells = [pickOne(pool, rnd), pickOne(pool, rnd), pickOne(pool, rnd), pickOne(pool, rnd)];
+    sigs.push(cells.join('|')); firsts.push(cells[0]);
+    out.push(cells);
   }
+  return out;
+}
+
+function stageCode(){
+  if (cfg.stage === 'random') return '랜덤';
+  if (cfg.stage === 'bonus') return '도전';
+  var si = clamp(+String(cfg.stage).replace('s', '') - 1 || 0, 0, STAGES.length - 1);
+  return STAGES[si].code;
+}
+
+function makeBar(beats, itemKey, basket){
+  var it = ITEMS[itemKey] || ITEMS.pear;
+  return { beats: beats.slice(0, 4), item: it.key, size: it.size, basket: basket,
+           startBeat: 0, endBeat: 0, u: 0, launchX: 0, sizePx: 0, qGap: 0, total: 0 };
+}
+
+function resolvePlan(){
+  var list = [], i;
   __om.seed = null;
-  if (cfg.mode === 'applied'){
-    for (i = 0; i < MIXED.length; i++) list.push({ def: MIXED[i], bars: APPLIED_BARS[i] });
-  } else if (cfg.mode === 'course'){
-    for (i = 0; i < COURSE.length; i++) list.push({ def: COURSE[i], bars: COURSE_BARS[i] });
-  } else if (cfg.mode === 'random'){
+  if (cfg.stage === 'random'){
     var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
     __om.seed = seed;
-    var s = seed;
-    function rnd(){ s ^= (s << 13); s >>>= 0; s ^= (s >>> 17); s ^= (s << 5); s >>>= 0; return s / 4294967296; }
-    var order = [], barsArr = [];
-    for (i = 0; i < COURSE.length; i++){ order.push(i); barsArr.push(2); }
-    barsArr[0] = 1; barsArr[1] = 1;
-    for (i = order.length - 1; i > 0; i--){ k = Math.floor(rnd() * (i + 1)); t = order[i]; order[i] = order[k]; order[k] = t; }
-    for (i = barsArr.length - 1; i > 0; i--){ k = Math.floor(rnd() * (i + 1)); t = barsArr[i]; barsArr[i] = barsArr[k]; barsArr[k] = t; }
-    for (i = 0; i < order.length; i++) list.push({ def: COURSE[order[i]], bars: barsArr[i] });
-  } else {
-    for (i = 0; i < 4; i++) list.push({ def: PRACTICE[i], bars: 4 });
+    var rnd = makeRnd(seed);
+    var mpx = genRandomBars(STAGE_BARS, ALL_IDS, rnd);
+    var prevKey = '';
+    for (i = 0; i < mpx.length; i++){
+      var key = pickOne(RANDOM_ITEM_KEYS, rnd);
+      if (key === prevKey) key = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(key) + 1) % RANDOM_ITEM_KEYS.length];
+      prevKey = key;
+      list.push(makeBar(mpx[i], key, BASKET_CYCLE[i % BASKET_CYCLE.length]));
+    }
+    __om.planKind = 'random';
+    return list;
   }
+  if (cfg.stage === 'bonus'){
+    for (i = 0; i < BONUS_MEASURES.length; i++){
+      var bm = BONUS_MEASURES[i];
+      list.push(makeBar(bm.beats, bm.item, BASKET_CYCLE[i % BASKET_CYCLE.length]));
+    }
+    __om.planKind = 'bonus';
+    return list;
+  }
+  var si = clamp(+String(cfg.stage).replace('s', '') - 1 || 0, 0, STAGES.length - 1);
+  var def = STAGES[si];
+  for (i = 0; i < STAGE_BARS; i++) list.push(makeBar([def.cell, def.cell, def.cell, def.cell], def.item, def.basket));
+  __om.planKind = 'stage';
   return list;
 }
 
 function buildChart(){
-  hits = []; previews = []; stages = [];
+  hits = []; previews = []; stages = []; bars = [];
   var plan = resolvePlan();
-  var call = cfg.style === 'call';
-  var beatCursor = 0, idx = 0;
-  for (var si = 0; si < plan.length; si++){
-    var def = plan[si].def, bars = plan[si].bars;
-    var startBeat = beatCursor, perBar = 0, b0;
-    for (b0 = 0; b0 < 4; b0++) perBar += CELLS[def.beats[b0]].steps.length;
-    var st = { def: def, word: def.word, code: def.code, item: def.item, size: def.size, basket: def.basket,
-               startBeat: startBeat, endBeat: startBeat, bars: bars, cycles: bars, perBar: perBar, total: perBar * bars,
-               perfect: 0, good: 0, miss: 0, u: 0, launchX: 0, sizePx: 0, qGap: 0 };
-    for (var bar = 0; bar < bars; bar++){
-      var b, k, stp;
-      if (call){
-        var lb = beatCursor;
-        for (b = 0; b < 4; b++){
-          stp = CELLS[def.beats[b]].steps;
-          for (k = 0; k < stp.length; k++){
-            previews.push({ beat: lb + b + stp[k] / 12, stage: si, cell: def.beats[b], b: b, k: k, word: def.word });
-          }
-        }
-        for (b = 0; b < 4; b++){
-          stp = CELLS[def.beats[b]].steps;
-          for (k = 0; k < stp.length; k++){
-            hits.push({ idx: idx, beat: lb + 4 + b + stp[k] / 12, stage: si, cell: def.beats[b], b: b, k: k,
-                        word: def.word, judged: false, result: null, t: 0 });
-            idx++;
-          }
-        }
-        beatCursor += 8;
-      } else {
-        var pb0 = beatCursor;
-        for (b = 0; b < 4; b++){
-          stp = CELLS[def.beats[b]].steps;
-          for (k = 0; k < stp.length; k++){
-            hits.push({ idx: idx, beat: pb0 + b + stp[k] / 12, stage: si, cell: def.beats[b], b: b, k: k,
-                        word: def.word, judged: false, result: null, t: 0 });
-            idx++;
-          }
-        }
-        beatCursor += 4;
+  var beatCursor = 0, idx = 0, i, b, k, stp;
+  for (i = 0; i < plan.length; i++){
+    var bar = plan[i];
+    bar.startBeat = beatCursor; bar.endBeat = beatCursor + 8;
+    for (b = 0; b < 4; b++){
+      var cell = CELLS[bar.beats[b]];
+      stp = cell.steps;
+      bar.total += stp.length;
+      for (k = 0; k < stp.length; k++){
+        previews.push({ beat: beatCursor + b + stp[k] / 12, bar: i, b: b, cell: cell.id, k: k, acc: cell.acc.indexOf(stp[k]) >= 0 });
       }
     }
-    st.endBeat = beatCursor;
-    stages.push(st);
+    for (b = 0; b < 4; b++){
+      var cell2 = CELLS[bar.beats[b]];
+      stp = cell2.steps;
+      for (k = 0; k < stp.length; k++){
+        hits.push({ idx: idx, beat: beatCursor + 4 + b + stp[k] / 12, bar: i, b: b, cell: cell2.id, k: k,
+                    word: cell2.id, judged: false, result: null, t: 0 });
+        idx++;
+      }
+    }
+    beatCursor += 8;
+    bars.push(bar);
   }
+  var code = stageCode();
+  stages.push({ code: code, startBeat: 0, endBeat: beatCursor, bars: bars.length, total: hits.length,
+                perfect: 0, good: 0, miss: 0 });
   chartBeats = beatCursor;
   totalBeats = COUNT_BEATS + chartBeats + OUTRO_BEATS;
   __om.chart = hits;
   __om.previews = previews;
-  __om.stages = stages.map(function (s, i){ return { word: s.word, code: s.code, item: s.item, bars: s.bars, startBeat: s.startBeat, endBeat: s.endBeat, total: s.total, index: i }; });
+  __om.bars = bars.map(function (br){ return { beats: br.beats.slice(), item: br.item, basket: br.basket, total: br.total, startBeat: br.startBeat, endBeat: br.endBeat }; });
+  __om.stages = stages.map(function (s, i){ return { word: s.code, code: s.code, bars: s.bars, startBeat: s.startBeat, endBeat: s.endBeat, total: s.total, index: i }; });
   __om.chartBeats = chartBeats;
   __om.totalBeats = totalBeats;
-  __om.style = cfg.style;
+  __om.stage = cfg.stage;
+  __om.mode = cfg.stage;
+  __om.bpm = cfg.bpm;
 }
 
 function computeHitTimes(){
@@ -1122,17 +1210,10 @@ function hitGap(h){
 function perfWin(h){ return clamp(hitGap(h) * 0.5, 0.080, 0.110); }
 function goodWin(h){ return clamp(hitGap(h) * 0.85, 0.145, 0.195); }
 
-function stageAtBeat(beat){
-  for (var i = 0; i < stages.length; i++){
-    if (beat >= stages[i].startBeat && beat < stages[i].endBeat) return i;
-  }
-  return stages.length ? stages.length - 1 : 0;
-}
-
-function minGapOf(def){
+function minGapOf(bar){
   var ons = [], b, k, i;
   for (b = 0; b < 4; b++){
-    var stp = CELLS[def.beats[b]].steps;
+    var stp = CELLS[bar.beats[b]].steps;
     for (k = 0; k < stp.length; k++) ons.push(b + stp[k] / 12);
   }
   if (ons.length < 2) return 1;
@@ -1146,7 +1227,7 @@ function minGapOf(def){
 }
 
 /* =========================================================
-   staff (ONE engraved single-line staff, 2 measures side by side)
+   staff (engraved single-line notation, 2 measures: 듣기 | 따라치기)
    ========================================================= */
 function restQuarterD(s){
   return 'M ' + (3 * s).toFixed(2) + ' ' + (-17 * s).toFixed(2)
@@ -1170,7 +1251,7 @@ function rest16Glyph(s){
        + '<path d="' + d + '" fill="none" stroke="#17191E" stroke-width="' + (2.5 * s).toFixed(2) + '" stroke-linecap="round"/>';
 }
 
-function renderStaff(defL, defR, labelMode){
+function renderStaff(beatsL, beatsR, labelMode){
   var w = staffWrap.clientWidth;
   if (!w) return;
   var stacked = w < 520;                       /* narrow (phone portrait): one crisp full-width measure per row */
@@ -1199,7 +1280,7 @@ function renderStaff(defL, defR, labelMode){
   function rowOff(m){ return stacked ? m * rowH : 0; }
   function xOf(m, b){ return padL + (stacked ? 0 : m * measureW) + 6 * s + (b / 4) * (measureW - 12 * s); }
 
-  var out = [], beamOut = [], noteOut = [], notes = [];
+  var out = [], beamOut = [], noteOut = [], accOut = [], notes = [];
   var lw = (2.2 * s).toFixed(2);
   var rows = stacked ? 2 : 1;
   for (var rr = 0; rr < rows; rr++){
@@ -1226,12 +1307,6 @@ function renderStaff(defL, defR, labelMode){
       out.push('<text class="mlbl" data-m="L" x="' + (padL + measureW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">듣기</text>');
       out.push('<text class="mlbl" data-m="R" x="' + (padL + measureW + measureW / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + lblFs + '">따라치기</text>');
     }
-  } else if (labelMode === 'cont'){
-    if (stacked){
-      out.push('<text class="mlbl" data-m="B" x="4" y="' + ST.labelY + '" text-anchor="start" font-size="11">따라치기</text>');
-    } else {
-      out.push('<text class="mlbl" data-m="B" x="' + (w / 2).toFixed(1) + '" y="' + ST.labelY + '" text-anchor="middle" font-size="' + (12.5 * s).toFixed(1) + '">따라치기</text>');
-    }
   }
 
   var restQ = restQuarterD(s);
@@ -1239,14 +1314,16 @@ function renderStaff(defL, defR, labelMode){
     return '<g transform="translate(' + x.toFixed(2) + ' ' + by.toFixed(1) + ')"><path d="' + restQ + '" fill="none" stroke="#17191E" stroke-width="' + (3 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/></g>';
   }
 
-  var defs = [defL, defR];
+  var defs = [beatsL, beatsR];
   for (var m = 0; m < 2; m++){
-    var def = defs[m];
+    var beatsArr = defs[m];
     var by = rowOff(m) + baseY;
     var stemTop = by - stemLen;
     for (var b = 0; b < 4; b++){
-      if (!def){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
-      var cid = def.beats[b], cell = CELLS[cid] || CELLS.q, stp = cell.steps, n = stp.length;
+      if (!beatsArr){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
+      var cell = CELLS[beatsArr[b]];
+      if (!cell){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
+      var stp = cell.steps, n = stp.length;
       if (n === 0){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
       if (stp[0] > 0){
         var rcx = xOf(m, b) + (stp[0] / 12) * 0.5 * beatW;
@@ -1259,8 +1336,9 @@ function renderStaff(defL, defR, labelMode){
         xs.push(xOf(m, sb));
         durs.push(((k + 1 < n ? stp[k + 1] : 12) - stp[k]) / 12);
         nidx.push(notes.length);
-        notes.push({ m: m, beat: sb, x: xs[k], dur: durs[k], cell: cid, k: k });
+        notes.push({ m: m, beat: sb, x: xs[k], dur: durs[k], cell: cell.id, k: k, acc: cell.acc.indexOf(stp[k]) >= 0 });
       }
+      var tuplet = cell.tuplet === 3;
       if (n >= 2){
         var x0s = xs[0] + stemDx, xns = xs[n - 1] + stemDx;
         beamOut.push('<rect x="' + (x0s - beamT / 2).toFixed(2) + '" y="' + (stemTop - beamT / 2).toFixed(2) + '" width="' + (xns - x0s + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
@@ -1287,8 +1365,8 @@ function renderStaff(defL, defR, labelMode){
           } else i2++;
         }
       }
-      if (n === 3 && Math.abs(durs[0] - 1 / 3) < 0.02 && Math.abs(durs[1] - 1 / 3) < 0.02 && Math.abs(durs[2] - 1 / 3) < 0.02){
-        var tx0 = xs[0] + stemDx, tx2 = xs[2] + stemDx, txm = (tx0 + tx2) / 2;
+      if (tuplet && n >= 2){
+        var tx0 = xs[0] + stemDx, tx2 = xs[n - 1] + stemDx, txm = (tx0 + tx2) / 2;
         var ty = stemTop - 10 * s;
         beamOut.push('<path d="M ' + tx0.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + txm.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + tx2.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
         beamOut.push('<text class="tripNum" x="' + txm.toFixed(2) + '" y="' + (ty - 13 * s).toFixed(2) + '" text-anchor="middle" font-size="' + (16 * s).toFixed(1) + '">3</text>');
@@ -1296,34 +1374,51 @@ function renderStaff(defL, defR, labelMode){
       for (var k2 = 0; k2 < n; k2++){
         var ni = nidx[k2];
         var dotted = Math.abs(durs[k2] - 0.75) < 0.01;
-        var flagged = (n === 1 && durs[0] <= 0.51);
+        var flags = 0;
+        if (n === 1){
+          if (durs[0] <= 0.26) flags = 2;
+          else if (durs[0] <= 0.76) flags = 1;
+        }
         var html = '<g class="nt" data-i="' + ni + '" transform="translate(' + xs[k2].toFixed(2) + ' 0)"><g class="nk">'
           + '<circle class="halo" cx="0" cy="' + by.toFixed(1) + '" r="' + (15 * s).toFixed(1) + '"/>'
           + '<ellipse class="nh" cx="0" cy="' + by.toFixed(1) + '" rx="' + rx.toFixed(2) + '" ry="' + ry.toFixed(2) + '" transform="rotate(-22 0 ' + by.toFixed(1) + ')"/>'
           + '<line class="stm" x1="' + stemDx.toFixed(2) + '" y1="' + (by - ry * 0.2).toFixed(2) + '" x2="' + stemDx.toFixed(2) + '" y2="' + stemTop.toFixed(2) + '" stroke-width="' + (2.1 * s).toFixed(2) + '"/>';
-        if (flagged){
-          html += '<path class="flg" d="M ' + stemDx.toFixed(2) + ' ' + stemTop.toFixed(2)
-            + ' C ' + (stemDx + 10 * s).toFixed(2) + ' ' + (stemTop + 6 * s).toFixed(2)
-            + ' ' + (stemDx + 11 * s).toFixed(2) + ' ' + (stemTop + 15 * s).toFixed(2)
-            + ' ' + (stemDx + 4 * s).toFixed(2) + ' ' + (stemTop + 23 * s).toFixed(2)
+        for (var ff = 0; ff < flags; ff++){
+          var fy = stemTop + ff * 7.5 * s;
+          html += '<path class="flg" d="M ' + stemDx.toFixed(2) + ' ' + fy.toFixed(2)
+            + ' C ' + (stemDx + 10 * s).toFixed(2) + ' ' + (fy + 6 * s).toFixed(2)
+            + ' ' + (stemDx + 11 * s).toFixed(2) + ' ' + (fy + 15 * s).toFixed(2)
+            + ' ' + (stemDx + 4 * s).toFixed(2) + ' ' + (fy + 23 * s).toFixed(2)
             + '" fill="none" stroke="currentColor" stroke-width="' + (2.6 * s).toFixed(2) + '" stroke-linecap="round"/>';
         }
         if (dotted) html += '<circle class="dt" cx="' + (rx + 5.5 * s).toFixed(2) + '" cy="' + (by - 1.2 * s).toFixed(2) + '" r="' + (2.5 * s).toFixed(2) + '"/>';
         html += '</g></g>';
         noteOut.push(html);
+        if (cell.acc.indexOf(stp[k2]) >= 0){
+          if (tuplet){
+            var axL = xs[k2] - rx - 11 * s, ayL = by - 20 * s;
+            accOut.push('<path d="M ' + axL.toFixed(2) + ' ' + ayL.toFixed(2) + ' L ' + (axL + 7 * s).toFixed(2) + ' ' + (ayL + 4.5 * s).toFixed(2) + ' L ' + axL.toFixed(2) + ' ' + (ayL + 9 * s).toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (2.4 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+          } else {
+            var ax = xs[k2] + stemDx, ay = stemTop - 11 * s;
+            accOut.push('<path d="M ' + (ax - 5 * s).toFixed(2) + ' ' + (ay - 4.5 * s).toFixed(2) + ' L ' + (ax + 4 * s).toFixed(2) + ' ' + ay.toFixed(2) + ' L ' + (ax - 5 * s).toFixed(2) + ' ' + (ay + 4.5 * s).toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (2.4 * s).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>');
+          }
+        }
+      }
+      /* single-note triplet: little "3" beside the flag */
+      if (tuplet && n === 1){
+        noteOut.push('<text class="tripNum" x="' + (xs[0] + stemDx + 13 * s).toFixed(2) + '" y="' + (stemTop + 20 * s).toFixed(2) + '" text-anchor="start" font-size="' + (15 * s).toFixed(1) + '">3</text>');
       }
     }
   }
 
-  staffSvg.innerHTML = out.join('') + '<g class="beams" fill="#17191E">' + beamOut.join('') + '</g>' + noteOut.join('');
+  staffSvg.innerHTML = out.join('') + '<g class="beams" fill="#17191E">' + beamOut.join('') + '</g>' + noteOut.join('') + accOut.join('');
   ST.notes = notes;
   ST.els = [];
   var ntEls = staffSvg.querySelectorAll('.nt');
   for (var q = 0; q < ntEls.length; q++) ST.els.push(ntEls[q]);
   ST.onIdx = -1;
   playhead.style.height = (32 * s) + 'px';
-  __om.staffNotes = notes.map(function (nt){ return { m: nt.m, beat: +nt.beat.toFixed(3), x: +nt.x.toFixed(1), cell: nt.cell, dur: +nt.dur.toFixed(3) }; });
-  __om.staffRhythm = null;
+  __om.staffNotes = notes.map(function (nt){ return { m: nt.m, beat: +nt.beat.toFixed(3), x: +nt.x.toFixed(1), cell: nt.cell, dur: +nt.dur.toFixed(3), acc: nt.acc }; });
   __om.activeNote = -1;
 }
 
@@ -1376,22 +1471,18 @@ function clearActiveNote(){
    layout
    ========================================================= */
 function computeItemGeom(){
-  var cu = cuWrap.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-  var seamR = cSeamEl.getBoundingClientRect();
-  seamX = (seamR.left + seamR.width / 2) - sr.left;
-  placeX = (cu.left - sr.left) + cu.width * (narrow ? 0.80 : 0.90);
-  var D = Math.max(60, seamX - placeX);
+  var D = Math.max(60, bagX - placeX);
   var vIdeal = narrow ? W * 0.55 : Math.min(W * 0.26, 340);
   T_LAUNCH = clamp(D / vIdeal, 0.45, 2.3);
-  for (var i = 0; i < stages.length; i++){
-    var st = stages[i], size = itemPx * st.def.size;
-    var mg = minGapOf(st.def);
+  for (var i = 0; i < bars.length; i++){
+    var bar = bars[i], size = itemPx * bar.size;
+    var mg = minGapOf(bar);
     var uWant = 0.74 * size / mg;
     var uCap = 0.52 * D / (4 - T_LAUNCH);
-    st.u = Math.min(uWant, uCap);
-    st.launchX = placeX + st.u * (4 - T_LAUNCH);
-    st.sizePx = size;
-    st.qGap = st.u * mg;
+    bar.u = Math.min(uWant, uCap);
+    bar.launchX = placeX + bar.u * (4 - T_LAUNCH);
+    bar.sizePx = size;
+    bar.qGap = bar.u * mg;
   }
   return D;
 }
@@ -1403,35 +1494,44 @@ function layout(){
   var sr = stage.getBoundingClientRect();
   var br = beltEl.getBoundingClientRect();
   var beltTopPx = br.top - sr.top;
-  itemFoot = beltTopPx + 5;
-  var cr = chWrap.getBoundingClientRect();
-  nozzleX = cr.left - sr.left + cr.width * (227.3 / 400);
-  nozzleY = cr.top - sr.top + cr.height * (256.3 / 500);
+  itemFoot = beltTopPx + (narrow ? 1 : 3);
+  /* left giver (man) — where the groceries are placed onto the belt */
+  var gv = giverWrap.getBoundingClientRect();
+  placeX = (gv.left - sr.left) + gv.width * 0.88;
+  /* right bagger (woman) + her open shopping bag — the hit point */
+  var bgr = baggerWrap.getBoundingClientRect();
+  bagX = (bgr.left - sr.left) + bgr.width * 0.5;
+  bagWrap.style.left = bagX.toFixed(1) + 'px';
+  var bw = bagWrap.offsetWidth || 100, bh = bw * 236 / 200;
+  var handY = (bgr.top - sr.top) + bgr.height * (358 / 460);   /* her hands hold the handle ends (bag svg y = 70) */
+  var bagTop = handY - bh * (70 / 236);
+  bagWrap.style.top = bagTop.toFixed(1) + 'px';
+  var bagSvgEl = bagWrap.querySelector('svg');
+  if (bagSvgEl) bagSvgEl.style.height = bh.toFixed(1) + 'px';
+  targetX = bagX;
+  targetY = bagTop + bh * 0.33;    /* the item's foot lands at the open mouth of the bag */
   var D = computeItemGeom();
-  targetX = seamX; targetY = beltTopPx + 8;
-  beamGlow.setAttribute('x1', nozzleX.toFixed(1)); beamGlow.setAttribute('y1', nozzleY.toFixed(1));
-  beamGlow.setAttribute('x2', targetX.toFixed(1)); beamGlow.setAttribute('y2', targetY.toFixed(1));
-  beamCore.setAttribute('x1', nozzleX.toFixed(1)); beamCore.setAttribute('y1', nozzleY.toFixed(1));
-  beamCore.setAttribute('x2', targetX.toFixed(1)); beamCore.setAttribute('y2', targetY.toFixed(1));
-  sparkEl.setAttribute('cx', targetX.toFixed(1)); sparkEl.setAttribute('cy', targetY.toFixed(1));
-  sparkEl.style.transformOrigin = targetX.toFixed(1) + 'px ' + targetY.toFixed(1) + 'px';
-  judgeEl.style.left = seamX.toFixed(1) + 'px';
-  judgeEl.style.top = (beltTopPx - 74) + 'px';
-
+  var fxY = targetY - 6;
+  sparkEl.setAttribute('cx', targetX.toFixed(1)); sparkEl.setAttribute('cy', fxY.toFixed(1));
+  ringEl.setAttribute('cx', targetX.toFixed(1)); ringEl.setAttribute('cy', fxY.toFixed(1));
+  sparkEl.style.transformOrigin = targetX.toFixed(1) + 'px ' + fxY.toFixed(1) + 'px';
+  ringEl.style.transformOrigin = targetX.toFixed(1) + 'px ' + fxY.toFixed(1) + 'px';
+  judgeEl.style.left = bagX.toFixed(1) + 'px';
+  judgeEl.style.top = ((bgr.top - sr.top) - 52) + 'px';
   if (app.screen === 'play' && ST.pairIdx >= 0) setupPair(ST.pairIdx);
   else renderStaff(null, null, 'count');
   hintEl.style.top = (staffWrap.offsetTop + ST.H + 4) + 'px';
-
-  __om.layout = { W: W, H: H, narrow: narrow, beltTop: +beltTopPx.toFixed(1), beltH: +br.height.toFixed(1), itemFoot: itemFoot,
-    itemPx: itemPx, seamX: +seamX.toFixed(1), placeX: +placeX.toFixed(1), T: +T_LAUNCH.toFixed(3), D: +D.toFixed(1),
-    nozzle: [+nozzleX.toFixed(1), +nozzleY.toFixed(1)], target: [+targetX.toFixed(1), +targetY.toFixed(1)],
-    staffW: staffWrap.clientWidth, staffH: ST.H, staffTop: staffWrap.offsetTop };
+  __om.layout = { W: W, H: H, narrow: narrow, beltTop: +beltTopPx.toFixed(1), beltH: +br.height.toFixed(1), itemFoot: +itemFoot.toFixed(1),
+    itemPx: itemPx, placeX: +placeX.toFixed(1), bagX: +bagX.toFixed(1), bagW: +bw.toFixed(1), bagTop: +bagTop.toFixed(1),
+    T: +T_LAUNCH.toFixed(3), D: +D.toFixed(1), target: [+targetX.toFixed(1), +targetY.toFixed(1)],
+    staffW: staffWrap.clientWidth, staffH: ST.H, staffTop: staffWrap.offsetTop,
+    judge: [+bagX.toFixed(1), +((bgr.top - sr.top) - 52).toFixed(1)] };
   if (app.screen === 'play' && running) updateItems(playBeatNow());
 }
 
 /* =========================================================
-   belt items: placed at the customer on the PREVIEW onset,
-   drift along the plain belt, then glide to the scan seam on the hit beat
+   belt items: placed at the giver's hand on the PREVIEW onset,
+   drift right along the plain belt, then glide into the bagger's bag on the hit beat
    ========================================================= */
 function clearItems(){
   itemsLayer.innerHTML = '';
@@ -1442,54 +1542,63 @@ function ensureItems(pb){
   while (IT.createIdx < hits.length){
     var h = hits[IT.createIdx];
     if (pb < h.beat - 4 - 0.35) break;
-    var stg = stages[h.stage];
-    var size = Math.round(itemPx * stg.def.size);
+    var bar = bars[h.bar];
+    var size = Math.round(bar.sizePx || itemPx * bar.size);
     var el = document.createElement('div');
     el.className = 'item';
     el.style.width = size + 'px';
     el.style.height = size + 'px';
     el.dataset.idx = h.idx;
-    el.innerHTML = itemSVG(stg.def.item);
+    el.innerHTML = itemSVG(bar.item);
     el._size = size;
     itemsLayer.appendChild(el);
     IT.els[h.idx] = el;
     IT.createIdx++;
   }
 }
-function itemX(h, pb){
-  var stg = stages[h.stage];
+function itemPos(h, pb){
+  var bar = bars[h.bar], size = bar.sizePx || itemPx * bar.size;
   var p = h.beat - 4, L = h.beat - T_LAUNCH;
-  if (pb < p) return placeX;
-  if (pb < L) return placeX + stg.u * (pb - p);
-  if (pb < h.beat) return stg.launchX + (seamX - stg.launchX) * (pb - L) / T_LAUNCH;
-  return seamX + (seamX - stg.launchX) * (pb - h.beat) / T_LAUNCH;
+  var x, foot;
+  if (pb < p){ x = placeX; foot = itemFoot; }
+  else if (pb < L){ x = placeX + bar.u * (pb - p); foot = itemFoot; }
+  else if (pb < h.beat){
+    var f = clamp((pb - L) / T_LAUNCH, 0, 1);
+    x = bar.launchX + (targetX - bar.launchX) * f;
+    foot = itemFoot + (targetY - itemFoot) * f;
+  } else {
+    x = targetX + (targetX - bar.launchX) * (pb - h.beat) / T_LAUNCH;
+    var back = clamp((pb - h.beat) * 3, 0, 1);
+    foot = targetY + (itemFoot - targetY) * back;
+  }
+  return { x: x, foot: foot, size: size };
 }
 function updateItems(pb){
   ensureItems(pb);
   var live = [];
-  var limit = W + itemPx * 1.4;
+  var limit = W + itemPx * 1.6;
   for (var i = IT.removeIdx; i < IT.createIdx; i++){
     var h = hits[i], el = IT.els[h.idx];
     if (!el) continue;
     if (pb < h.beat - 4){ continue; }
-    var x = itemX(h, pb);
-    var size = el._size;
-    var ty = itemFoot - size * 0.94;
+    var pos = itemPos(h, pb);
+    var size = pos.size;
+    var ty = pos.foot - size * 0.94;
     if (!el._on){
       el._on = true;
-      el.style.transform = 'translate3d(' + (x - size / 2).toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+      el.style.transform = 'translate3d(' + (pos.x - size / 2).toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
       el.classList.add('on');
       el.classList.add('drop');
-      custPlace();
+      giverPlace();
     } else {
-      el.style.transform = 'translate3d(' + (x - size / 2).toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+      el.style.transform = 'translate3d(' + (pos.x - size / 2).toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
     }
-    live.push({ idx: h.idx, beat: +h.beat.toFixed(3), x: +x.toFixed(1), word: h.word });
+    live.push({ idx: h.idx, beat: +h.beat.toFixed(3), x: +pos.x.toFixed(1), cell: h.cell });
   }
   __om.itemsOnBelt = live;
   while (IT.removeIdx < IT.createIdx){
     var h2 = hits[IT.removeIdx];
-    if (IT.els[h2.idx] && itemX(h2, pb) > limit){
+    if (IT.els[h2.idx] && itemPos(h2, pb).x > limit){
       var el2 = IT.els[h2.idx];
       if (el2 && el2.parentNode) el2.parentNode.removeChild(el2);
       delete IT.els[h2.idx];
@@ -1500,12 +1609,12 @@ function updateItems(pb){
   for (var j = IT.removeIdx; j < IT.createIdx; j++){
     var hj = hits[j], elj = IT.els[hj.idx];
     if (!elj) continue;
-    if (pb > hj.beat && itemX(hj, pb) > limit && elj.parentNode){ elj.parentNode.removeChild(elj); delete IT.els[hj.idx]; }
+    if (pb > hj.beat && itemPos(hj, pb).x > limit && elj.parentNode){ elj.parentNode.removeChild(elj); delete IT.els[hj.idx]; }
   }
 }
 
 /* =========================================================
-   feedback: judge text, beam, mood, customer placement pulse
+   feedback: judge text, bag pop, mood, giver placement pulse
    ========================================================= */
 function showJudge(kind){
   var txt = kind === 'perfect' ? '딱!' : (kind === 'good' ? '좋아!' : '앗');
@@ -1520,22 +1629,30 @@ function flashBeam(){
   void beamG.getBoundingClientRect();
   beamG.classList.add('on');
 }
-function cashScanPulse(){
-  if (!cashierSvg) return;
-  cashierSvg.classList.remove('scan');
-  void cashierSvg.getBoundingClientRect();
-  cashierSvg.classList.add('scan');
+function bagPop(){
+  bagWrap.classList.remove('pop');
+  void bagWrap.offsetWidth;
+  bagWrap.classList.add('pop');
+  var sv = baggerWrap.querySelector('svg');
+  if (sv){
+    sv.classList.remove('pouch');
+    void sv.getBoundingClientRect();
+    sv.classList.add('pouch');
+    setTimeout(function (){ if (sv) sv.classList.remove('pouch'); }, 320);
+  }
+  __om.bagCount = (__om.bagCount || 0) + 1;
+  __om.lastBag = { at: Date.now(), beat: +(__om.playBeat || 0).toFixed(2) };
 }
-function custPlace(){
+function giverPlace(){
   if (app.screen !== 'play') return;
-  cuWrap.classList.remove('place');
-  void cuWrap.offsetWidth;
-  cuWrap.classList.add('place');
+  giverWrap.classList.remove('place');
+  void giverWrap.offsetWidth;
+  giverWrap.classList.add('place');
   __om.placeCount++;
   __om.lastPlace = { at: Date.now(), beat: __om.playBeat };
 }
 function setMood(who, mood, ms){
-  var wrap = who === 'cashier' ? chWrap : cuWrap;
+  var wrap = who === 'giver' ? giverWrap : baggerWrap;
   var m = mood || 'idle';
   wrap.setAttribute('data-mood', m);
   __om.mood[who] = m;
@@ -1561,7 +1678,7 @@ function setBasket(key){
   if (!BASKET_COLORS[key]) key = 'red';
   if (key === curBasket) return;
   curBasket = key;
-  cuWrap.innerHTML = basketSvgHTML(key);
+  baggerWrap.innerHTML = basketSvgHTML(key);
   __om.basket = key;
 }
 
@@ -1571,9 +1688,10 @@ function setBasket(key){
 function updateCombo(){
   stCombo.innerHTML = '<b>' + __om.combo + '</b> 콤보';
 }
-function updateStageLabel(){
-  var si = clamp(__om.stageIndex || 0, 0, stages.length - 1);
-  stStage.textContent = (si + 1) + ' / ' + stages.length;
+function updateStageLabel(barIdx){
+  var total = bars.length || 1;
+  var cur = clamp(((barIdx === undefined ? __om.barIndex : barIdx) | 0) + 1, 1, total);
+  stStage.textContent = stageCode() + ' ' + cur + ' / ' + total;
 }
 
 function judgeHit(h, grade, dt){
@@ -1585,17 +1703,17 @@ function judgeHit(h, grade, dt){
   __om.score += grade === 'perfect' ? 100 : 60;
   __om.combo++;
   if (__om.combo > __om.maxCombo) __om.maxCombo = __om.combo;
-  stages[h.stage][grade]++;
-  __om.lastTap = { hit: true, grade: grade, dt: +dt.toFixed(3), word: h.word, idx: h.idx, at: Date.now(), beat: +h.beat.toFixed(3) };
-  __om.hitLog.push({ grade: grade, dt: +dt.toFixed(3), word: h.word, idx: h.idx });
+  stages[0][grade]++;
+  __om.lastTap = { hit: true, grade: grade, dt: +dt.toFixed(3), word: h.word, cell: h.cell, idx: h.idx, at: Date.now(), beat: +h.beat.toFixed(3) };
+  __om.hitLog.push({ grade: grade, dt: +dt.toFixed(3), word: h.word, cell: h.cell, idx: h.idx });
   if (__om.hitLog.length > 16) __om.hitLog.shift();
   updateCombo();
   showJudge(grade);
   sfxBeep(grade === 'perfect');
   flashBeam();
-  cashScanPulse();
-  setMood('cashier', 'happy', 380);
-  setMood('cust', 'happy', 380);
+  bagPop();
+  setMood('bagger', 'happy', 380);
+  setMood('giver', 'happy', 380);
 }
 
 function missHit(h){
@@ -1604,7 +1722,7 @@ function missHit(h){
   var el = IT.els[h.idx];
   if (el) el.classList.add('missed');
   __om.counts.miss++;
-  stages[h.stage].miss++;
+  stages[0].miss++;
   __om.combo = 0;
   updateCombo();
   __om.lastJudge = { kind: 'miss', text: '앗', at: Date.now(), idx: h.idx };
@@ -1613,8 +1731,8 @@ function missHit(h){
     __om._judgeAt = Date.now();
   }
   sfxMiss();
-  setMood('cashier', 'oops', 420);
-  setMood('cust', 'oops', 520);
+  setMood('bagger', 'oops', 420);
+  setMood('giver', 'oops', 520);
 }
 
 function onTap(){
@@ -1674,6 +1792,7 @@ function scheduleGroove(b, t){
   if (bb === 0) chord(t, chordBar, 'b1');
   if (bb === 2) chord(t, chordBar, 'b3');
 }
+
 function schedTick(){
   var horizon = ac.currentTime + 0.16;
   var grooveEnd = COUNT_BEATS + chartBeats;
@@ -1683,8 +1802,9 @@ function schedTick(){
     schedBeat++;
   }
   while (schedPrev < previews.length && startAt + (COUNT_BEATS + previews[schedPrev].beat) * spb < horizon){
-    var pt = startAt + (COUNT_BEATS + previews[schedPrev].beat) * spb;
-    if (pt > ac.currentTime - 0.03) previewCue(Math.max(pt, ac.currentTime + 0.003));
+    var pv = previews[schedPrev];
+    var pt = startAt + (COUNT_BEATS + pv.beat) * spb;
+    if (pt > ac.currentTime - 0.03) previewCue(Math.max(pt, ac.currentTime + 0.003), pv.acc);
     schedPrev++;
   }
 }
@@ -1694,7 +1814,7 @@ function resetRun(){
   __om.counts = { perfect: 0, good: 0, miss: 0 };
   __om.grade = null; __om.lastJudge = null; __om.lastTap = null; __om.hitLog = [];
   __om.activeNote = -1; __om.stageIndex = 0; __om.barIndex = -1;
-  __om.itemsOnBelt = []; __om.placeCount = 0; __om.lastPlace = null;
+  __om.itemsOnBelt = []; __om.placeCount = 0; __om.lastPlace = null; __om.bagCount = 0; __om.lastBag = null;
   for (var i = 0; i < stages.length; i++){ stages[i].perfect = 0; stages[i].good = 0; stages[i].miss = 0; }
   clearItems();
   clearActiveNote();
@@ -1703,23 +1823,19 @@ function resetRun(){
   judgeEl.className = 'judge';
   judgeEl.textContent = '';
   beamG.classList.remove('on');
+  bagWrap.classList.remove('pop');
+  giverWrap.classList.remove('place');
   hintEl.classList.remove('show');
   playhead.classList.remove('on');
-  setMood('cashier', 'idle', 0);
-  setMood('cust', 'idle', 0);
+  setMood('giver', 'idle', 0);
+  setMood('bagger', 'idle', 0);
   updateCombo();
 }
 
 function setupPair(pairIdx){
   ST.pairIdx = pairIdx;
-  var start = pairIdx * 8;
-  var iL = stageAtBeat(start), iR = stageAtBeat(start + 4);
-  if (cfg.style === 'call'){
-    var def = stages[iL].def;
-    renderStaff(def, def, 'call');
-  } else {
-    renderStaff(stages[iL].def, stages[iR].def, 'cont');
-  }
+  var bar = bars[clamp(pairIdx, 0, bars.length - 1)];
+  renderStaff(bar.beats, bar.beats, 'call');
   ST.onIdx = -1;
   __om.activeNote = -1;
   __om.pair = pairIdx;
@@ -1740,10 +1856,10 @@ function startGame(){
   app.phase = 'countin';
   document.body.dataset.screen = 'play';
   __om.state = 'play'; __om.phase = 'countin'; __om.phrase = 'countin';
-  __om.bpm = cfg.bpm; __om.mode = cfg.single !== null ? 'single' : cfg.mode; __om.single = cfg.single; __om.style = cfg.style;
+  __om.bpm = cfg.bpm; __om.stage = cfg.stage; __om.mode = cfg.stage; __om.style = 'call';
   renderStaff(null, null, 'count');
   setTurn('count');
-  updateStageLabel();
+  updateStageLabel(0);
   hintEl.classList.add('show');
   running = true;
   schedBeat = 0; schedPrev = 0;
@@ -1763,8 +1879,8 @@ function finishRun(){
   hintEl.classList.remove('show');
   clearActiveNote();
   setTurn('outro');
-  setMood('cashier', 'cheer', 0);
-  setMood('cust', 'cheer', 0);
+  setMood('giver', 'cheer', 0);
+  setMood('bagger', 'cheer', 0);
   showResult();
   screenResult.hidden = false;
   sfxFanfare();
@@ -1785,8 +1901,8 @@ function goHome(){
   hintEl.classList.remove('show');
   judgeEl.className = 'judge';
   ST.pairIdx = -1;
-  setMood('cashier', 'idle', 0);
-  setMood('cust', 'idle', 0);
+  setMood('giver', 'idle', 0);
+  setMood('bagger', 'idle', 0);
   setRecord(false);
   syncUI();
 }
@@ -1846,14 +1962,14 @@ function tick(now){
       var pairIdx = Math.floor(pb / 8);
       if (pairIdx !== ST.pairIdx) setupPair(pairIdx);
       var pairBeat = pb - pairIdx * 8;
-      var turn = (cfg.style === 'call' && pairBeat < 4) ? 'listen' : 'play';
+      var turn = pairBeat < 4 ? 'listen' : 'play';
       setTurn(turn);
       __om.phrase = turn;
       setPlayhead(pairBeat / 8, turn);
       setActiveNote(pairBeat);
-      var siNow = stageAtBeat(pb);
-      if (siNow !== __om.stageIndex){ __om.stageIndex = siNow; updateStageLabel(); }
-      var bkey = stages[siNow].def.basket;
+      var barNow = clamp(pairIdx, 0, bars.length - 1);
+      if (barNow !== __om.barIndex){ __om.barIndex = barNow; updateStageLabel(barNow); }
+      var bkey = bars[barNow].basket;
       if (bkey !== curBasket) setBasket(bkey);
       missCheck(pb * spb);
       updateItems(pb);
@@ -1863,31 +1979,31 @@ function tick(now){
         playhead.classList.remove('on');
         clearActiveNote();
         setTurn('outro');
-        setMood('cashier', 'cheer', 0);
-        setMood('cust', 'happy', 0);
+        setMood('giver', 'cheer', 0);
+        setMood('bagger', 'happy', 0);
       }
       updateItems(pb);
     } else {
       finishRun();
     }
     var ph = beat - Math.floor(beat);
-    var bounceC, bounceK;
+    var bounceG, bounceB;
     if (app.phase === 'outro'){
-      bounceC = -3 * Math.abs(Math.sin(Math.PI * beat * 2));
-      bounceK = bounceC;
+      bounceG = -3 * Math.abs(Math.sin(Math.PI * beat * 2));
+      bounceB = bounceG;
     } else {
-      var ampK = (__om.phrase === 'listen') ? 1.1 : 1.7;
-      bounceK = -ampK * Math.sin(Math.PI * ph);
-      bounceC = (__om.phrase === 'listen') ? -2.0 * Math.sin(Math.PI * ph) : -1.1 * Math.sin(Math.PI * ph);
+      var ampG = (__om.phrase === 'listen') ? 1.4 : 1.2;
+      bounceG = -ampG * Math.sin(Math.PI * ph);
+      bounceB = (__om.phrase === 'listen') ? -1.6 * Math.sin(Math.PI * ph) : -2.2 * Math.sin(Math.PI * ph);
     }
-    chWrap.style.transform = 'translateY(' + bounceK.toFixed(2) + 'px)';
-    cuWrap.style.transform = 'translateY(' + bounceC.toFixed(2) + 'px)';
+    giverWrap.style.transform = 'translateY(' + bounceG.toFixed(2) + 'px)';
+    baggerWrap.style.transform = 'translateY(' + bounceB.toFixed(2) + 'px)';
     __om.time = +beat.toFixed(3);
   } else if (app.screen !== 'play'){
     idleShift += dt * 26;
     var ph2 = idleShift / 140;
-    chWrap.style.transform = 'translateY(' + (-1.2 * Math.sin(ph2)).toFixed(2) + 'px)';
-    cuWrap.style.transform = 'translateY(' + (-1.0 * Math.sin(ph2 + 1.1)).toFixed(2) + 'px)';
+    giverWrap.style.transform = 'translateY(' + (-1.2 * Math.sin(ph2)).toFixed(2) + 'px)';
+    baggerWrap.style.transform = 'translateY(' + (-1.0 * Math.sin(ph2 + 1.1)).toFixed(2) + 'px)';
   }
 }
 
@@ -1903,19 +2019,30 @@ function setRecord(on){
 /* =========================================================
    UI sync & events
    ========================================================= */
+function pillIcons(){
+  var Hd = function (x){ return '<ellipse cx="' + x + '" cy="20" rx="3.5" ry="2.6" transform="rotate(-22 ' + x + ' 20)" fill="currentColor"/>'; };
+  var St = function (x, t){ return '<rect x="' + (x + 2.4) + '" y="' + t + '" width="1.5" height="' + (20 - t) + '" rx=".7" fill="currentColor"/>'; };
+  var Bm = function (x1, x2, y){ return '<rect x="' + (x1 + 2.4) + '" y="' + y + '" width="' + (x2 - x1 + 1.5) + '" height="2.4" rx=".8" fill="currentColor"/>'; };
+  var ico = {
+    s1: Hd(6) + St(6, 6) + Hd(18) + St(18, 6) + Hd(30) + St(30, 6) + Hd(42) + St(42, 6),
+    s2: Hd(6) + St(6, 7) + Hd(18) + St(18, 7) + Bm(6, 18, 7) + Hd(30) + St(30, 7) + Hd(42) + St(42, 7) + Bm(30, 42, 7),
+    s3: Hd(8) + St(8, 7) + Hd(22) + St(22, 7) + Hd(36) + St(36, 7) + Bm(8, 36, 7) + '<text x="22" y="6" text-anchor="middle" font-size="8.5" font-weight="800" font-style="italic" fill="currentColor">3</text>',
+    s4: Hd(5) + St(5, 6) + Hd(16) + St(16, 6) + Hd(27) + St(27, 6) + Hd(38) + St(38, 6) + Bm(5, 38, 6) + Bm(5, 38, 10.6),
+    random: Hd(6) + St(6, 6) + Hd(18) + St(18, 7) + Hd(28) + St(28, 7) + Bm(18, 28, 7) + Hd(38) + St(38, 7) + Hd(48) + St(48, 7) + Bm(38, 48, 7),
+    bonus: Hd(6) + St(6, 6) + Hd(20) + St(20, 6) + Hd(34) + St(34, 6) + Bm(6, 34, 6) + '<rect x="8.4" y="10.6" width="8" height="2.4" rx=".8" fill="currentColor"/><rect x="31.9" y="10.6" width="8" height="2.4" rx=".8" fill="currentColor"/><circle cx="12.5" cy="17" r="1.3" fill="currentColor"/>'
+  };
+  var els = document.querySelectorAll('.stagePill .pillIco');
+  for (var i = 0; i < els.length; i++){
+    var host = els[i].parentNode;
+    var key = host && host.dataset ? host.dataset.stage : '';
+    els[i].innerHTML = ico[key] || '';
+  }
+}
+
 function syncUI(){
-  var modeBtns = document.querySelectorAll('.modePill[data-mode]');
-  for (var i = 0; i < modeBtns.length; i++){
-    var m = modeBtns[i].dataset.mode;
-    modeBtns[i].setAttribute('aria-pressed', (cfg.single === null && cfg.mode === m) ? 'true' : 'false');
-  }
-  var styleBtns = document.querySelectorAll('.stylePill');
-  for (var s = 0; s < styleBtns.length; s++){
-    styleBtns[s].setAttribute('aria-pressed', (cfg.style === styleBtns[s].dataset.style) ? 'true' : 'false');
-  }
-  var chips = document.querySelectorAll('.chip');
-  for (var j = 0; j < chips.length; j++){
-    chips[j].setAttribute('aria-pressed', (cfg.single !== null && cfg.single === +chips[j].dataset.single) ? 'true' : 'false');
+  var stBtns = document.querySelectorAll('.stagePill[data-stage]');
+  for (var i = 0; i < stBtns.length; i++){
+    stBtns[i].setAttribute('aria-pressed', (cfg.stage === stBtns[i].dataset.stage) ? 'true' : 'false');
   }
   var bpms = document.querySelectorAll('.bpm');
   for (var k = 0; k < bpms.length; k++){
@@ -1926,39 +2053,20 @@ function syncUI(){
   btnSound.innerHTML = '<span class="led"></span>' + (cfg.sound ? '소리' : '소리 끔');
   btnRec.setAttribute('aria-pressed', app.record ? 'true' : 'false');
   btnRec.className = 'pill' + (app.record ? ' on' : '');
-  __om.mode = cfg.single !== null ? 'single' : cfg.mode;
-  __om.single = cfg.single;
+  __om.stage = cfg.stage;
+  __om.mode = cfg.stage;
   __om.bpm = cfg.bpm;
-  __om.style = cfg.style;
   __om.soundOn = cfg.sound;
 }
 
 function bindUI(){
-  var modeBtns = document.querySelectorAll('.modePill[data-mode]');
-  for (var i = 0; i < modeBtns.length; i++){
+  var stBtns = document.querySelectorAll('.stagePill[data-stage]');
+  for (var i = 0; i < stBtns.length; i++){
     (function (btn){
       btn.addEventListener('click', function () {
-        cfg.mode = btn.dataset.mode; cfg.single = null; saveSettings(); syncUI();
+        cfg.stage = btn.dataset.stage; saveSettings(); syncUI();
       });
-    })(modeBtns[i]);
-  }
-  var styleBtns = document.querySelectorAll('.stylePill');
-  for (var s = 0; s < styleBtns.length; s++){
-    (function (btn){
-      btn.addEventListener('click', function () {
-        cfg.style = btn.dataset.style; saveSettings(); syncUI();
-      });
-    })(styleBtns[s]);
-  }
-  var chips = document.querySelectorAll('.chip');
-  for (var j = 0; j < chips.length; j++){
-    (function (btn){
-      btn.addEventListener('click', function () {
-        var v = +btn.dataset.single;
-        cfg.single = (cfg.single === v) ? null : v;
-        saveSettings(); syncUI();
-      });
-    })(chips[j]);
+    })(stBtns[i]);
   }
   var bpms = document.querySelectorAll('.bpm');
   for (var k = 0; k < bpms.length; k++){
@@ -2009,11 +2117,14 @@ function bindUI(){
    ========================================================= */
 function init(){
   loadSettings();
-  setBasket('blue');
+  pillIcons();
+  setBasket('red');
   bindUI();
   syncUI();
   buildChart();
+  computeHitTimes();
   layout();
+  updateStageLabel(0);
   __om.ready = true;
   requestAnimationFrame(tick);
 }
@@ -2023,9 +2134,47 @@ __om.debugFinish = function () { if (app.screen === 'play') finishRun(); };
 __om.debugFreeze = function () { if (ac && ac.state === 'running'){ try { ac.suspend(); } catch (_) {} } return ac ? ac.state : 'none'; };
 __om.debugResume = function () { if (ac && ac.state === 'suspended'){ try { ac.resume(); } catch (_) {} } return ac ? ac.state : 'none'; };
 __om.debugState = function () {
-  return { screen: app.screen, phase: app.phase, phrase: __om.phrase, style: cfg.style, turn: __om.turn,
-    bpm: cfg.bpm, mode: cfg.mode, single: cfg.single, counts: __om.counts, score: __om.score, combo: __om.combo,
-    pair: __om.pair, activeNote: __om.activeNote, basket: __om.basket };
+  return { screen: app.screen, phase: app.phase, phrase: __om.phrase, style: 'call', turn: __om.turn,
+    bpm: cfg.bpm, stage: cfg.stage, mode: cfg.stage, counts: __om.counts, score: __om.score, combo: __om.combo,
+    pair: __om.pair, barIndex: __om.barIndex, activeNote: __om.activeNote, basket: __om.basket,
+    bagCount: __om.bagCount, placeCount: __om.placeCount };
+};
+__om.debugSet = function (stage, bpm){
+  if (stage) cfg.stage = stage;
+  if (bpm) cfg.bpm = bpm;
+  syncUI(); return { stage: cfg.stage, bpm: cfg.bpm };
+};
+__om.debugPlan = function (stage, bpm){
+  var keepStage = cfg.stage, keepBpm = cfg.bpm;
+  if (stage) cfg.stage = stage;
+  if (bpm) cfg.bpm = bpm;
+  spb = 60 / cfg.bpm;
+  buildChart(); computeHitTimes(); layout();
+  var out = { stage: cfg.stage, bpm: cfg.bpm, planKind: __om.planKind, seed: __om.seed,
+    bars: __om.bars.map(function (b){ return b.beats.join('-'); }), items: __om.bars.map(function (b){ return b.item; }),
+    previews: previews.length, hits: hits.length, chartBeats: chartBeats, totalBeats: totalBeats, stageCode: stages[0].code };
+  cfg.stage = keepStage; cfg.bpm = keepBpm; spb = 60 / cfg.bpm;
+  return out;
+};
+__om.debugAuditRandom = function (runs){
+  runs = runs || 300;
+  var seen = {}, repeatHits = 0, startHits = 0, barsTotal = 0, ids = [];
+  for (var r = 0; r < runs; r++){
+    var list = genRandomBars(STAGE_BARS, ALL_IDS, makeRnd(1000 + r * 7919));
+    var sigs = [], firsts = [];
+    for (var i = 0; i < list.length; i++){
+      var sig = list[i].join('|');
+      for (var j = 0; j < list[i].length; j++){ if (!seen[list[i][j]]) { seen[list[i][j]] = 1; ids.push(list[i][j]); } }
+      if (sigs.slice(-3).indexOf(sig) >= 0) repeatHits++;
+      if (i >= 2 && firsts[i - 1] === list[i][0] && firsts[i - 2] === list[i][0]) startHits++;
+      sigs.push(sig); firsts.push(list[i][0]); barsTotal++;
+    }
+  }
+  return { runs: runs, bars: barsTotal, cellsSeen: ids.length, missing: ALL_IDS.filter(function (id){ return !seen[id]; }),
+           repeatHits: repeatHits, startHits: startHits };
+};
+__om.debugCellTable = function (){
+  return RHYTHM_CELLS_50.map(function (c){ return { id: c.id, steps: c.steps, acc: c.acc, tuplet: c.tuplet || 0 }; });
 };
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
