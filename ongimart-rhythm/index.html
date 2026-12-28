@@ -576,7 +576,7 @@ var __om = window.__om = {
   chart: [], previews: [], stages: [], bars: [], cells50: [], chartBeats: 0, totalBeats: 0,
   staffNotes: [], activeNote: -1, turn: 'count', playheadTurn: 'count',
   pxPerBeatStaff: 0, layout: null, seed: null, planKind: null,
-  voiceCounts: { kick: 0, clap: 0, hat: 0, bass: 0, chord: 0, beep: 0, previewCue: 0, missTap: 0, fanfare: 0 },
+  voiceCounts: { kick: 0, clap: 0, hat: 0, bass: 0, chord: 0, melody: 0, beep: 0, previewCue: 0, missTap: 0, fanfare: 0 },
   audioParams: null, lastPreview: null, lastBeep: null, placeCount: 0, lastPlace: null,
   record: false, soundOn: true, basket: 'red', mood: {},
   itemsOnBelt: [], time: 0
@@ -601,7 +601,9 @@ try {
 var COUNT_BEATS = 4;
 var OUTRO_BEATS = 4;
 var BPM_CHOICES = [76, 92, 100];       /* v8.3: 빠르게 108 → 100 */
-var STAGE_BARS = 4;                    /* 4마디(4번) 라운드 */
+var STAGE_BARS = 4;                    /* 1~4단계: 4마디(4번) */
+var LONG_BARS = 8;                     /* 쉬움·랜덤·도전: 8마디(8번) */
+function barsForStage(stage){ return (stage === 'easy' || stage === 'random' || stage === 'bonus') ? LONG_BARS : STAGE_BARS; }
 var SETTINGS_KEY = 'ongimart-rhythm-v8s';
 var BEST_KEY = 'ongimart-rhythm-v83-best';
 var LEGACY_BEST_KEYS = ['ongimart-rhythm-v82-best'];
@@ -695,15 +697,11 @@ var ITEMS = {
 var RANDOM_ITEM_KEYS = ['pear', 'strawberry', 'banana', 'pineapple', 'galbi', 'clam', 'coconut', 'mango', 'cucumber'];
 var BASKET_CYCLE = ['red', 'blue', 'orange', 'green'];
 
-/* 도전 (extra hard) — 4 curated measures (v8.3) drawn ONLY from the 22 unique cells (no accent-only duplicates):
-   점8분+16분 · 16-8-16 싱커페이션 · 8+16+16 · 16+16+8 ·
-   16분+점8분 · 16분 쉼표 이동 · 점8+16 · 마지막 16분 · 셋잇단 2:1 / 1:2 · 셋잇단 쉼표 */
-var BONUS_MEASURES = [
-  { beats: ['C05', 'C09', 'C07', 'C08'], item: 'mango' },     /* 점8+16 · 16-8-16 싱커페이션 · 8+16+16 · 16+16+8 */
-  { beats: ['C06', 'C12', 'C10', 'C13'], item: 'coconut' },   /* 16+점8 · 쉼표16+8+16 · 쉼표16+16×3 · 쉼표8+16+16 */
-  { beats: ['C08', 'C16', 'C05', 'C17'], item: 'galbi' },     /* 16+16+8 · 쉼표16+점8 · 점8+16 · 마지막16분 */
-  { beats: ['C18', 'C19', 'C20', 'C21'], item: 'clam' }       /* 셋잇단 1:2 / 2:1 · 셋잇단 쉼표 */
-];
+/* 도전 (extra hard) — 8마디를 매번 새로 섞는다. 고유 리듬 22(C01~C22) 중 고난도 셀만:
+   점8분+16분(C05) · 16분+점8분(C06) · 8+16+16(C07) · 16+16+8(C08) · 16-8-16 싱커페이션(C09) ·
+   16분 쉼표 이동(C10/C11/C12/C13) · 쉼표8분+8분(C14) · 쉼표16+점8(C16) · 마지막 16분(C17) ·
+   셋잇단 1:2(C18) / 2:1(C19) · 셋잇단 쉼표(C20/C21/C22) — 17가지 고유 리듬 */
+var BONUS_IDS = ['C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'C11', 'C12', 'C13', 'C14', 'C16', 'C17', 'C18', 'C19', 'C20', 'C21', 'C22'];
 /* 쉬움 (elementary-friendly) — 4분음표 · 한박쉼표 · 8분음표 쌍 · 깔끔한 셋잇단음표만 */
 var EASY_IDS = ['C01', 'C02', 'C03', 'C15'];
 var EASY_START_IDS = ['C01', 'C02', 'C03'];
@@ -928,20 +926,24 @@ function bestOf(stageKey){ return bests[stageKey] || 0; }
 /* =========================================================
    audio engine (cozy ASMR-clean groove, Ckey C-G-Am-F, zero reverb / strings)
    ========================================================= */
-var ac = null, master = null, warmth = null, comp = null, noiseBuf = null;
+var ac = null, master = null, warmth = null, comp = null, limiter = null, melodyBus = null, melodyDuckUntil = 0, noiseBuf = null;
 
 var AP = __om.audioParams = {
-  masterGain: 0.86, warmthLowpassHz: 4200, warmthQ: 0.5,
-  kick:  { f0: 116, f1: 46, decay: 0.26, gain: 0.42, clickGain: 0.035, clickLpHz: 1300 },
-  clap:  { bandHz: 1450, Q: 0.9, gain: 0.115, tail: 0.10, bodyF0: 540, bodyF1: 410, bodyGain: 0.055 },
-  hat:   { onGain: 0.024, offGain: 0.040, hpHz: 7200, decay: 0.026 },
-  bass:  { lpHz: 520, g0: 0.15, d0: 0.50, g1: 0.085, d1: 0.16, g2: 0.125, d2: 0.36, g3: 0.08, d3: 0.16, fifth: 1.5 },
-  chord: { b1Gain: 0.036, b3Gain: 0.022, b1Decay: 0.62, b3Decay: 0.30, lpHz: 2300 },
-  previewCue: { freq: 523.25, gain: 0.20, attack: 0.006, decay: 0.15, lpHz: 2400,
-                partials: [[2, 0.030, 0.06], [3.93, 0.018, 0.035]], woodHz: 1500, woodGain: 0.05 },
-  scan:  { perfectFreq: 1174.66, goodFreq: 1046.5, gain: 0.20, attack: 0.008, decay: 0.07,
-           bodyRatio: 0.5, bodyGain: 0.115, bodyLpHz: 2400, partial: 1.5, partialGain: 0.028,
-           tockHz: 1900, tockGain: 0.05 },
+  masterGain: 1.00, warmthLowpassHz: 4200, warmthQ: 0.5,
+  comp:    { threshold: -11, knee: 14, ratio: 2.4, attack: 0.006, release: 0.18 },
+  limiter: { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.09 },
+  kick:  { f0: 118, f1: 46, decay: 0.28, gain: 0.50, clickGain: 0.055, clickLpHz: 1500 },
+  clap:  { bandHz: 1450, Q: 0.9, gain: 0.155, tail: 0.11, bodyF0: 540, bodyF1: 410, bodyGain: 0.075 },
+  hat:   { onGain: 0.032, offGain: 0.052, hpHz: 7200, decay: 0.030 },
+  bass:  { lpHz: 620, g0: 0.19, d0: 0.50, g1: 0.105, d1: 0.16, g2: 0.155, d2: 0.36, g3: 0.10, d3: 0.16, fifth: 1.5 },
+  chord: { b1Gain: 0.105, b3Gain: 0.072, b1Decay: 0.62, b3Decay: 0.30, lpHz: 2300 },
+  melody: { gain: 0.095, attack: 0.005, decayQ: 0.36, decayE: 0.22, h2: 0.12, decay2: 0.10, h4: 0.05, decay4: 0.045,
+            lpHz: 3000, duck: 0.55, duckHold: 0.11, duckRelease: 0.075 },
+  previewCue: { freq: 523.25, gain: 0.24, attack: 0.006, decay: 0.15, lpHz: 2400,
+                partials: [[2, 0.030, 0.06], [3.93, 0.018, 0.035]], woodHz: 1500, woodGain: 0.06 },
+  scan:  { perfectFreq: 1174.66, goodFreq: 1046.5, gain: 0.23, attack: 0.008, decay: 0.07,
+           bodyRatio: 0.5, bodyGain: 0.13, bodyLpHz: 2400, partial: 1.5, partialGain: 0.028,
+           tockHz: 1900, tockGain: 0.055 },
   missTap: { f0: 160, f1: 110, gain: 0.03, decay: 0.06 },
   fanfare: { notes: [523.25, 659.25, 783.99, 1046.5], gain: 0.055, decay: 0.55, step: 0.11 }
 };
@@ -956,8 +958,23 @@ function ensureAudio(){
     warmth = ac.createBiquadFilter();
     warmth.type = 'lowpass'; warmth.frequency.value = AP.warmthLowpassHz; warmth.Q.value = AP.warmthQ;
     comp = ac.createDynamicsCompressor();
-    try { comp.threshold.value = -16; comp.knee.value = 20; comp.ratio.value = 2.6; comp.attack.value = 0.005; comp.release.value = 0.2; } catch (_) {}
-    master.connect(warmth); warmth.connect(comp); comp.connect(ac.destination);
+    try {
+      var CP = AP.comp;
+      comp.threshold.value = CP.threshold; comp.knee.value = CP.knee; comp.ratio.value = CP.ratio;
+      comp.attack.value = CP.attack; comp.release.value = CP.release;
+    } catch (_) {}
+    limiter = ac.createDynamicsCompressor();
+    try {
+      var LM = AP.limiter;
+      limiter.threshold.value = LM.threshold; limiter.knee.value = LM.knee; limiter.ratio.value = LM.ratio;
+      limiter.attack.value = LM.attack; limiter.release.value = LM.release;
+    } catch (_) {}
+    master.connect(warmth); warmth.connect(comp); comp.connect(limiter); limiter.connect(ac.destination);
+    /* melody bus: gentle lowpass + duckable gain so preview cues & scan beeps always sit on top */
+    melodyBus = ac.createGain(); melodyBus.gain.value = 1;
+    var melLp = ac.createBiquadFilter();
+    melLp.type = 'lowpass'; melLp.frequency.value = AP.melody.lpHz; melLp.Q.value = 0.5;
+    melodyBus.connect(melLp); melLp.connect(master);
     noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.5), ac.sampleRate);
     var d = noiseBuf.getChannelData(0);
     for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -1078,6 +1095,71 @@ function chord(t, barIdx, kind){
   for (var i = 0; i < notes.length; i++) epNote(notes[i], t + i * 0.005, gain, decay);
   __om.voiceCounts.chord++;
 }
+/* =========================================================
+   cheerful original C-major marimba hook (C - G - Am - F)
+   - 1 block = 4 beats on one chord, 8 eighth-note slots per block (null = rest)
+   - notes stay in C4~B4 (261~494 Hz), BELOW the C5 preview cue (523.25 Hz) and the
+     C6/D6 scan beep, so the rhythm cues always stay clearly readable on top
+   - locked to the same AudioContext BPM scheduler (scheduleGroove / schedTick)
+   ========================================================= */
+var MELODY_FREQ = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88 };
+var MELODY_PATTERNS = [
+  /* C  */ [['E4', 1.00], null, ['G4', 0.80], ['A4', 0.88], ['G4', 0.95], null, ['E4', 0.80], ['D4', 0.80]],
+  /* G  */ [['D4', 1.00], null, ['G4', 0.80], ['B4', 0.84], ['A4', 0.95], null, ['G4', 0.80], ['D4', 0.80]],
+  /* Am */ [['E4', 1.00], null, ['A4', 0.84], ['G4', 0.80], ['E4', 0.95], null, ['C4', 0.80], ['D4', 0.82]],
+  /* F  */ [['F4', 1.00], null, ['A4', 0.84], ['F4', 0.80], ['G4', 0.90], null, ['E4', 0.80], ['C4', 0.80]]
+];
+function duckMelody(t, hold){
+  if (!melodyBus) return;
+  var M = AP.melody, now = ac.currentTime;
+  var tt = Math.max(now, t || now);
+  var h = hold || M.duckHold;
+  try {
+    melodyBus.gain.setTargetAtTime(M.duck, tt, 0.012);
+    if (tt + h > melodyDuckUntil){
+      melodyDuckUntil = tt + h;
+      melodyBus.gain.setTargetAtTime(1, melodyDuckUntil, M.duckRelease);
+    }
+  } catch (_) {}
+}
+function melodyNote(freq, t, vel, decay){
+  if (!melodyBus || !isFinite(freq) || freq <= 0 || !isFinite(t)) return;
+  var M = AP.melody;
+  var g0 = M.gain * (vel == null ? 1 : vel);
+  var d = decay || M.decayQ;
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(g0, t + M.attack);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g); g.connect(melodyBus);
+  o.start(t); o.stop(t + d + 0.03);
+  /* quick marimba partials: soft octave + short wooden 4th partial (never shrill) */
+  var o2 = ac.createOscillator(), g2 = ac.createGain();
+  o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2, t);
+  g2.gain.setValueAtTime(0.0001, t);
+  g2.gain.exponentialRampToValueAtTime(g0 * M.h2, t + M.attack);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + M.decay2);
+  o2.connect(g2); g2.connect(melodyBus);
+  o2.start(t); o2.stop(t + M.decay2 + 0.02);
+  var o4 = ac.createOscillator(), g4 = ac.createGain();
+  o4.type = 'sine'; o4.frequency.setValueAtTime(freq * 4, t);
+  g4.gain.setValueAtTime(0.0001, t);
+  g4.gain.exponentialRampToValueAtTime(g0 * M.h4, t + M.attack);
+  g4.gain.exponentialRampToValueAtTime(0.0001, t + M.decay4);
+  o4.connect(g4); g4.connect(melodyBus);
+  o4.start(t); o4.stop(t + M.decay4 + 0.02);
+  __om.voiceCounts.melody++;
+  __om.lastMelody = { freq: freq, at: Date.now(), beat: +(__om.songBeat || 0).toFixed(2) };
+}
+function scheduleMelodyBeat(bb, chordBar, t){
+  var pat = MELODY_PATTERNS[mod(chordBar, 4)];
+  if (!pat) return;
+  var i0 = bb * 2, i1 = i0 + 1;
+  var n0 = pat[i0], n1 = pat[i1];
+  if (n0) melodyNote(MELODY_FREQ[n0[0]], t, n0[1], AP.melody.decayQ);
+  if (n1) melodyNote(MELODY_FREQ[n1[0]], t + spb * 0.5, n1[1], AP.melody.decayE);
+}
 function previewCue(t){
   /* v8.3: 악센트 강세(+35%) 제거 — 모든 음이 같은 세기로 차분하고 고르게 */
   var P = AP.previewCue;
@@ -1110,6 +1192,7 @@ function previewCue(t){
   s.start(t); s.stop(t + 0.02);
   __om.voiceCounts.previewCue++;
   __om.lastPreview = { at: Date.now(), freq: P.freq, gain: P.gain, accent: false };
+  duckMelody(t, AP.melody.duckHold);   /* melody dips briefly so "톡!" cuts through */
 }
 function sfxBeep(perfect){
   if (!ac) return;
@@ -1152,6 +1235,7 @@ function sfxBeep(perfect){
   s.start(t); s.stop(t + 0.02);
   __om.voiceCounts.beep++;
   __om.lastBeep = { perfect: !!perfect, freq: f, at: Date.now() };
+  duckMelody(t, 0.08);   /* melody dips briefly so "띡!" cuts through */
 }
 function sfxMiss(){
   if (!ac) return;
@@ -1229,6 +1313,83 @@ function genEasyBars(count, rnd){
   return out;
 }
 
+/* 도전: 고난도 고유 셀 풀(BONUS_IDS 17가지)에서 8마디를 매번 새로 섞는다.
+   - 한 마디 안에서 바로 앞 박과 같은 셀이 연달아 나오지 않게
+   - 바로 앞 마디(인접 마디)와 같은 마디 금지, 최근 2마디 안의 같은 마디 금지
+   - 첫 마디는 직전 실행의 첫 마디(avoidFirst)와 다르게 */
+function genBonusBars(count, rnd, avoidFirst){
+  var out = [], sigs = [];
+  for (var i = 0; i < count; i++){
+    var cells = null, guard = 0;
+    while (guard++ < 800){
+      var c = [];
+      for (var b = 0; b < 4; b++){
+        var pick = pickOne(BONUS_IDS, rnd), t2 = 0;
+        while (b > 0 && pick === c[b - 1] && t2++ < 24) pick = pickOne(BONUS_IDS, rnd);
+        c.push(pick);
+      }
+      var sig = c.join('|');
+      if (i === 0 && avoidFirst && sig === avoidFirst) continue;
+      if (sigs.length >= 1 && sigs[sigs.length - 1] === sig) continue;
+      if (sigs.length >= 2 && sigs[sigs.length - 2] === sig) continue;
+      cells = c; break;
+    }
+    if (!cells){
+      cells = [pickOne(BONUS_IDS, rnd), pickOne(BONUS_IDS, rnd), pickOne(BONUS_IDS, rnd), pickOne(BONUS_IDS, rnd)];
+      if (cells[1] === cells[0]) cells[1] = BONUS_IDS[(BONUS_IDS.indexOf(cells[1]) + 1) % BONUS_IDS.length];
+    }
+    sigs.push(cells.join('|'));
+    out.push(cells);
+  }
+  return out;
+}
+
+/* ---- fresh sequence every run (다시 하기) ----
+   쉬움·랜덤·도전은 실행할 때마다 새 시드로 새 마디 배열을 만든다.
+   직전 실행과 '같은 순서(전체 서명)'도, '같은 첫 마디'도 나오지 않을 때까지 다시 뽑는다. */
+var planSeq = 0;
+var lastPlan = { easy: null, random: null, bonus: null };
+var lastPlanSig = { easy: '', random: '', bonus: '' };
+function freshPlanSeed(){
+  planSeq++;
+  var t = Date.now() & 0x7fffffff;
+  var r = Math.floor(Math.random() * 0x7fffffff);
+  var c = (planSeq * 2654435761) & 0x7fffffff;
+  return (((t ^ r ^ c) >>> 0) || 1);
+}
+function planSigOf(list){ return list.map(function (b){ return b.join('|'); }).join('/'); }
+function freshPlanFor(stage){
+  var count = barsForStage(stage);
+  var last = lastPlan[stage];
+  var lastSig = last ? planSigOf(last) : '';
+  var lastFirst = last ? last[0].join('|') : '';
+  var chosen = null;
+  for (var attempt = 0; attempt < 40; attempt++){
+    var seed = freshPlanSeed();
+    var rnd = makeRnd(seed);
+    var cand = stage === 'easy' ? genEasyBars(count, rnd)
+             : stage === 'bonus' ? genBonusBars(count, rnd, lastFirst)
+             : genRandomBars(count, UNIQUE_IDS, rnd);
+    var sig = planSigOf(cand);
+    if (lastSig && sig === lastSig) continue;                    /* never the same sequence twice in a row */
+    if (lastFirst && cand[0].join('|') === lastFirst) continue;  /* fresh first measure every run */
+    chosen = { bars: cand, rnd: rnd, seed: seed, attempts: attempt + 1 };
+    break;
+  }
+  if (!chosen){
+    var sd2 = freshPlanSeed(), rr2 = makeRnd(sd2);
+    var cd2 = stage === 'easy' ? genEasyBars(count, rr2)
+            : stage === 'bonus' ? genBonusBars(count, rr2, '')
+            : genRandomBars(count, UNIQUE_IDS, rr2);
+    chosen = { bars: cd2, rnd: rr2, seed: sd2, attempts: 40 };
+  }
+  lastPlan[stage] = chosen.bars.map(function (b){ return b.slice(); });
+  lastPlanSig[stage] = planSigOf(chosen.bars);
+  __om.seed = chosen.seed;
+  __om.planAttempts = chosen.attempts;
+  return chosen;
+}
+
 function stageCode(){
   if (cfg.stage === 'easy') return '쉬움';
   if (cfg.stage === 'random') return '랜덤';
@@ -1247,11 +1408,8 @@ function resolvePlan(){
   var list = [], i;
   __om.seed = null;
   if (cfg.stage === 'easy'){
-    var seedE = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
-    __om.seed = seedE;
-    var rndE = makeRnd(seedE);
-    var mpxE = genEasyBars(STAGE_BARS, rndE);
-    var prevKeyE = '';
+    var plE = freshPlanFor('easy');
+    var rndE = plE.rnd, mpxE = plE.bars, prevKeyE = '';
     for (i = 0; i < mpxE.length; i++){
       var keyE = pickOne(RANDOM_ITEM_KEYS, rndE);
       if (keyE === prevKeyE) keyE = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(keyE) + 1) % RANDOM_ITEM_KEYS.length];
@@ -1262,11 +1420,8 @@ function resolvePlan(){
     return list;
   }
   if (cfg.stage === 'random'){
-    var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
-    __om.seed = seed;
-    var rnd = makeRnd(seed);
-    var mpx = genRandomBars(STAGE_BARS, UNIQUE_IDS, rnd);   /* v8.3: 악센트 제거 → 고유 리듬 22가지만 사용 */
-    var prevKey = '';
+    var plR = freshPlanFor('random');
+    var rnd = plR.rnd, mpx = plR.bars, prevKey = '';
     for (i = 0; i < mpx.length; i++){
       var key = pickOne(RANDOM_ITEM_KEYS, rnd);
       if (key === prevKey) key = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(key) + 1) % RANDOM_ITEM_KEYS.length];
@@ -1277,9 +1432,13 @@ function resolvePlan(){
     return list;
   }
   if (cfg.stage === 'bonus'){
-    for (i = 0; i < BONUS_MEASURES.length; i++){
-      var bm = BONUS_MEASURES[i];
-      list.push(makeBar(bm.beats, bm.item, BASKET_CYCLE[i % BASKET_CYCLE.length]));
+    var plB = freshPlanFor('bonus');
+    var rndB = plB.rnd, mpxB = plB.bars, prevKeyB = '';
+    for (i = 0; i < mpxB.length; i++){
+      var keyB = pickOne(RANDOM_ITEM_KEYS, rndB);
+      if (keyB === prevKeyB) keyB = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(keyB) + 1) % RANDOM_ITEM_KEYS.length];
+      prevKeyB = keyB;
+      list.push(makeBar(mpxB[i], keyB, BASKET_CYCLE[i % BASKET_CYCLE.length]));
     }
     __om.planKind = 'bonus';
     return list;
@@ -1460,6 +1619,7 @@ function renderStaff(beatsL, beatsR, labelMode){
   }
 
   var defs = [beatsL, beatsR];
+  var isBeamable = function (u){ return u === 3 || u === 4 || u === 6 || u === 9; };
   for (var m = 0; m < 2; m++){
     var beatsArr = defs[m];
     var by = rowOff(m) + baseY;
@@ -1470,60 +1630,93 @@ function renderStaff(beatsL, beatsR, labelMode){
       if (!cell){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
       var stp = cell.steps, n = stp.length;
       if (n === 0){ out.push(quarterRest(xOf(m, b + 0.5), by)); continue; }
-      if (stp[0] > 0){
-        var rcx = xOf(m, b) + (stp[0] / 12) * 0.5 * beatW;
-        var glyph = (stp[0] <= 3) ? rest16Glyph(s) : rest8Glyph(s);
-        out.push('<g transform="translate(' + rcx.toFixed(2) + ' ' + by.toFixed(1) + ')">' + glyph + '</g>');
+      var tuplet = cell.tuplet === 3;
+      var leadU = stp[0];                    /* leading rest length in 1/12-beat units (0 = none) */
+      /* ---- leading rest: exact value, centred in its own time span ----
+         3 = 16th rest · 4 = triplet-8th rest · 6 = 8th rest · 8 = two triplet-8th rests · 9 = dotted-8th rest */
+      if (leadU === 8){
+        var rc8a = xOf(m, b) + (2 / 24) * beatW, rc8b = xOf(m, b) + (6 / 24) * beatW;
+        out.push('<g transform="translate(' + rc8a.toFixed(2) + ' ' + by.toFixed(1) + ')">' + rest8Glyph(s) + '</g>');
+        out.push('<g transform="translate(' + rc8b.toFixed(2) + ' ' + by.toFixed(1) + ')">' + rest8Glyph(s) + '</g>');
+      } else if (leadU > 0){
+        var rcx = xOf(m, b) + (leadU / 24) * beatW;
+        var glyph = (leadU === 3) ? rest16Glyph(s) : rest8Glyph(s);
+        var rdot = (leadU === 9) ? '<circle class="rdt" cx="' + (6.6 * s).toFixed(2) + '" cy="' + (-4.2 * s).toFixed(2) + '" r="' + (2.4 * s).toFixed(2) + '" fill="#17191E"/>' : '';
+        out.push('<g transform="translate(' + rcx.toFixed(2) + ' ' + by.toFixed(1) + ')">' + glyph + rdot + '</g>');
       }
-      var xs = [], durs = [], nidx = [], k;
+      /* ---- note positions & exact durations ---- */
+      var xs = [], durs = [], durU = [], nidx = [], k;
       for (k = 0; k < n; k++){
         var sb = b + stp[k] / 12;
         xs.push(xOf(m, sb));
-        durs.push(((k + 1 < n ? stp[k + 1] : 12) - stp[k]) / 12);
+        durU.push((k + 1 < n ? stp[k + 1] : 12) - stp[k]);   /* 3=16th · 4=triplet 8th · 6=8th · 8=triplet quarter · 9=dotted 8th · 12=quarter */
+        durs.push(durU[k] / 12);
         nidx.push(notes.length);
         notes.push({ m: m, beat: sb, x: xs[k], dur: durs[k], cell: cell.id, k: k, acc: false });
       }
-      var tuplet = cell.tuplet === 3;
-      if (n >= 2){
-        var x0s = xs[0] + stemDx, xns = xs[n - 1] + stemDx;
-        beamOut.push('<rect x="' + (x0s - beamT / 2).toFixed(2) + '" y="' + (stemTop - beamT / 2).toFixed(2) + '" width="' + (xns - x0s + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-        var y2 = stemTop + 10.5 * s - beamT / 2;
-        var i2 = 0;
-        while (i2 < n){
-          if (durs[i2] <= 0.26){
-            var j2 = i2;
-            while (j2 + 1 < n && durs[j2 + 1] <= 0.26) j2++;
-            if (j2 > i2){
-              var xa = xs[i2] + stemDx, xb = xs[j2] + stemDx;
-              beamOut.push('<rect x="' + (xa - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (xb - xa + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-            } else {
-              var stx = xs[i2] + stemDx;
-              if (i2 + 1 < n){
-                var nx2 = xs[i2 + 1] + stemDx, w2 = (nx2 - stx) * 0.56;
-                beamOut.push('<rect x="' + (stx - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w2 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
-              } else if (i2 > 0){
-                var pv2 = xs[i2 - 1] + stemDx, w3 = (stx - pv2) * 0.56;
-                beamOut.push('<rect x="' + (stx - w3 - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w3 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+      /* ---- beams: group CONSECUTIVE beamable notes (8th or shorter) within the beat.
+         A triplet quarter (8 units) or a quarter (12 units) is never beamed — it gets no flag/beam. ---- */
+      var flagsOf = [];
+      var y2 = stemTop + 10.5 * s - beamT / 2;
+      var gi = 0;
+      while (gi < n){
+        if (!isBeamable(durU[gi])){ gi++; continue; }
+        var gj = gi;
+        while (gj + 1 < n && isBeamable(durU[gj + 1])) gj++;
+        if (gj > gi){
+          var x0s = xs[gi] + stemDx, xns = xs[gj] + stemDx;
+          beamOut.push('<rect x="' + (x0s - beamT / 2).toFixed(2) + '" y="' + (stemTop - beamT / 2).toFixed(2) + '" width="' + (xns - x0s + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+          /* secondary beams (16ths = 3 units) inside this group */
+          var si2 = gi;
+          while (si2 <= gj){
+            if (durU[si2] === 3){
+              var sj = si2;
+              while (sj + 1 <= gj && durU[sj + 1] === 3) sj++;
+              if (sj > si2){
+                var xa = xs[si2] + stemDx, xb = xs[sj] + stemDx;
+                beamOut.push('<rect x="' + (xa - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (xb - xa + beamT).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+              } else {
+                var stx = xs[si2] + stemDx;
+                if (si2 < gj){
+                  /* single 16th inside the beam group: inner beamlet points RIGHT toward the next note */
+                  var nx2 = xs[si2 + 1] + stemDx, w2 = (nx2 - stx) * 0.56;
+                  beamOut.push('<rect x="' + (stx - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w2 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+                } else if (si2 > gi){
+                  /* single 16th at the END of the beam group: inner beamlet points LEFT toward the previous note */
+                  var pv2 = xs[si2 - 1] + stemDx, w3 = (stx - pv2) * 0.56;
+                  beamOut.push('<rect x="' + (stx - w3 - beamT / 2).toFixed(2) + '" y="' + y2.toFixed(2) + '" width="' + (w3 + beamT / 2).toFixed(2) + '" height="' + beamT.toFixed(2) + '" rx="' + (beamT * 0.3).toFixed(2) + '"/>');
+                }
               }
-            }
-            i2 = j2 + 1;
-          } else i2++;
+              si2 = sj + 1;
+            } else si2++;
+          }
+        } else {
+          /* lone eighth-level note (8th / dotted-8th / triplet-8th / 16th): gets its own flag(s) */
+          flagsOf[gi] = (durU[gi] === 3) ? 2 : 1;
         }
+        gi = gj + 1;
       }
-      if (tuplet && n >= 2){
-        var tx0 = xs[0] + stemDx, tx2 = xs[n - 1] + stemDx, txm = (tx0 + tx2) / 2;
+      /* ---- tuplet bracket + "3": spans the whole triplet group (including a leading rest) ---- */
+      if (tuplet){
+        var bx0;
+        if (leadU > 0){
+          var firstCenter = xOf(m, b) + ((leadU === 8 ? 2 : leadU) / 24) * beatW;
+          bx0 = Math.max(xOf(m, b) + 2 * s, firstCenter - 6 * s);
+        } else {
+          bx0 = xs[0] + stemDx;
+        }
+        var bx1 = xs[n - 1] + stemDx;
+        var txm = (bx0 + bx1) / 2;
         var ty = stemTop - 10 * s;
-        beamOut.push('<path d="M ' + tx0.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + txm.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + tx2.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
+        beamOut.push('<path d="M ' + bx0.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + txm.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + bx1.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
         beamOut.push('<text class="tripNum" x="' + txm.toFixed(2) + '" y="' + (ty - 13 * s).toFixed(2) + '" text-anchor="middle" font-size="' + (16 * s).toFixed(1) + '">3</text>');
       }
+      /* ---- noteheads, stems, flags, augmentation dots ---- */
       for (var k2 = 0; k2 < n; k2++){
         var ni = nidx[k2];
-        var dotted = Math.abs(durs[k2] - 0.75) < 0.01;
-        var flags = 0;
-        if (n === 1){
-          if (durs[0] <= 0.26) flags = 2;
-          else if (durs[0] <= 0.76) flags = 1;
-        }
+        var u2 = durU[k2];
+        var dotted = (u2 === 9);
+        var flags = flagsOf[k2] || 0;
         var html = '<g class="nt" data-i="' + ni + '" transform="translate(' + xs[k2].toFixed(2) + ' 0)"><g class="nk">'
           + '<circle class="halo" cx="0" cy="' + by.toFixed(1) + '" r="' + (15 * s).toFixed(1) + '"/>'
           + '<ellipse class="nh" cx="0" cy="' + by.toFixed(1) + '" rx="' + rx.toFixed(2) + '" ry="' + ry.toFixed(2) + '" transform="rotate(-22 0 ' + by.toFixed(1) + ')"/>'
@@ -1536,14 +1729,11 @@ function renderStaff(beatsL, beatsR, labelMode){
             + ' ' + (stemDx + 4 * s).toFixed(2) + ' ' + (fy + 23 * s).toFixed(2)
             + '" fill="none" stroke="currentColor" stroke-width="' + (2.6 * s).toFixed(2) + '" stroke-linecap="round"/>';
         }
-        if (dotted) html += '<circle class="dt" cx="' + (rx + 5.5 * s).toFixed(2) + '" cy="' + (by - 1.2 * s).toFixed(2) + '" r="' + (2.5 * s).toFixed(2) + '"/>';
+        /* dotted notes (9 units = dotted 8th): dot sits in the space just above the line, right beside the notehead */
+        if (dotted) html += '<circle class="dt" cx="' + (rx + 5.2 * s).toFixed(2) + '" cy="' + (by - ry * 0.72).toFixed(2) + '" r="' + (2.6 * s).toFixed(2) + '"/>';
         html += '</g></g>';
         noteOut.push(html);
         /* v8.3: 악센트(>) 표기 완전 제거 — 음표는 모두 같은 크기·같은 세기 */
-      }
-      /* single-note triplet: little "3" beside the flag */
-      if (tuplet && n === 1){
-        noteOut.push('<text class="tripNum" x="' + (xs[0] + stemDx + 13 * s).toFixed(2) + '" y="' + (stemTop + 20 * s).toFixed(2) + '" text-anchor="start" font-size="' + (15 * s).toFixed(1) + '">3</text>');
       }
     }
   }
@@ -1972,6 +2162,7 @@ function scheduleGroove(b, t){
   if (bb === 3) bassNote(root * B.fifth, t + spb * 0.5, B.g3, B.d3);
   if (bb === 0) chord(t, chordBar, 'b1');
   if (bb === 2) chord(t, chordBar, 'b3');
+  scheduleMelodyBeat(bb, chordBar, t);
 }
 
 function schedTick(){
@@ -2216,17 +2407,33 @@ function setRecord(on){
    UI sync & events
    ========================================================= */
 function pillIcons(){
+  /* mini notation icons (viewBox 0 0 54 26): notehead on y=20, stems up, beam 2.4 thick.
+     Every icon follows textbook beam/flag/dot rules:
+       s1 4분음표×4 (빔 없음) · s2 8분음표 2쌍 (빔 1줄씩) · s3 셋잇단 8분음표 3개 (빔 1줄 + 3 괄호)
+       s4 16분음표×4 (빔 2줄 완전 빔) · easy 4분음표 + 8분음표 한 쌍 (빔 1줄)
+       random 4분음표 + 8분음표 한 쌍 + 16분음표 한 쌍 (섞인 리듬)
+       bonus 점8분음표 + 16분음표: 주 빔 1줄 + 16분음표에만 안쪽(왼쪽)으로 16분 빔 조각 1개 + 점8분 점 */
   var Hd = function (x){ return '<ellipse cx="' + x + '" cy="20" rx="3.5" ry="2.6" transform="rotate(-22 ' + x + ' 20)" fill="currentColor"/>'; };
   var St = function (x, t){ return '<rect x="' + (x + 2.4) + '" y="' + t + '" width="1.5" height="' + (20 - t) + '" rx=".7" fill="currentColor"/>'; };
   var Bm = function (x1, x2, y){ return '<rect x="' + (x1 + 2.4) + '" y="' + y + '" width="' + (x2 - x1 + 1.5) + '" height="2.4" rx=".8" fill="currentColor"/>'; };
+  var Stub = function (x, y, dir, len){
+    var sx = x + 2.4;
+    return dir < 0
+      ? '<rect x="' + (sx - len).toFixed(1) + '" y="' + y + '" width="' + (len + 1.5).toFixed(1) + '" height="2.4" rx=".8" fill="currentColor"/>'
+      : '<rect x="' + sx.toFixed(1) + '" y="' + y + '" width="' + (len + 1.5).toFixed(1) + '" height="2.4" rx=".8" fill="currentColor"/>';
+  };
+  var Dot = function (x, y){ return '<circle cx="' + x + '" cy="' + y + '" r="1.8" fill="currentColor"/>'; };
   var ico = {
     s1: Hd(6) + St(6, 6) + Hd(18) + St(18, 6) + Hd(30) + St(30, 6) + Hd(42) + St(42, 6),
     s2: Hd(6) + St(6, 7) + Hd(18) + St(18, 7) + Bm(6, 18, 7) + Hd(30) + St(30, 7) + Hd(42) + St(42, 7) + Bm(30, 42, 7),
-    s3: Hd(8) + St(8, 7) + Hd(22) + St(22, 7) + Hd(36) + St(36, 7) + Bm(8, 36, 7) + '<text x="22" y="6" text-anchor="middle" font-size="8.5" font-weight="800" font-style="italic" fill="currentColor">3</text>',
+    s3: Hd(8) + St(8, 8.6) + Hd(22) + St(22, 8.6) + Hd(36) + St(36, 8.6) + Bm(8, 36, 8.6)
+      + '<path d="M 10.4 5.6 L 10.4 7 L 20.2 7 M 28.6 7 L 38.4 7 L 38.4 5.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<text x="24.4" y="5.4" text-anchor="middle" font-size="7.2" font-weight="800" font-style="italic" fill="currentColor">3</text>',
     s4: Hd(5) + St(5, 6) + Hd(16) + St(16, 6) + Hd(27) + St(27, 6) + Hd(38) + St(38, 6) + Bm(5, 38, 6) + Bm(5, 38, 10.6),
     easy: Hd(8) + St(8, 6) + Hd(22) + St(22, 7) + Hd(34) + St(34, 7) + Bm(22, 34, 7),
-    random: Hd(6) + St(6, 6) + Hd(18) + St(18, 7) + Hd(28) + St(28, 7) + Bm(18, 28, 7) + Hd(38) + St(38, 7) + Hd(48) + St(48, 7) + Bm(38, 48, 7),
-    bonus: Hd(6) + St(6, 6) + Hd(20) + St(20, 6) + Hd(34) + St(34, 6) + Bm(6, 34, 6) + '<rect x="8.4" y="10.6" width="8" height="2.4" rx=".8" fill="currentColor"/><rect x="31.9" y="10.6" width="8" height="2.4" rx=".8" fill="currentColor"/><circle cx="12.5" cy="17" r="1.3" fill="currentColor"/>'
+    random: Hd(6) + St(6, 6.5) + Hd(17) + St(17, 6.5) + Hd(27) + St(27, 6.5) + Bm(17, 27, 6.5)
+      + Hd(37) + St(37, 6.5) + Hd(46) + St(46, 6.5) + Bm(37, 46, 6.5) + Bm(37, 46, 11),
+    bonus: Hd(13) + St(13, 6.5) + Hd(38) + St(38, 6.5) + Bm(13, 38, 6.5) + Stub(38, 11, -1, 9.5) + Dot(20.6, 16.6)
   };
   var els = document.querySelectorAll('.stagePill .pillIco');
   for (var i = 0; i < els.length; i++){
@@ -2374,7 +2581,7 @@ __om.debugAuditRandom = function (runs){
   runs = runs || 300;
   var seen = {}, repeatHits = 0, startHits = 0, barsTotal = 0, ids = [];
   for (var r = 0; r < runs; r++){
-    var list = genRandomBars(STAGE_BARS, UNIQUE_IDS, makeRnd(1000 + r * 7919));
+    var list = genRandomBars(barsForStage('random'), UNIQUE_IDS, makeRnd(1000 + r * 7919));
     var sigs = [], firsts = [];
     for (var i = 0; i < list.length; i++){
       var sig = list[i].join('|');
@@ -2387,6 +2594,31 @@ __om.debugAuditRandom = function (runs){
   return { runs: runs, bars: barsTotal, poolSize: UNIQUE_IDS.length, cellsSeen: ids.length, missing: UNIQUE_IDS.filter(function (id){ return !seen[id]; }),
            repeatHits: repeatHits, startHits: startHits };
 };
+__om.debugAuditBonus = function (runs){
+  runs = runs || 200;
+  var seen = {}, ids = [], adjacentDup = 0, repeat2 = 0, badCells = 0, maxLen = 0, minLen = 99, barsTotal = 0;
+  for (var r = 0; r < runs; r++){
+    var list = genBonusBars(LONG_BARS, makeRnd(5000 + r * 4099), '');
+    if (list.length > maxLen) maxLen = list.length;
+    if (list.length < minLen) minLen = list.length;
+    var sigs = [];
+    for (var i = 0; i < list.length; i++){
+      var sig = list[i].join('|');
+      if (sigs.length && sigs[sigs.length - 1] === sig) adjacentDup++;
+      if (sigs.length >= 2 && sigs[sigs.length - 2] === sig) repeat2++;
+      for (var j = 0; j < list[i].length; j++){
+        if (BONUS_IDS.indexOf(list[i][j]) < 0) badCells++;
+        if (!seen[list[i][j]]) { seen[list[i][j]] = 1; ids.push(list[i][j]); }
+      }
+      sigs.push(sig); barsTotal++;
+    }
+  }
+  return { runs: runs, bars: barsTotal, lenMin: minLen, lenMax: maxLen, poolSize: BONUS_IDS.length,
+    cellsSeen: ids.length, missing: BONUS_IDS.filter(function (id){ return !seen[id]; }),
+    adjacentDup: adjacentDup, repeat2: repeat2, badCells: badCells };
+};
+__om.debugLastPlanSig = function (){ return { easy: lastPlanSig.easy, random: lastPlanSig.random, bonus: lastPlanSig.bonus }; };
+__om.debugRenderStaff = renderStaff;
 __om.debugUniqueIds = function (){ return UNIQUE_IDS.slice(); };
 __om.debugCellTable = function (){
   return RHYTHM_CELLS_50.map(function (c){ return { id: c.id, steps: c.steps, acc: c.acc, tuplet: c.tuplet || 0, unique: UNIQUE_IDS.indexOf(c.id) >= 0 }; });
