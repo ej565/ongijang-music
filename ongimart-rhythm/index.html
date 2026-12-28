@@ -605,6 +605,7 @@ var RHYTHM_CELLS_50 = [
 var CELLS = {};
 for (var ci = 0; ci < RHYTHM_CELLS_50.length; ci++) CELLS[RHYTHM_CELLS_50[ci].id] = RHYTHM_CELLS_50[ci];
 var ALL_IDS = RHYTHM_CELLS_50.map(function (c){ return c.id; });
+__om.cells50 = RHYTHM_CELLS_50;
 
 /* fixed stages 1~4 (notes only) + 랜덤 (all 50 cells) + 도전 (harder cells only) */
 var STAGES = [
