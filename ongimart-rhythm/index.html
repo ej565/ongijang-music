@@ -1264,7 +1264,7 @@ function computeItemGeom(){
     st.u = Math.min(uWant, uCap);
     st.launchX = placeX + st.u * (4 - T_LAUNCH);
     st.sizePx = size;
-    st.qGap = st.u * (4 - T_LAUNCH) / Math.max(1, Math.round(mg > 0 ? 1 : 1));
+    st.qGap = st.u * mg;
   }
   return D;
 }
@@ -1901,6 +1901,8 @@ function init(){
 
 /* internal test hooks (harmless in normal play) */
 __om.debugFinish = function () { if (app.screen === 'play') finishRun(); };
+__om.debugFreeze = function () { if (ac && ac.state === 'running'){ try { ac.suspend(); } catch (_) {} } return ac ? ac.state : 'none'; };
+__om.debugResume = function () { if (ac && ac.state === 'suspended'){ try { ac.resume(); } catch (_) {} } return ac ? ac.state : 'none'; };
 __om.debugState = function () {
   return { screen: app.screen, phase: app.phase, phrase: __om.phrase, style: cfg.style, turn: __om.turn,
     bpm: cfg.bpm, mode: cfg.mode, single: cfg.single, counts: __om.counts, score: __om.score, combo: __om.combo,
