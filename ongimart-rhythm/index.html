@@ -161,7 +161,7 @@ main{ flex:1; min-height:0; position:relative; }
 @keyframes rollerSpin{ from{ transform:rotate(0); } to{ transform:rotate(180deg); } }
 
 .items-layer{ position:absolute; inset:0; z-index:4; pointer-events:none; }
-.belt-item{ position:absolute; bottom:40.2%; transform:translateX(-50%); width:9.5%; min-width:52px; max-width:104px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; pointer-events:auto; }
+.belt-item{ position:absolute; bottom:37.9%; transform:translateX(-50%); width:9.5%; min-width:52px; max-width:104px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; pointer-events:auto; }
 .belt-item .grocery{ width:100%; height:auto; aspect-ratio:1/1; }
 .belt-item .bi-pill{ position:absolute; top:-10%; left:50%; transform:translateX(-50%); font-size: clamp(11px, 1.35vw, 16px); padding:2px 10px; }
 .belt-item.missed{ opacity:.45; }
@@ -1393,6 +1393,10 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
         if (beatNoteEl){
           var bt = bi < COUNT_IN ? '준비!' : '박자에 맞춰 띡!';
           if (beatNoteEl.textContent !== bt) beatNoteEl.textContent = bt;
+        }
+        if (bi === COUNT_IN && state.screen === 'play' && !scan.hinted){
+          scan.hinted = true;
+          setSpeech('벨트 위 물건이 스캔 칸에 오면 띡!', '');
         }
       }
     if (now >= scan.finishAt){ finishScan(); return; }
