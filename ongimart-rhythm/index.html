@@ -1778,6 +1778,15 @@ body.record .rec-watermark{ display:block; }
   };
   window.__om.unphoto = function(){
     window.__om.hold = false;
+    return window.__om.thaw();
+  };
+  window.__om.freeze = function(){
+    // debug: hold the current frame + audio clock for a screenshot
+    try { if (document.getAnimations) document.getAnimations().forEach(function(a){ try { a.pause(); } catch(_2){} }); } catch(_){}
+    try { if (AC && AC.state === 'running' && AC.suspend) AC.suspend(); } catch(_){}
+    return songNow();
+  };
+  window.__om.thaw = function(){
     try { if (document.getAnimations) document.getAnimations().forEach(function(a){ try { a.play(); } catch(_2){} }); } catch(_){}
     try { if (AC && AC.state === 'suspended' && AC.resume) AC.resume().catch(function(){}); } catch(_){}
     return true;
