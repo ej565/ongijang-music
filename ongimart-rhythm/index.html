@@ -104,8 +104,8 @@ p{ margin:0; }
 .item-in{ width:100%; height:100%; position:relative; transform-origin:50% 100%; will-change:transform; }
 .item-in svg{ width:100%; height:100%; overflow:visible; }
 .item.missed .item-in{ filter: grayscale(.9) brightness(1.08); opacity:.55; transition: filter .18s, opacity .18s; }
-.item.taken{ transition: transform .3s cubic-bezier(.22,.9,.32,1.12), opacity .3s ease-in; }
-.item.taken .item-in{ transform: scale(.5) rotate(36deg) !important; transition: transform .3s ease-in; opacity:.2; }
+.item.taken{ transition: transform .32s cubic-bezier(.22,.9,.32,1.12); }
+.item.taken .item-in{ transform: scale(.55) rotate(30deg) !important; transition: transform .32s ease-in; opacity:.92; }
 .item.super{ z-index:7; }
 .item.super .item-in::before{ content:""; position:absolute; inset:-30%; border-radius:50%; z-index:-1;
   background: radial-gradient(circle, rgba(255,210,74,.95) 0%, rgba(255,210,74,.4) 46%, rgba(255,210,74,0) 70%);
@@ -156,7 +156,7 @@ p{ margin:0; }
   70%{ opacity:1; transform: translateY(-8px) scale(1); }
   100%{ opacity:0; transform: translateY(-26px) scale(.96); } }
 .combo-pop{ font-family:var(--font-display); font-weight:400; font-size: clamp(22px, 3.4vh, 34px); line-height:1.05;
-  color:#fff; letter-spacing:.01em;
+  color:#FFD24A; letter-spacing:.01em;
   text-shadow: -2.5px -2.5px 0 var(--ink), 2.5px -2.5px 0 var(--ink), -2.5px 2.5px 0 var(--ink), 2.5px 2.5px 0 var(--ink), 0 4px 0 var(--ink), 2.5px 4px 0 var(--ink), -2.5px 4px 0 var(--ink);
   opacity:0; transition: opacity .14s; }
 .combo-pop.show{ opacity:1; }
@@ -273,7 +273,7 @@ p{ margin:0; }
 
 /* ================= RESULT ================= */
 .result-screen{ position:absolute; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-  padding: clamp(10px, 2.2vh, 22px) 12px; background: rgba(245,241,231,.7); }
+  padding: clamp(10px, 2.2vh, 22px) 12px; background: rgba(245,241,231,.82); }
 .result-card{ position:relative; width:min(94vw, 610px); max-height:100%; background:var(--paper);
   border:4px solid var(--ink); border-radius:28px; box-shadow:0 9px 0 var(--ink);
   padding: clamp(12px, 2.4vh, 22px) clamp(12px, 2.4vw, 28px) clamp(12px, 2.2vh, 20px);
@@ -1179,8 +1179,9 @@ body.record .rec-watermark{ display:block; }
     laser.style.height = Math.max(18, beltCy - laserTop + beltH * 0.1).toFixed(1) + 'px';
     judgeAnchor.style.left = scanX.toFixed(1) + 'px';
     judgeAnchor.style.top = Math.min((laserTop + beltTop) / 2, beltTop - 32).toFixed(1) + 'px';
-    comboAnchor.style.left = scanX.toFixed(1) + 'px';
-    comboAnchor.style.top = (laserTop - 30).toFixed(1) + 'px';
+    var comboDx = Math.max(74, Math.min(W * 0.1, 130));
+    comboAnchor.style.left = (scanX - comboDx).toFixed(1) + 'px';
+    comboAnchor.style.top = (laserTop - 6).toFixed(1) + 'px';
     burstAnchor.style.left = scanX.toFixed(1) + 'px';
     burstAnchor.style.top = beltCy.toFixed(1) + 'px';
     bagCx = bagWrap.offsetLeft + bagWrap.offsetWidth / 2;
