@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F5F1E7">
-<title>온기 마트 리듬 알바 v5 — 캐논 · 음식 이름 음절 리듬 · 랜덤 | 온기장이 음악놀이 (@ongijang)</title>
-<meta name="description" content="파헬벨 캐논(Ckey)에 맞춰 배·딸기·바나나·파인애플·갈비·봉골레·코코넛·망고·오이의 음절 리듬을 눈금자와 함께 띡! 한 박·반 박·셋잇단·16분음표와 응용 혼합 리듬, 랜덤 플레이. 특수교육·유아 음악 수업용, 설치 없이 브라우저에서 바로 (@ongijang · 온기장이)">
-<meta property="og:title" content="온기 마트 리듬 알바 v5 — 캐논 · 음절 리듬 · 랜덤">
-<meta property="og:description" content="배, 딸기, 바나나, 파인애플, 갈비, 봉골레, 코코넛, 망고, 오이의 음절로 리듬을 정확히! 캐논 반주에 맞춰 띡! (@ongijang · 온기장이)">
+<title>온기 마트 리듬 알바 v6 — 풍성한 캐논 · 음표 접시 · 음절 리듬 | 온기장이 음악놀이 (@ongijang)</title>
+<meta name="description" content="파헬벨 캐논(Ckey)의 따뜻한 현악 합주에 맞춰 배·딸기·바나나·파인애플·갈비·봉골레·코코넛·망고·오이의 음절 리듬을 음표 접시와 눈금자로 직관적으로 보고 띡! 한 박·반 박·셋잇단·16분음표·점8분+16분, 응용·랜덤 플레이. 특수교육·유아 음악 수업용, 설치 없이 브라우저에서 바로 (@ongijang · 온기장이)">
+<meta property="og:title" content="온기 마트 리듬 알바 v6 — 풍성한 캐논 · 음표 접시 · 음절 리듬">
+<meta property="og:description" content="배, 딸기, 바나나, 파인애플, 갈비, 봉골레, 코코넛, 망고, 오이의 리듬을 음표 접시로 한눈에! 따뜻한 캐논 반주에 맞춰 띡! (@ongijang · 온기장이)">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='84' height='84' rx='20' fill='%23FFF1D6' stroke='%231E1B18' stroke-width='7'/%3E%3Cellipse cx='36' cy='42' rx='9' ry='11' fill='%23fff' stroke='%231E1B18' stroke-width='4'/%3E%3Cellipse cx='64' cy='42' rx='9' ry='11' fill='%23fff' stroke='%231E1B18' stroke-width='4'/%3E%3Ccircle cx='36' cy='44' r='4' fill='%231E1B18'/%3E%3Ccircle cx='64' cy='44' r='4' fill='%231E1B18'/%3E%3Cpath d='M32 64 Q50 82 68 64' fill='none' stroke='%231E1B18' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -504,6 +504,85 @@ body.record .rec-watermark{ display:block; }
   .breakdown.many .bd-ic{ width: 26px; height: 26px; }
   .breakdown.many .bd-pct{ width: clamp(42px, 4.8vw, 58px); font-size: clamp(15px, 1.9vw, 22px); }
 }
+
+/* ================= v6: rhythm plate / 2-row chips / stage clear layout ================= */
+.chips-wrap{ display:flex; flex-direction:column; align-items:center; gap: clamp(5px, .8vh, 7px); max-width:min(96vw, 1060px); }
+.chip-row{ display:flex; align-items:center; justify-content:center; gap: clamp(5px, .65vw, 9px); flex-wrap:wrap; }
+.chip-row-label{ font-weight:900; font-size: clamp(11px, 1.05vw, 12.5px); color:var(--muted); letter-spacing:.02em; white-space:nowrap; margin-right:2px; }
+.chips-wrap .chip-pill{ height: clamp(32px, 4.4vh, 40px); padding: 0 clamp(9px, 1vw, 13px) 0 clamp(4px, .45vw, 6px); gap: 5px; border-width:2.5px; }
+.chips-wrap .chip-pill .cp-ic{ width: clamp(21px, 2.1vw, 26px); height: clamp(21px, 2.1vw, 26px); padding:2px; }
+.chips-wrap .chip-pill .cp-w{ font-size: clamp(13.5px, 1.25vw, 16.5px); }
+.chips-wrap .chip-pill .cp-c{ font-size: clamp(10px, .95vw, 12px); }
+
+/* ---- big intuitive sliced rhythm plate (음표 접시) ---- */
+.plate-wrap{ position:absolute; left:50%; top: clamp(130px, 18.5vh, 152px); transform:translateX(-50%); z-index:5;
+  display:flex; flex-direction:column; align-items:center; gap: clamp(5px, .8vh, 8px); pointer-events:none;
+  transition: opacity .2s ease; }
+.plate-wrap.dim{ opacity:.32; }
+.stage.on-title .plate-wrap{ display:none; }
+.plate-box{ position:relative; width: clamp(160px, 14.6vw, 190px); aspect-ratio:1/1; }
+.plate-box.pop{ animation: platePop .36s cubic-bezier(.2,1.5,.4,1); }
+@keyframes platePop{ 0%{ transform:scale(.86); } 55%{ transform:scale(1.05); } 100%{ transform:scale(1); } }
+.plate-disc{ width:100%; height:100%; }
+.plate-disc svg{ width:100%; height:100%; overflow:visible; display:block; }
+.plate-disc .pl-slice{ transition: transform .11s ease; transform-box: view-box; transform-origin: 100px 100px; }
+.plate-disc .pl-slice.on{ transform: scale(1.045); }
+.plate-disc .pl-slice-path{ transition: fill .08s ease; }
+.plate-disc .pl-slice.on .pl-slice-path{ fill: var(--hot, #FFD24A); filter: drop-shadow(0 0 5px rgba(255,205,60,.95)); }
+.plate-disc .pl-slice text{ font-family:var(--font-display); font-weight:400; fill:#1E1B18; text-anchor:middle; dominant-baseline:central;
+  paint-order:stroke fill; stroke:#FFFCF3; stroke-width:4px; stroke-linejoin:round; pointer-events:none; }
+.plate-disc .pl-hand{ pointer-events:none; }
+.plate-item{ position:absolute; right: calc(-1 * clamp(50px, 5vw, 66px)); top:50%; transform:translateY(-50%);
+  width: clamp(50px, 5vw, 66px); aspect-ratio:1/1; border-radius:50%; background:#FFFCF3;
+  border:3.5px solid var(--ink); box-shadow:0 4px 0 rgba(30,27,24,.85); display:flex; align-items:center; justify-content:center; padding:5px; }
+.plate-item svg{ width:100%; height:100%; overflow:visible; }
+.plate-item.pop{ animation: plateItemPop .32s cubic-bezier(.2,1.5,.4,1); }
+@keyframes plateItemPop{ 0%{ transform:translateY(-50%) scale(.7); } 60%{ transform:translateY(-50%) scale(1.1); } 100%{ transform:translateY(-50%) scale(1); } }
+.plate-next{ position:absolute; right: calc(100% + clamp(10px, 1.2vw, 18px)); top:50%; transform:translateY(-50%);
+  display:inline-flex; align-items:center; gap:5px; padding: 4px 13px 5px 8px; border-radius:999px;
+  background:#FFFCF3; border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink);
+  font-family:var(--font-display); font-weight:400; font-size: clamp(13px, 1.25vw, 16px); line-height:1.15;
+  color:var(--ink); white-space:nowrap; }
+.plate-next .pn-k{ display:inline-flex; align-items:center; height:1.55em; padding:0 8px; border-radius:999px;
+  background:var(--acc); color:#FFF9EB; border:1.5px solid var(--ink); font-size:.78em; letter-spacing:.01em;
+  text-shadow: 0 1px 0 rgba(30,27,24,.55); }
+.plate-next b{ font-weight:400; }
+
+/* ---- desktop: keep count-in and stage banner clear of plate/cashier ---- */
+@media (min-width: 641px){
+  .countin{ left: calc(50% - clamp(150px, 17vw, 230px)); top: 32%; }
+  .countin-num{ width: clamp(80px, 13vh, 112px); height: clamp(80px, 13vh, 112px); font-size: clamp(46px, 8.2vh, 70px); }
+  .stage-banner{ left: clamp(10px, 1.4vw, 18px); top: clamp(88px, 12.4vh, 104px); transform: translateY(-6px); }
+  .stage-banner.show{ transform: translateY(0); }
+}
+
+/* ---- mobile: plate scaled neatly, item sticker at corner, preview pill under plate ---- */
+@media (max-width: 640px){
+  .chips-wrap{ gap:5px; max-width:96vw; }
+  .chip-row{ gap:4px; max-width:96vw; }
+  .chip-row-label{ display:block; width:100%; text-align:center; font-size:10px; margin-right:0; line-height:1.1; }
+  .chips-wrap .chip-pill{ height:34px; padding:0 8px 0 4px; gap:4px; border-width:2px; }
+  .chips-wrap .chip-pill .cp-ic{ width:20px; height:20px; padding:1.5px; border-width:1.5px; }
+  .chips-wrap .chip-pill .cp-w{ font-size:13px; }
+  .chips-wrap .chip-pill .cp-c{ font-size:9.5px; }
+  .plate-wrap{ top: clamp(152px, 19.5vh, 166px); gap:5px; }
+  .plate-box{ width: clamp(120px, 33.5vw, 136px); }
+  .plate-item{ right:-12px; top:auto; bottom:-6px; transform:none; width:44px; height:44px; border-width:3px; padding:4px; box-shadow:0 3px 0 rgba(30,27,24,.85); }
+  .plate-item.pop{ animation: plateItemPopM .32s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes plateItemPopM{ 0%{ transform:scale(.7); } 60%{ transform:scale(1.1); } 100%{ transform:scale(1); } }
+  .plate-next{ position:static; transform:none; padding:3px 10px 4px 6px; font-size: clamp(11.5px, 3.2vw, 13px); box-shadow:0 2px 0 var(--ink); }
+  .stage-banner{ top: clamp(112px, 13.8vh, 120px); font-size: clamp(13px, 3.6vw, 15px); padding:4px 14px 5px; }
+  .countin{ top: 42%; }
+  .countin-num{ width:86px; height:86px; font-size:52px; border-width:4px; box-shadow:0 5px 0 var(--ink), inset 0 -8px 0 rgba(30,27,24,.13); }
+  .countin-label{ margin-top:6px; font-size:13px; padding:2px 11px; }
+}
+@media (max-width: 640px) and (max-height: 730px){
+  .plate-wrap{ top: 140px; }
+  .plate-box{ width: 108px; }
+  .plate-next{ font-size:10.5px; padding:2px 8px 3px 5px; }
+  .countin{ top: 40%; }
+  .countin-num{ width:72px; height:72px; font-size:44px; }
+}
 </style>
 </head>
 <body>
@@ -518,6 +597,14 @@ body.record .rec-watermark{ display:block; }
       <span class="rb-title" id="rhyTitle">4beat · 한 박 — 배</span>
       <span class="rb-cue" id="rhyCue">배</span>
     </span>
+  </div>
+
+  <div class="plate-wrap" id="plateWrap" aria-hidden="true">
+    <div class="plate-box" id="plateBox">
+      <div class="plate-disc" id="plateDisc"></div>
+      <div class="plate-item" id="plateItem"></div>
+    </div>
+    <div class="plate-next" id="plateNext" hidden></div>
   </div>
 
   <div class="char cust" id="custWrap" data-mood="idle" aria-hidden="true"></div>
@@ -583,17 +670,22 @@ body.record .rec-watermark{ display:block; }
         <button class="mode-pill" type="button" data-mode="random" aria-pressed="false" style="--ic:#D946A8"><span class="mp-ic" data-icon="shuffle"></span><span class="mp-name">랜덤 플레이</span><span class="mp-sub">9가지 뒤섞기</span></button>
       </div>
       <p class="mode-hint" id="modeHint"></p>
-      <div class="chips-row" id="chipRow" role="group" aria-label="한 가지 리듬만 연습">
-        <span class="chips-label">하나씩 연습</span>
-        <button class="chip-pill" type="button" data-single="0" aria-pressed="false" style="--ic:#F25F5C"><span class="cp-ic" data-icon="4beat"></span><span class="cp-w">배</span><span class="cp-c">4beat</span></button>
-        <button class="chip-pill" type="button" data-single="1" aria-pressed="false" style="--ic:#FF8A3D"><span class="cp-ic" data-icon="8beat"></span><span class="cp-w">딸기</span><span class="cp-c">8beat</span></button>
-        <button class="chip-pill" type="button" data-single="2" aria-pressed="false" style="--ic:#D4900A"><span class="cp-ic" data-icon="Triplet"></span><span class="cp-w">바나나</span><span class="cp-c">Triplet</span></button>
-        <button class="chip-pill" type="button" data-single="3" aria-pressed="false" style="--ic:#2FA85A"><span class="cp-ic" data-icon="16beat"></span><span class="cp-w">파인애플</span><span class="cp-c">16beat</span></button>
-        <button class="chip-pill" type="button" data-single="4" aria-pressed="false" style="--ic:#0FA3A3"><span class="cp-ic" data-icon="E_ALT"></span><span class="cp-w">갈비</span><span class="cp-c">8beat</span></button>
-        <button class="chip-pill" type="button" data-single="5" aria-pressed="false" style="--ic:#2E8FE8"><span class="cp-ic" data-icon="E16"></span><span class="cp-w">봉골레</span><span class="cp-c">E16</span></button>
-        <button class="chip-pill" type="button" data-single="6" aria-pressed="false" style="--ic:#8B5CF6"><span class="cp-ic" data-icon="E16R"></span><span class="cp-w">코코넛</span><span class="cp-c">E16R</span></button>
-        <button class="chip-pill" type="button" data-single="7" aria-pressed="false" style="--ic:#D946A8"><span class="cp-ic" data-icon="DOT"></span><span class="cp-w">망고</span><span class="cp-c">DOT</span></button>
-        <button class="chip-pill" type="button" data-single="8" aria-pressed="false" style="--ic:#4C6EF5"><span class="cp-ic" data-icon="RDOT"></span><span class="cp-w">오이</span><span class="cp-c">RDOT</span></button>
+      <div class="chips-wrap" id="chipRow" role="group" aria-label="한 가지 리듬만 연습">
+        <div class="chip-row" aria-label="과일 4개">
+          <span class="chip-row-label">과일 4개</span>
+          <button class="chip-pill" type="button" data-single="0" aria-pressed="false" style="--ic:#F25F5C"><span class="cp-ic" data-icon="4beat"></span><span class="cp-w">배</span><span class="cp-c">4beat</span></button>
+          <button class="chip-pill" type="button" data-single="1" aria-pressed="false" style="--ic:#FF8A3D"><span class="cp-ic" data-icon="8beat"></span><span class="cp-w">딸기</span><span class="cp-c">8beat</span></button>
+          <button class="chip-pill" type="button" data-single="2" aria-pressed="false" style="--ic:#D4900A"><span class="cp-ic" data-icon="Triplet"></span><span class="cp-w">바나나</span><span class="cp-c">Triplet</span></button>
+          <button class="chip-pill" type="button" data-single="3" aria-pressed="false" style="--ic:#2FA85A"><span class="cp-ic" data-icon="16beat"></span><span class="cp-w">파인애플</span><span class="cp-c">16beat</span></button>
+        </div>
+        <div class="chip-row" aria-label="마트 특선 5개">
+          <span class="chip-row-label">마트 특선 5개</span>
+          <button class="chip-pill" type="button" data-single="5" aria-pressed="false" style="--ic:#2E8FE8"><span class="cp-ic" data-icon="E16"></span><span class="cp-w">봉골레</span><span class="cp-c">E16</span></button>
+          <button class="chip-pill" type="button" data-single="6" aria-pressed="false" style="--ic:#8B5CF6"><span class="cp-ic" data-icon="E16R"></span><span class="cp-w">코코넛</span><span class="cp-c">E16R</span></button>
+          <button class="chip-pill" type="button" data-single="4" aria-pressed="false" style="--ic:#0FA3A3"><span class="cp-ic" data-icon="DOT"></span><span class="cp-w">갈비</span><span class="cp-c">DOT</span></button>
+          <button class="chip-pill" type="button" data-single="7" aria-pressed="false" style="--ic:#D946A8"><span class="cp-ic" data-icon="DOT"></span><span class="cp-w">망고</span><span class="cp-c">DOT</span></button>
+          <button class="chip-pill" type="button" data-single="8" aria-pressed="false" style="--ic:#4C6EF5"><span class="cp-ic" data-icon="RDOT"></span><span class="cp-w">오이</span><span class="cp-c">RDOT</span></button>
+        </div>
       </div>
       <div class="speed-row" id="speedRow" role="group" aria-label="빠르기">
         <button class="speed-pill" type="button" data-bpm="76" aria-pressed="false">쉬움 76</button>
@@ -657,13 +749,15 @@ body.record .rec-watermark{ display:block; }
      diagnostics (tests read window.__om)
      ========================================================= */
   window.__om = {
-    version: '5.0.0', errors: [], ready: false,
+    version: '6.0.0', errors: [], ready: false,
     state: 'title', phase: 'idle', score: 0, combo: 0, maxCombo: 0, bpm: 92, mode: 'basic', single: null, progress: 0,
     counts: { perfect: 0, good: 0, miss: 0 }, grade: null, lastJudge: null, lastTap: null,
     record: false, soundOn: true, audio: 'none', songTime: 0, nextHitIn: null, chart: [], hold: false,
     stages: [], breakdown: [], currentRhythm: null, currentWord: null, rulerSub: 0, rulerBeat: 0,
     rulerCell: 0, rulerSyll: null, chartBars: 0, chartBeats: 0, seed: null, canonLog: [], lastChord: null,
-    canon: ['C', 'G', 'Am', 'Em', 'F', 'C', 'F', 'G'], rhythms: []
+    canon: ['C', 'G', 'Am', 'Em', 'F', 'C', 'F', 'G'], rhythms: [],
+    plate: null, voiceCounts: { cello: 0, pad: 0, piano: 0, theme: 0, softPulse: 0, hit: 0, miss: 0, stage: 0, fanfare: 0, pluck: 0, bell: 0, tick: 0, woodblock: 0 },
+    audioParams: null, reverb: null
   };
   function logError(msg){
     try { if (window.__om.errors.length < 8 && window.__om.errors.indexOf(String(msg)) < 0) window.__om.errors.push(String(msg)); } catch(_){}
@@ -684,23 +778,23 @@ body.record .rec-watermark{ display:block; }
   var COUNT_BEATS = 4;
   var OUTRO_BEATS = 8;                        // 2 bars celebration
   var STEPS_PER_BEAT = 12;                    // LCM(1,2,3,4) grid: 4/8/triplet/16 + dotted all land on it
-  var SETTINGS_KEY = 'ongimart-rhythm-v5';
+  var SETTINGS_KEY = 'ongimart-rhythm-v6';
 
   // steps = onset positions inside one beat, in 1/12-beat units
   var RHYTHMS = [
-    { key: '4beat',  code: '4beat',     kor: '한 박',    desc: '한 박 (4분음표)',        word: '배',      syll: ['배'],              steps: [0],          icon: 'quarter',   size: 1.00, color: '#F25F5C', basket: 'red',    item: 'pear' },
-    { key: '8beat',  code: '8beat',     kor: '반 박',    desc: '반 박 (8분음표)',        word: '딸기',    syll: ['딸', '기'],        steps: [0, 6],       icon: 'eighth',    size: 0.86, color: '#FF8A3D', basket: 'blue',   item: 'strawberry' },
-    { key: 'Triplet',code: 'Triplet',   kor: '셋잇단',   desc: '셋잇단 (1박 3등분)',     word: '바나나',  syll: ['바', '나', '나'],  steps: [0, 4, 8],    icon: 'triplet',   size: 0.76, color: '#D4900A', basket: 'orange', item: 'banana' },
-    { key: '16beat', code: '16beat',    kor: '16분음표', desc: '16분음표 (1박 4등분)',   word: '파인애플', syll: ['파', '인', '애', '플'], steps: [0, 3, 6, 9], icon: 'sixteenth', size: 0.66, color: '#2FA85A', basket: 'green',  item: 'pineapple' },
-    { key: 'E_ALT',  code: '8beat 응용', kor: '반 박',   desc: '8beat 응용 변형 (반 박)', word: '갈비',   syll: ['갈', '비'],        steps: [0, 6],       icon: 'gen',       size: 0.84, color: '#0FA3A3', basket: 'red',    item: 'galbi' },
-    { key: 'E16',    code: 'E16',       kor: '반+2조각', desc: '8분 + 16분×2 (반+2조각)', word: '봉골레', syll: ['봉', '골', '레'],  steps: [0, 6, 9],    icon: 'gen',       size: 0.68, color: '#2E8FE8', basket: 'blue',   item: 'clam' },
-    { key: 'E16R',   code: 'E16R',      kor: '2조각+반', desc: '16분×2 + 8분 (2조각+반)', word: '코코넛', syll: ['코', '코', '넛'],  steps: [0, 3, 6],    icon: 'gen',       size: 0.68, color: '#8B5CF6', basket: 'orange', item: 'coconut' },
-    { key: 'DOT',    code: 'DOT',       kor: '긴+짧은',  desc: '점8분 + 16분 (긴+짧은)',  word: '망고',   syll: ['망', '고'],        steps: [0, 9],       icon: 'gen',       size: 0.70, color: '#D946A8', basket: 'green',  item: 'mango' },
-    { key: 'RDOT',   code: 'RDOT',      kor: '짧은+긴',  desc: '16분 + 점8분 (짧은+긴)',  word: '오이',   syll: ['오', '이'],        steps: [0, 3],       icon: 'gen',       size: 0.70, color: '#4C6EF5', basket: 'red',    item: 'cucumber' }
+    { key: '4beat',  code: '4beat',     kor: '한 박',    cut: '한 통',      desc: '한 박 (4분음표)',        word: '배',      syll: ['배'],              steps: [0],          icon: 'quarter',   size: 1.00, color: '#F25F5C', basket: 'red',    item: 'pear' },
+    { key: '8beat',  code: '8beat',     kor: '반 박',    cut: '2등분',      desc: '반 박 (8분음표)',        word: '딸기',    syll: ['딸', '기'],        steps: [0, 6],       icon: 'eighth',    size: 0.86, color: '#FF8A3D', basket: 'blue',   item: 'strawberry' },
+    { key: 'Triplet',code: 'Triplet',   kor: '셋잇단',   cut: '3등분',      desc: '셋잇단 (1박 3등분)',     word: '바나나',  syll: ['바', '나', '나'],  steps: [0, 4, 8],    icon: 'triplet',   size: 0.76, color: '#D4900A', basket: 'orange', item: 'banana' },
+    { key: '16beat', code: '16beat',    kor: '16분음표', cut: '4등분',      desc: '16분음표 (1박 4등분)',   word: '파인애플', syll: ['파', '인', '애', '플'], steps: [0, 3, 6, 9], icon: 'sixteenth', size: 0.66, color: '#2FA85A', basket: 'green',  item: 'pineapple' },
+    { key: 'DOT',    code: 'DOT',       kor: '긴+짧은 (점8분+16분)', shortKor: '긴+짧은', cut: '긴+짧은', desc: '점8분 + 16분 (긴+짧은)', word: '갈비',   syll: ['갈', '비'],        steps: [0, 9],       icon: 'gen',       size: 0.76, color: '#0FA3A3', basket: 'red',    item: 'galbi' },
+    { key: 'E16',    code: 'E16',       kor: '반+2조각', cut: '반+2조각',   desc: '8분 + 16분×2 (반+2조각)', word: '봉골레', syll: ['봉', '골', '레'],  steps: [0, 6, 9],    icon: 'gen',       size: 0.68, color: '#2E8FE8', basket: 'blue',   item: 'clam' },
+    { key: 'E16R',   code: 'E16R',      kor: '2조각+반', cut: '2조각+반',   desc: '16분×2 + 8분 (2조각+반)', word: '코코넛', syll: ['코', '코', '넛'],  steps: [0, 3, 6],    icon: 'gen',       size: 0.68, color: '#8B5CF6', basket: 'orange', item: 'coconut' },
+    { key: 'DOT',    code: 'DOT',       kor: '긴+짧은 (점8분+16분)', shortKor: '긴+짧은', cut: '긴+짧은', desc: '점8분 + 16분 (긴+짧은)', word: '망고',   syll: ['망', '고'],        steps: [0, 9],       icon: 'gen',       size: 0.70, color: '#D946A8', basket: 'green',  item: 'mango' },
+    { key: 'RDOT',   code: 'RDOT',      kor: '짧은+긴',  cut: '짧은+긴',    desc: '16분 + 점8분 (짧은+긴)',  word: '오이',   syll: ['오', '이'],        steps: [0, 3],       icon: 'gen',       size: 0.70, color: '#4C6EF5', basket: 'red',    item: 'cucumber' }
   ];
   var STAGE1_PLAN = [[0, 4], [1, 4], [2, 4], [3, 4]];                    // 16 bars = 2 Canon loops
-  var STAGE2_PLAN = [[4, 4], [5, 3], [6, 3], [7, 3], [8, 3]];            // 16 bars = 2 Canon loops
-  var COURSE_PLAN = [[0, 2], [1, 2], [2, 2], [3, 2], [4, 4], [5, 3], [6, 3], [7, 3], [8, 3]]; // 24 bars = 3 Canon loops
+  var STAGE2_PLAN = [[5, 3], [6, 3], [4, 4], [7, 3], [8, 3]];            // 16 bars = 2 Canon loops (5 mart specials)
+  var COURSE_PLAN = [[0, 2], [1, 2], [2, 2], [3, 2], [5, 3], [6, 3], [4, 4], [7, 3], [8, 3]]; // 24 bars = 3 Canon loops
 
   function hex2rgb(h){ h = h.replace('#', ''); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
   function mixHex(a, b, t){
@@ -763,7 +857,7 @@ body.record .rec-watermark{ display:block; }
     __R.scCls = __minShare < 0.30 ? 's4' : (__minShare < 0.38 ? 's3' : '');
   }
   __om.rhythms = RHYTHMS.map(function(r){
-    return { key: r.key, code: r.code, kor: r.kor, word: r.word, syll: r.syll, steps: r.steps,
+    return { key: r.key, code: r.code, kor: r.kor, shortKor: r.shortKor || r.kor, cut: r.cut, desc: r.desc, word: r.word, syll: r.syll, steps: r.steps,
       onsets: r.steps.map(function(s){ return +(s / 12).toFixed(4); }), size: r.size, color: r.color, basket: r.basket, item: r.item };
   });
 
@@ -774,21 +868,20 @@ body.record .rec-watermark{ display:block; }
     C: '끝까지 해냈어요! 다음엔 더 잘돼요!'
   };
 
-  /* ---- Pachelbel's Canon in Ckey: C - G - Am - Em - F - C - F - G (8-bar loop, diatonic C major) ---- */
+  /* ---- Pachelbel's Canon in Ckey: C - G - Am - Em - F - C - F - G (8-bar loop, pure C major, zero sharps/flats) ---- */
   var CANON = [
-    { name: 'C',  root: 130.81, arp: [261.63, 329.63, 392.00, 523.25], pad: [261.63, 329.63, 392.00], mel: [659.25, 587.33] },  // E5 D5
-    { name: 'G',  root:  98.00, arp: [196.00, 246.94, 293.66, 392.00], pad: [246.94, 293.66, 392.00], mel: [523.25, 493.88] },  // C5 B4
-    { name: 'Am', root: 110.00, arp: [220.00, 261.63, 329.63, 440.00], pad: [220.00, 261.63, 329.63], mel: [440.00, 392.00] },  // A4 G4
-    { name: 'Em', root:  82.41, arp: [196.00, 246.94, 329.63, 392.00], pad: [196.00, 246.94, 329.63], mel: [440.00, 493.88] },  // A4 B4
-    { name: 'F',  root:  87.31, arp: [174.61, 220.00, 261.63, 349.23], pad: [174.61, 220.00, 261.63], mel: [523.25, 493.88] },  // C5 B4
-    { name: 'C',  root:  65.41, arp: [261.63, 329.63, 392.00, 523.25], pad: [261.63, 329.63, 392.00], mel: [440.00, 392.00] },  // A4 G4
-    { name: 'F',  root:  87.31, arp: [174.61, 220.00, 261.63, 349.23], pad: [174.61, 220.00, 261.63], mel: [349.23, 329.63] },  // F4 E4
-    { name: 'G',  root:  98.00, arp: [196.00, 246.94, 293.66, 392.00], pad: [196.00, 246.94, 293.66], mel: [349.23, 293.66] }   // F4 D4
+    { name: 'C',  root: 130.81, pad: [261.63, 329.63, 392.00, 523.25], pno: [261.63, 329.63, 392.00, 523.25], mel: [659.25, 587.33] },  // E5 D5
+    { name: 'G',  root:  98.00, pad: [246.94, 293.66, 392.00, 493.88], pno: [246.94, 293.66, 392.00, 493.88], mel: [523.25, 493.88] },  // C5 B4
+    { name: 'Am', root: 110.00, pad: [220.00, 329.63, 440.00, 523.25], pno: [261.63, 329.63, 440.00, 523.25], mel: [440.00, 392.00] },  // A4 G4
+    { name: 'Em', root:  82.41, pad: [246.94, 329.63, 392.00, 493.88], pno: [246.94, 329.63, 392.00, 493.88], mel: [440.00, 493.88] },  // A4 B4
+    { name: 'F',  root:  87.31, pad: [220.00, 261.63, 349.23, 440.00], pno: [261.63, 349.23, 440.00, 523.25], mel: [523.25, 493.88] },  // C5 B4
+    { name: 'C',  root:  65.41, pad: [261.63, 329.63, 392.00, 523.25], pno: [261.63, 329.63, 392.00, 523.25], mel: [440.00, 392.00] },  // A4 G4
+    { name: 'F',  root:  87.31, pad: [220.00, 261.63, 349.23, 440.00], pno: [261.63, 349.23, 440.00, 523.25], mel: [349.23, 329.63] },  // F4 E4
+    { name: 'G',  root:  98.00, pad: [246.94, 293.66, 392.00, 493.88], pno: [246.94, 293.66, 392.00, 493.88], mel: [349.23, 293.66] }   // F4 D4
   ];
-  var ARP_PATTERN = [0, 1, 2, 3, 2, 1, 2, 3];
-  var SCALE_HZ = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66, 1318.51, 1567.98, 1760.00];
+  var SCALE_HZ = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
   var CF_COLORS = ['#F25F5C', '#FFD24A', '#57D2A4', '#5BC8F5', '#A074E8', '#FF951C'];
-  var MON_COLOR = { pear: '#B6C83A', strawberry: '#FF4D5E', banana: '#FFD84A', pineapple: '#FFB020', galbi: '#C9502F', clam: '#FFB38A', coconut: '#A5673A', mango: '#FFB325', cucumber: '#57BE4F' };
+  var MON_COLOR = { pear: '#B6C83A', strawberry: '#FF4D5E', banana: '#FFD84A', pineapple: '#FFB020', galbi: '#B8502A', clam: '#FFB38A', coconut: '#A5673A', mango: '#FFB325', cucumber: '#57BE4F' };
 
   /* =========================================================
      original SVG groceries (bold ink outline, retro pals) - v5 mart items
@@ -831,16 +924,27 @@ body.record .rec-watermark{ display:block; }
       + '</g>'
       + '<ellipse cx="44" cy="66" rx="4.6" ry="8" transform="rotate(-20 44 66)" fill="#fff" opacity=".55"/>',
     galbi: ''
-      + '<ellipse cx="60" cy="112" rx="34" ry="5" fill="#1E1B18" opacity=".13"/>'
-      + '<path d="M68 78 L 98 48" fill="none" stroke="#1E1B18" stroke-width="25" stroke-linecap="round"/>'
-      + '<path d="M68 78 L 98 48" fill="none" stroke="#FFF4E0" stroke-width="14" stroke-linecap="round"/>'
-      + '<circle cx="98" cy="39" r="9" fill="#FFF4E0" ' + G + ' stroke-width="5"/>'
-      + '<circle cx="107" cy="48" r="9" fill="#FFF4E0" ' + G + ' stroke-width="5"/>'
-      + '<path d="M20 62 C 20 42 38 30 58 34 C 76 38 86 52 84 70 C 82 90 64 102 44 98 C 28 95 20 80 20 62 Z" fill="#C9502F" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M30 52 L 48 88 M 44 42 L 62 84 M 58 42 L 76 72" fill="none" stroke="#7E2D1C" stroke-width="5" stroke-linecap="round" opacity=".7"/>'
-      + '<path d="M34 64 C 44 58 54 64 60 72" fill="none" stroke="#FFD9C2" stroke-width="4" stroke-linecap="round" opacity=".8"/>'
-      + '<path d="M27 60 C 29 46 42 39 55 41" fill="none" stroke="#FFE9D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>'
-      + '<ellipse cx="36" cy="74" rx="4.4" ry="7.6" transform="rotate(-24 36 74)" fill="#fff" opacity=".38"/>',
+      + '<ellipse cx="60" cy="110" rx="36" ry="5.5" fill="#1E1B18" opacity=".13"/>'
+      + '<g transform="rotate(-6 60 62)">'
+      +   '<path d="M15 66 C 13 43 30 25 55 23 C 81 21 105 36 107 60 C 109 85 88 105 59 105 C 33 105 17 90 15 66 Z" fill="#B8502A" ' + G + ' stroke-width="5.5"/>'
+      +   '<path d="M22 67 C 21 48 36 33 57 31 C 80 29 98 42 100 62 C 101 83 84 98 59 98 C 38 98 23 86 22 67 Z" fill="#D06A34"/>'
+      +   '<g stroke="#5A2410" stroke-width="4.5" stroke-linecap="round" opacity=".55">'
+      +     '<path d="M38 46 L 62 98"/><path d="M58 42 L 82 92"/><path d="M80 46 L 97 78"/>'
+      +   '</g>'
+      +   '<g fill="#FFF6E3" ' + G + ' stroke-width="4.2">'
+      +     '<ellipse cx="43" cy="51" rx="10.5" ry="8.4" transform="rotate(-26 43 51)"/>'
+      +     '<ellipse cx="65" cy="45" rx="10.5" ry="8.4" transform="rotate(-8 65 45)"/>'
+      +     '<ellipse cx="87" cy="51" rx="9.5" ry="7.8" transform="rotate(18 87 51)"/>'
+      +   '</g>'
+      +   '<g fill="#D9A57A">'
+      +     '<ellipse cx="43" cy="51" rx="4.4" ry="3.4" transform="rotate(-26 43 51)"/>'
+      +     '<ellipse cx="65" cy="45" rx="4.4" ry="3.4" transform="rotate(-8 65 45)"/>'
+      +     '<ellipse cx="87" cy="51" rx="4" ry="3.1" transform="rotate(18 87 51)"/>'
+      +   '</g>'
+      +   '<path d="M25 61 C 28 46 39 36 54 34" fill="none" stroke="#FFE9D6" stroke-width="5" stroke-linecap="round" opacity=".85"/>'
+      +   '<path d="M29 82 C 42 94 64 97 82 89" fill="none" stroke="#7F3217" stroke-width="4" stroke-linecap="round" opacity=".55"/>'
+      +   '<g fill="#FFE9A8"><circle cx="34" cy="74" r="2"/><circle cx="51" cy="86" r="2"/><circle cx="72" cy="80" r="2"/><circle cx="89" cy="69" r="1.9"/><circle cx="57" cy="68" r="1.7"/></g>'
+      + '</g>',
     clam: ''
       + '<ellipse cx="60" cy="111" rx="30" ry="5" fill="#1E1B18" opacity=".13"/>'
       + '<path d="M46 96 L 60 108 L 74 96 L 74 88 L 46 88 Z" fill="#E2A57A" ' + G + ' stroke-width="4.5"/>'
@@ -918,7 +1022,8 @@ body.record .rec-watermark{ display:block; }
       btnHome, btnSound, btnRec, btnSoundTitle, btnStart, btnAgain, btnHome2, btnExitRec,
       judgeAnchor, comboAnchor, burstAnchor, gradeStamp, gradeLetter, stPerfect, stGood, stMiss, stCombo, stScore,
       resultMsg, resultCust, resultCashier, speedPills, modePills, chipPills, speedRow, modeRow, chipRow, modeHint, breakdownEl,
-      rhyBadge, rhyIcon, rhyTitle, rhyCue, ruler, rulerIn;
+      rhyBadge, rhyIcon, rhyTitle, rhyCue, ruler, rulerIn,
+      plateWrap, plateBox, plateDisc, plateItem, plateNext;
 
   var W = 0, H = 0, scanX = 0, nozzleX = 0, nozzleY = 0, beltTop = 0, beltH = 0, beltCy = 0, itemPx = 56, pxPerSec = 0,
       approach = 1.65, bagCx = 0, bagCy = 0;
@@ -938,6 +1043,7 @@ body.record .rec-watermark{ display:block; }
   var nextStep = 0, schedId = null;
   var lastCountIdx = -1, lastPhase = '', curStage = -1, curBadgeRi = -1;
   var rulerSteps = [], rulerSylls = [], rulerSizeCls = '', rulerCells = [], rulerSubEls = [], rulerKeyBeat = -1, rulerKeyTick = -1;
+  var plateSlices = [], plateActive = -1, plateHand = null, plateNextText = null;
   var moodTok = { cashier: 0, cust: 0 };
   var bannerTok = 0, cfTok = 0, superTok = 0, monTok = 0;
   var timers = [];
@@ -961,9 +1067,46 @@ body.record .rec-watermark{ display:block; }
   function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
 
   /* =========================================================
-     audio engine (Web Audio, lookahead scheduled) - Canon in Ckey
+     audio engine (Web Audio, lookahead scheduled) - v6 lush Canon in Ckey
      ========================================================= */
-  var AC = null, master = null, musicBus = null, sfxBus = null, noiseBuf = null;
+  var AC = null, master = null, musicBus = null, sfxBus = null, reverb = null, reverbWet = null;
+  var AUDIO_PARAMS = {
+    reverb: { irSeconds: 2.2, decay: 2.6, dampHz: 3200, wet: 0.21, predelayMs: 18 },
+    cello: { beats: [1, 3], lowpassHz: 520, att: 0.085 },
+    pad: { detuneCents: 5, lowpassHz: 1180, voicesPerNote: 2, panWidth: 0.34 },
+    piano: { lowpassHz: 2600, beats: [1, 2, 3, 4] },
+    theme: { harmonic2: 0.14, lowpassHz: 2400, vibratoCents: 4.5, vibratoHz: 5.1 },
+    softPulse: { beat: 1, gain: 0.05 },
+    sfx: { busGain: 0.62, hitVoices: 1, hitGainPerfect: 0.11, hitGainGood: 0.084, hitDurPerfect: 0.34, hitDurGood: 0.26, missGain: 0.028 }
+  };
+
+  function countVoice(n){
+    try {
+      if (!__om.voiceCounts) __om.voiceCounts = {};
+      __om.voiceCounts[n] = (__om.voiceCounts[n] || 0) + 1;
+    } catch(_){}
+  }
+
+  /* ---- algorithmic warm hall reverb impulse (stereo decaying noise, no external files) ---- */
+  function buildReverbIR(ac, dur, decayPower, dampHz, predelayMs){
+    var sr = ac.sampleRate, pre = Math.floor(sr * (predelayMs || 0) / 1000);
+    var body = Math.floor(sr * dur);
+    var buf = ac.createBuffer(2, body + pre, sr);
+    var a = 1 - Math.exp(-2 * Math.PI * dampHz / sr);
+    for (var ch = 0; ch < 2; ch++){
+      var d = buf.getChannelData(ch);
+      var lp = 0;
+      for (var i = 0; i < pre; i++) d[i] = 0;
+      for (var j = 0; j < body; j++){
+        var t = j / sr;
+        var env = Math.exp(-t * decayPower) * Math.pow(Math.max(0, 1 - t / dur), 1.35);
+        var x = (Math.random() * 2 - 1) * env;
+        lp += a * (x - lp);
+        d[pre + j] = lp;
+      }
+    }
+    return buf;
+  }
 
   function ensureAudio(){
     try {
@@ -972,24 +1115,32 @@ body.record .rec-watermark{ display:block; }
       if (!Ctor) return null;
       AC = new Ctor();
       master = AC.createGain();
-      master.gain.value = state.soundOn ? 0.9 : 0.0001;
+      master.gain.value = state.soundOn ? 0.88 : 0.0001;
       var comp = AC.createDynamicsCompressor();
-      comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.16;
+      comp.threshold.value = -16; comp.knee.value = 20; comp.ratio.value = 3.5; comp.attack.value = 0.006; comp.release.value = 0.22;
       master.connect(comp); comp.connect(AC.destination);
-      musicBus = AC.createGain(); musicBus.gain.value = 0.74; musicBus.connect(master);
-      sfxBus = AC.createGain(); sfxBus.gain.value = 0.95; sfxBus.connect(master);
-      noiseBuf = AC.createBuffer(1, Math.floor(AC.sampleRate * 1.3), AC.sampleRate);
-      var d = noiseBuf.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      musicBus = AC.createGain(); musicBus.gain.value = 0.82;
+      var dry = AC.createGain(); dry.gain.value = 1.0;
+      musicBus.connect(dry); dry.connect(master);
+      try {
+        reverb = AC.createConvolver();
+        reverb.normalize = true;
+        reverb.buffer = buildReverbIR(AC, AUDIO_PARAMS.reverb.irSeconds, AUDIO_PARAMS.reverb.decay, AUDIO_PARAMS.reverb.dampHz, AUDIO_PARAMS.reverb.predelayMs);
+        reverbWet = AC.createGain(); reverbWet.gain.value = AUDIO_PARAMS.reverb.wet;
+        musicBus.connect(reverb); reverb.connect(reverbWet); reverbWet.connect(master);
+      } catch(_){ reverb = null; reverbWet = null; }
+      sfxBus = AC.createGain(); sfxBus.gain.value = AUDIO_PARAMS.sfx.busGain; sfxBus.connect(master);
       if (AC.state === 'suspended' && AC.resume) AC.resume().catch(function(){});
       __om.audio = AC.state;
+      __om.audioParams = AUDIO_PARAMS;
+      __om.reverb = { active: !!reverb, irSeconds: AUDIO_PARAMS.reverb.irSeconds, wet: AUDIO_PARAMS.reverb.wet, dampHz: AUDIO_PARAMS.reverb.dampHz, decay: AUDIO_PARAMS.reverb.decay, predelayMs: AUDIO_PARAMS.reverb.predelayMs };
     } catch(_){ AC = null; }
     return AC;
   }
   function applyMute(){
     if (!master || !AC) return;
-    try { master.gain.setTargetAtTime(state.soundOn ? 0.9 : 0.0001, AC.currentTime, 0.012); }
-    catch(_){ try { master.gain.value = state.soundOn ? 0.9 : 0.0001; } catch(_2){} }
+    try { master.gain.setTargetAtTime(state.soundOn ? 0.88 : 0.0001, AC.currentTime, 0.015); }
+    catch(_){ try { master.gain.value = state.soundOn ? 0.88 : 0.0001; } catch(_2){} }
   }
   function withAudioReady(fn){
     var ac = ensureAudio();
@@ -999,185 +1150,175 @@ body.record .rec-watermark{ display:block; }
     try { ac.resume().then(go).catch(go); } catch(_){ go(); }
     setTimeout(go, 800);
   }
-  function noiseSrc(when, dur){
-    var src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-    src.start(when); src.stop(when + dur + 0.03); return src;
-  }
-  /* plucked bell / harpsichord-ish arpeggio voice: warm triangle + soft octave, no harsh square */
-  function pluck(when, freq, dur, gain){
+
+  /* ---- warm ensemble voices ---- */
+  function celloBass(when, freq, dur, gain){
     try {
-      var o1 = AC.createOscillator(); o1.type = 'triangle'; o1.frequency.value = freq;
-      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2.004;
-      var g2 = AC.createGain(); g2.gain.value = 0.24;
-      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
-      lp.frequency.setValueAtTime(Math.min(5200, Math.max(1400, freq * 5.5)), when);
-      lp.frequency.exponentialRampToValueAtTime(Math.max(500, freq * 1.6), when + Math.max(0.08, dur * 0.85));
-      var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when);
-      g.gain.linearRampToValueAtTime(gain || 0.06, when + 0.006);
-      g.gain.exponentialRampToValueAtTime((gain || 0.06) * 0.32, when + Math.min(0.085, dur * 0.5));
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-      o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
-      o1.start(when); o2.start(when); o1.stop(when + dur + 0.04); o2.stop(when + dur + 0.04);
-    } catch(_){}
-  }
-  /* warm bass root: triangle + sine through gentle lowpass */
-  function canonBass(when, freq, dur, gain){
-    try {
-      var o = AC.createOscillator(); o.type = 'triangle'; o.frequency.value = freq;
+      countVoice('cello');
+      var o1 = AC.createOscillator(); o1.type = 'triangle'; o1.frequency.value = freq; o1.detune.value = -3;
       var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq;
-      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.5;
-      lp.frequency.setValueAtTime(520, when); lp.frequency.exponentialRampToValueAtTime(240, when + Math.max(0.1, dur));
+      var o3 = AC.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 2;
+      var g3 = AC.createGain(); g3.gain.value = 0.07;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.55;
+      lp.frequency.setValueAtTime(AUDIO_PARAMS.cello.lowpassHz + 150, when);
+      lp.frequency.exponentialRampToValueAtTime(AUDIO_PARAMS.cello.lowpassHz, when + Math.max(0.18, dur));
       var g = AC.createGain();
-      var amp = gain || 0.24;
+      var amp = gain || 0.21;
+      var att = AUDIO_PARAMS.cello.att;
       g.gain.setValueAtTime(0.0001, when);
-      g.gain.linearRampToValueAtTime(amp, when + 0.022);
-      g.gain.setValueAtTime(amp, when + Math.max(0.04, dur * 0.55));
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.12);
-      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(musicBus);
-      o.start(when); o2.start(when); o.stop(when + dur + 0.16); o2.stop(when + dur + 0.16);
-    } catch(_){}
-  }
-  /* subtle sustained chord pad */
-  function padChord(when, notes, dur, gain){
-    try {
-      for (var i = 0; i < notes.length; i++){
-        var f = notes[i];
-        var o = AC.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
-        var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2.001;
-        var g2 = AC.createGain(); g2.gain.value = 0.16;
-        var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(1800, f * 4);
-        var g = AC.createGain();
-        var amp = gain || 0.028;
-        var att = Math.min(0.22, dur * 0.35);
-        g.gain.setValueAtTime(0.0001, when);
-        g.gain.linearRampToValueAtTime(amp, when + att);
-        g.gain.setValueAtTime(amp, when + dur * 0.72);
-        g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.18);
-        o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
-        o.start(when); o2.start(when); o.stop(when + dur + 0.22); o2.stop(when + dur + 0.22);
-      }
-    } catch(_){}
-  }
-  /* soft bell for the recognizable Canon melody */
-  function bell(when, freq, dur, gain){
-    try {
-      var o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq;
-      var o2 = AC.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2;
-      var g2 = AC.createGain(); g2.gain.value = 0.16;
-      var g = AC.createGain();
-      var amp = gain || 0.085;
-      g.gain.setValueAtTime(0.0001, when);
-      g.gain.linearRampToValueAtTime(amp, when + 0.02);
-      g.gain.exponentialRampToValueAtTime(amp * 0.55, when + dur * 0.55);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.12);
-      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(musicBus);
-      o.start(when); o2.start(when); o.stop(when + dur + 0.16); o2.stop(when + dur + 0.16);
-    } catch(_){}
-  }
-  function woodblock(when, high, gain){
-    try {
-      var f = high ? 1760 : 1318.5;
-      var o = AC.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, when);
-      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 1.5;
-      var g2 = AC.createGain(); g2.gain.value = 0.28;
-      var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.26, when + 0.002);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.11);
-      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(musicBus);
-      o.start(when); o2.start(when); o.stop(when + 0.13); o2.stop(when + 0.13);
-    } catch(_){}
-  }
-  function tick(when, gain, freq){
-    try {
-      var o = AC.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq || 1480, when);
-      var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.05, when + 0.002);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.042);
-      o.connect(g); g.connect(musicBus); o.start(when); o.stop(when + 0.06);
-      var src = noiseSrc(when, 0.02);
-      var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5200;
-      var g2 = AC.createGain();
-      g2.gain.setValueAtTime(0.0001, when); g2.gain.linearRampToValueAtTime((gain || 0.05) * 0.45, when + 0.001);
-      g2.gain.exponentialRampToValueAtTime(0.0001, when + 0.018);
-      src.connect(hp); hp.connect(g2); g2.connect(musicBus);
-    } catch(_){}
-  }
-  function crash(when, gain){
-    try {
-      var src = noiseSrc(when, 1.2);
-      var hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4600;
-      var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain || 0.15, when + 0.005);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + 1.05);
-      src.connect(hp); hp.connect(g); g.connect(musicBus);
-    } catch(_){}
-  }
-  function chime(when, freq, dur, gain, bus){
-    try {
-      var dest = bus || sfxBus;
-      var parts = [[1, 1.0, dur], [2, 0.16, dur * 0.5], [3, 0.04, dur * 0.35]];
-      for (var i = 0; i < parts.length; i++){
-        var p = parts[i];
-        var o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = freq * p[0];
-        var g = AC.createGain();
-        g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain * p[1], when + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.0001, when + p[2]);
-        o.connect(g); g.connect(dest); o.start(when); o.stop(when + p[2] + 0.05);
-      }
-      var o2 = AC.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq;
-      var g2 = AC.createGain();
-      g2.gain.setValueAtTime(0.0001, when); g2.gain.linearRampToValueAtTime(gain * 0.2, when + 0.012);
-      g2.gain.exponentialRampToValueAtTime(0.0001, when + dur * 0.45);
-      o2.connect(g2); g2.connect(dest); o2.start(when); o2.stop(when + dur * 0.45 + 0.05);
+      g.gain.linearRampToValueAtTime(amp, when + att);
+      g.gain.setValueAtTime(amp, when + Math.max(att + 0.03, dur * 0.68));
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.28);
+      o1.connect(lp); o2.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(g); g.connect(musicBus);
+      var end = when + dur + 0.32;
+      o1.start(when); o2.start(when); o3.start(when); o1.stop(end); o2.stop(end); o3.stop(end);
     } catch(_){}
   }
 
-  /* ---- SFX (clean, pitched, C major) ---- */
-  function bip(when, gain){
+  function padChord(when, notes, dur, gain){
     try {
-      var o = AC.createOscillator(); o.type = 'sine';
-      o.frequency.setValueAtTime(1350, when); o.frequency.exponentialRampToValueAtTime(2150, when + 0.035);
-      var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(gain, when + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.085);
-      o.connect(g); g.connect(sfxBus); o.start(when); o.stop(when + 0.1);
-      var o2 = AC.createOscillator(); o2.type = 'triangle';
-      o2.frequency.setValueAtTime(1350, when); o2.frequency.exponentialRampToValueAtTime(2150, when + 0.035);
-      var g2 = AC.createGain();
-      g2.gain.setValueAtTime(0.0001, when); g2.gain.linearRampToValueAtTime(gain * 0.32, when + 0.004);
-      g2.gain.exponentialRampToValueAtTime(0.0001, when + 0.06);
-      o2.connect(g2); g2.connect(sfxBus); o2.start(when); o2.stop(when + 0.08);
+      var mid = AUDIO_PARAMS.pad.lowpassHz;
+      for (var i = 0; i < notes.length; i++){
+        var f = notes[i];
+        var amp = (gain || 0.04) * (i === 0 ? 1.05 : 1);
+        for (var v = 0; v < AUDIO_PARAMS.pad.voicesPerNote; v++){
+          countVoice('pad');
+          var dir = v === 0 ? -1 : 1;
+          var oscA = AC.createOscillator(); oscA.type = 'triangle'; oscA.frequency.value = f; oscA.detune.value = dir * AUDIO_PARAMS.pad.detuneCents;
+          var oscB = AC.createOscillator(); oscB.type = 'sine'; oscB.frequency.value = f; oscB.detune.value = -dir * AUDIO_PARAMS.pad.detuneCents;
+          var gB = AC.createGain(); gB.gain.value = 0.45;
+          var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.4; lp.frequency.setValueAtTime(mid, when);
+          var g = AC.createGain();
+          var layerAmp = amp * 0.5;
+          var att = Math.min(0.34, dur * 0.28);
+          var susEnd = when + dur * 0.62;
+          var relEnd = when + dur + 0.42;
+          g.gain.setValueAtTime(0.0001, when);
+          g.gain.linearRampToValueAtTime(layerAmp * 0.82, when + att);
+          g.gain.linearRampToValueAtTime(layerAmp, when + dur * 0.46);
+          g.gain.setValueAtTime(layerAmp, susEnd);
+          g.gain.exponentialRampToValueAtTime(0.0001, relEnd);
+          var pan = null;
+          if (AC.createStereoPanner){
+            pan = AC.createStereoPanner();
+            pan.pan.value = dir * AUDIO_PARAMS.pad.panWidth * (i % 2 ? -1 : 1);
+          }
+          oscA.connect(lp); oscB.connect(gB); gB.connect(lp); lp.connect(g);
+          if (pan){ g.connect(pan); pan.connect(musicBus); } else { g.connect(musicBus); }
+          var end = relEnd + 0.06;
+          oscA.start(when); oscB.start(when); oscA.stop(end); oscB.stop(end);
+        }
+      }
     } catch(_){}
   }
+
+  function pianoNote(when, freq, dur, gain){
+    try {
+      countVoice('piano');
+      var o1 = AC.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+      var o2 = AC.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq; o2.detune.value = 2;
+      var g2 = AC.createGain(); g2.gain.value = 0.28;
+      var o3 = AC.createOscillator(); o3.type = 'sine'; o3.frequency.value = freq * 2;
+      var g3 = AC.createGain(); g3.gain.value = 0.08;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = AUDIO_PARAMS.piano.lowpassHz; lp.Q.value = 0.4;
+      var g = AC.createGain();
+      var amp = gain || 0.04;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(amp, when + 0.018);
+      g.gain.exponentialRampToValueAtTime(amp * 0.55, when + Math.min(0.35, dur * 0.5));
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(g); g.connect(musicBus);
+      var end = when + dur + 0.05;
+      o1.start(when); o2.start(when); o3.start(when); o1.stop(end); o2.stop(end); o3.stop(end);
+    } catch(_){}
+  }
+
+  function themeVoice(when, freq, dur, gain){
+    try {
+      countVoice('theme');
+      var o1 = AC.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = freq * 2;
+      var g2 = AC.createGain(); g2.gain.value = AUDIO_PARAMS.theme.harmonic2;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = AUDIO_PARAMS.theme.lowpassHz; lp.Q.value = 0.3;
+      var lfo = AC.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = AUDIO_PARAMS.theme.vibratoHz;
+      var lfoG = AC.createGain(); lfoG.gain.value = AUDIO_PARAMS.theme.vibratoCents;
+      lfo.connect(lfoG); lfoG.connect(o1.detune); lfoG.connect(o2.detune);
+      var g = AC.createGain();
+      var amp = gain || 0.072;
+      var att = 0.11;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(amp, when + att);
+      g.gain.setValueAtTime(amp, when + Math.max(att + 0.05, dur * 0.72));
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur + 0.32);
+      o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
+      var end = when + dur + 0.36;
+      o1.start(when); o2.start(when); lfo.start(when); o1.stop(end); o2.stop(end); lfo.stop(end);
+    } catch(_){}
+  }
+
+  function softPulse(when, gain){
+    try {
+      countVoice('softPulse');
+      var o = AC.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(246.94, when); o.frequency.exponentialRampToValueAtTime(196.00, when + 0.09);
+      var o2 = AC.createOscillator(); o2.type = 'triangle'; o2.frequency.setValueAtTime(392.00, when); o2.frequency.exponentialRampToValueAtTime(329.63, when + 0.07);
+      var g2 = AC.createGain(); g2.gain.value = 0.22;
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620; lp.Q.value = 0.5;
+      var g = AC.createGain();
+      var amp = gain || 0.05;
+      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(amp, when + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + 0.17);
+      o.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(g); g.connect(musicBus);
+      o.start(when); o2.start(when); o.stop(when + 0.2); o2.stop(when + 0.2);
+    } catch(_){}
+  }
+
+  /* ---- minimal clean SFX (music leads, one soft bell per tap) ---- */
   function sfxHit(grade, h){
     if (!state.soundOn) return; var ac = ensureAudio(); if (!ac) return;
     try {
       var t = AC.currentTime + 0.004;
-      bip(t, 0.13);
       var f = SCALE_HZ[h.noteIdx % SCALE_HZ.length];
-      chime(t + 0.012, f, grade === 'perfect' ? 0.3 : 0.22, grade === 'perfect' ? 0.16 : 0.11);
-      if (grade === 'perfect') chime(t + 0.06, f * 2, 0.24, 0.045);
+      countVoice('hit');
+      var gain = grade === 'perfect' ? AUDIO_PARAMS.sfx.hitGainPerfect : AUDIO_PARAMS.sfx.hitGainGood;
+      var dur = grade === 'perfect' ? AUDIO_PARAMS.sfx.hitDurPerfect : AUDIO_PARAMS.sfx.hitDurGood;
+      var o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2;
+      var g2 = AC.createGain(); g2.gain.value = 0.09;
+      var g = AC.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gain, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(sfxBus);
+      o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
     } catch(_){}
   }
   function sfxMiss(){
     if (!state.soundOn) return; var ac = ensureAudio(); if (!ac) return;
     try {
       var t = AC.currentTime + 0.004;
-      var o = AC.createOscillator(); o.type = 'triangle';
-      o.frequency.setValueAtTime(349.23, t); o.frequency.exponentialRampToValueAtTime(207.65, t + 0.17);
+      countVoice('miss');
+      var o = AC.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(196.00, t); o.frequency.exponentialRampToValueAtTime(174.61, t + 0.07);
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
       var g = AC.createGain();
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.10, t + 0.006);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
-      o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + 0.27);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(AUDIO_PARAMS.sfx.missGain, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(lp); lp.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + 0.16);
     } catch(_){}
   }
   function sfxStage(){
     if (!state.soundOn) return; var ac = ensureAudio(); if (!ac) return;
     try {
-      var t = AC.currentTime + 0.004;
-      chime(t, 783.99, 0.34, 0.13);
-      chime(t + 0.07, 1046.50, 0.44, 0.13);
+      var t = AC.currentTime + 0.006;
+      countVoice('stage');
+      var o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = 783.99;
+      var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = 783.99 * 2;
+      var g2 = AC.createGain(); g2.gain.value = 0.07;
+      var g = AC.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.07, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(sfxBus);
+      o.start(t); o2.start(t); o.stop(t + 0.5); o2.stop(t + 0.5);
     } catch(_){}
   }
   function sfxFanfare(){
@@ -1185,29 +1326,55 @@ body.record .rec-watermark{ display:block; }
     try {
       var t = AC.currentTime + 0.02;
       var run = [523.25, 659.25, 783.99, 1046.50];
-      for (var i = 0; i < run.length; i++) chime(t + i * 0.11, run[i], 0.95, 0.16);
+      for (var i = 0; i < run.length; i++){
+        countVoice('fanfare');
+        var when = t + i * 0.13;
+        var o = AC.createOscillator(); o.type = 'sine'; o.frequency.value = run[i];
+        var o2 = AC.createOscillator(); o2.type = 'sine'; o2.frequency.value = run[i] * 2;
+        var g2 = AC.createGain(); g2.gain.value = 0.08;
+        var g = AC.createGain();
+        g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(0.07, when + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + 0.8);
+        o.connect(g); o2.connect(g2); g2.connect(g); g.connect(sfxBus);
+        o.start(when); o2.start(when); o.stop(when + 0.85); o2.stop(when + 0.85);
+      }
     } catch(_){}
   }
 
-  /* ---- lookahead scheduler (12 steps per beat) ---- */
-  function guideFreq(orderIdx){
-    return 1480 + orderIdx * 150;
-  }
-  function scheduleIntro(beat, s12, when){
-    var R0 = RHYTHMS[stages[0].ri];
-    if (s12 === 0){
-      woodblock(when, beat !== 0, beat === 0 ? 0.34 : 0.18);
-      if (beat === 0){
-        padChord(when, [261.63, 329.63, 392.00], spb * 3.9, 0.024);
-        pluck(when, 261.63, spb * 0.9, 0.07);
-      } else if (beat === 1) pluck(when, 329.63, spb * 0.9, 0.07);
-      else if (beat === 2) pluck(when, 392.00, spb * 0.9, 0.07);
-      else pluck(when, 523.25, spb * 0.9, 0.075);
-    } else {
-      for (var q = 0; q < R0.steps.length; q++){
-        if (R0.steps[q] === s12){ tick(when, 0.05, guideFreq(q)); break; }
+  /* ---- Canon arrangement: voices per beat, no subdivision chatter ---- */
+  function scheduleCanonVoices(bar, beatInBar, when, withTheme, logIt){
+    var ch = CANON[bar % 8];
+    if (beatInBar === 0 || beatInBar === 2){
+      var bassFreq = beatInBar === 0 ? ch.root : ch.root * 1.5;
+      celloBass(when, bassFreq, spb * (beatInBar === 0 ? 1.78 : 1.68), beatInBar === 0 ? 0.215 : 0.172);
+    }
+    if (beatInBar === 0){
+      softPulse(when, AUDIO_PARAMS.softPulse.gain);
+      padChord(when, ch.pad, spb * 4.0, 0.042);
+      if (logIt){
+        __om.canonLog.push({ bar: bar, loopBar: bar % 8, chord: ch.name, bass: ch.root });
+        if (__om.canonLog.length > 96) __om.canonLog.shift();
+        __om.lastChord = ch.name;
       }
     }
+    var voicings = [
+      [ch.pno[0], ch.pno[2], ch.pno[3]],
+      [ch.pno[1], ch.pno[2]],
+      [ch.pno[0], ch.pno[1], ch.pno[2]],
+      [ch.pno[1], ch.pno[3]]
+    ];
+    var gains = [0.048, 0.032, 0.041, 0.030];
+    var v = voicings[beatInBar] || voicings[0];
+    var vdur = spb * ((beatInBar % 2 === 0) ? 1.9 : 1.1);
+    for (var i = 0; i < v.length; i++){
+      pianoNote(when, v[i], vdur, gains[beatInBar] * (i === 0 ? 1 : 0.82));
+    }
+    if (withTheme && (beatInBar === 0 || beatInBar === 2)){
+      themeVoice(when, ch.mel[beatInBar === 0 ? 0 : 1], spb * 1.82, 0.072);
+    }
+  }
+  function scheduleIntro(beat, when){
+    scheduleCanonVoices(0, beat, when, false, false);
   }
   function chartStageAt(cb){
     var si = 0;
@@ -1215,76 +1382,19 @@ body.record .rec-watermark{ display:block; }
     return si;
   }
   function scheduleChart(cb, s12, when){
+    if (s12 !== 0) return;
     var bar = Math.floor(cb / 4), beatInBar = cb % 4;
-    var ch = CANON[bar % 8];
-    var si = chartStageAt(cb);
-    var R = RHYTHMS[stages[si].ri];
-    if (s12 !== 0){
-      for (var q = 0; q < R.steps.length; q++){
-        if (R.steps[q] === s12){ tick(when, 0.048, guideFreq(q)); break; }
-      }
-    }
-    if (s12 === 0){
-      if (beatInBar === 0){
-        woodblock(when, false, 0.33);
-        canonBass(when, ch.root, spb * 1.7, 0.26);
-        padChord(when, ch.pad, spb * 3.9, 0.026);
-        bell(when, ch.mel[0], spb * 1.9, 0.085);
-        __om.canonLog.push({ bar: bar, loopBar: bar % 8, chord: ch.name, bass: ch.root });
-        if (__om.canonLog.length > 96) __om.canonLog.shift();
-        __om.lastChord = ch.name;
-      } else if (beatInBar === 2){
-        woodblock(when, true, 0.16);
-        canonBass(when, ch.root * 2, spb * 1.2, 0.17);
-        bell(when, ch.mel[1], spb * 1.9, 0.08);
-      } else {
-        woodblock(when, true, 0.15);
-      }
-    }
-    if (s12 === 0 || s12 === 6){
-      var e8 = beatInBar * 2 + (s12 === 6 ? 1 : 0);
-      pluck(when, ch.arp[ARP_PATTERN[e8]], spb * 0.46, 0.062);
-    }
+    scheduleCanonVoices(bar, beatInBar, when, true, beatInBar === 0);
   }
   function scheduleOutro(ob, s12, when){
-    var beatInBar = ob % 4;
-    if (s12 === 0){
-      if (beatInBar === 0){
-        woodblock(when, false, 0.30);
-        if (ob === 0){
-          crash(when, 0.13);
-          canonBass(when, 130.81, spb * 1.8, 0.26);
-          padChord(when, [261.63, 329.63, 392.00], spb * 3.8, 0.028);
-          var run = [523.25, 659.25, 783.99, 1046.50];
-          for (var i = 0; i < run.length; i++) chime(when + 0.04 + i * 0.09, run[i], 0.7, 0.12, musicBus);
-        } else if (ob === 4){
-          crash(when, 0.17);
-          canonBass(when, 65.41, spb * 3.0, 0.26);
-          padChord(when, [261.63, 329.63, 392.00, 523.25], spb * 3.4, 0.03);
-          var run2 = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
-          for (var j = 0; j < run2.length; j++) chime(when + 0.04 + j * 0.085, run2[j], 1.0, 0.13, musicBus);
-        } else {
-          pluck(when, 392.00, spb * 0.8, 0.06);
-        }
-      } else {
-        woodblock(when, true, 0.16);
-        if (ob === 1) canonBass(when, 196.00, spb * 1.4, 0.18);
-        if (ob === 2) canonBass(when, 261.63, spb * 1.2, 0.16);
-        if (ob === 3) canonBass(when, 196.00, spb * 1.2, 0.16);
-        if (ob === 5) canonBass(when, 130.81, spb * 1.6, 0.16);
-      }
-    }
-    if (ob < 4 && (s12 === 0 || s12 === 6)){
-      var e8 = beatInBar * 2 + (s12 === 6 ? 1 : 0);
-      var arp = (ob < 2) ? [196.00, 246.94, 293.66, 392.00, 293.66, 246.94, 293.66, 392.00]
-                         : [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 392.00, 523.25];
-      pluck(when, arp[e8], spb * 0.46, 0.058);
-    }
+    if (s12 !== 0) return;
+    var bar = Math.floor((chartBeats / 4) + Math.floor(ob / 4));
+    scheduleCanonVoices(bar, ob % 4, when, true, false);
   }
   function scheduleStep(step, when){
     var beat = Math.floor(step / STEPS_PER_BEAT);
     var s12 = step % STEPS_PER_BEAT;
-    if (beat < COUNT_BEATS){ scheduleIntro(beat, s12, when); return; }
+    if (beat < COUNT_BEATS){ if (s12 === 0) scheduleIntro(beat, when); return; }
     if (beat < COUNT_BEATS + chartBeats){ scheduleChart(beat - COUNT_BEATS, s12, when); return; }
     scheduleOutro(beat - COUNT_BEATS - chartBeats, s12, when);
   }
@@ -1537,6 +1647,137 @@ body.record .rec-watermark{ display:block; }
     __om.rulerStep12 = s12;
   }
 
+  /* =========================================================
+     v6 rhythm plate (음표 접시): exact onset slices + beat hand
+     ========================================================= */
+  var PLATE_COLORS = ['#FFE27A', '#FFB4C6', '#A8DFFF', '#D4C2FF', '#B5EAD7'];
+  var PLATE_HOT = ['#FFD24A', '#FF8FAE', '#6FC8FF', '#A98CFF', '#74D9B0'];
+  function polarPt(frac, r){
+    var a = (-90 + 360 * frac) * Math.PI / 180;
+    return [100 + r * Math.cos(a), 100 + r * Math.sin(a)];
+  }
+  function plateSliceD(a, b){
+    var r = 73;
+    if (a <= 0.0001 && b >= 0.9999) return 'M 100 27 A 73 73 0 1 1 99.999 27 Z';
+    var p1 = polarPt(a, r), p2 = polarPt(b, r);
+    var large = (b - a) > 0.5001 ? 1 : 0;
+    return 'M 100 100 L ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) + ' A 73 73 0 ' + large + ' 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) + ' Z';
+  }
+  function plateSVG(slices){
+    var n = slices.length, i, out = '';
+    out += '<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">';
+    out += '<ellipse cx="100" cy="188" rx="64" ry="6.5" fill="#1E1B18" opacity=".12"/>';
+    out += '<circle cx="100" cy="100" r="93" fill="#FFFCF3" stroke="#1E1B18" stroke-width="6.5"/>';
+    out += '<circle cx="100" cy="100" r="75.5" fill="#FFF7E8" stroke="#1E1B18" stroke-width="3.2"/>';
+    for (i = 0; i < n; i++){
+      var sl = slices[i], span = sl.b - sl.a, mid = (sl.a + sl.b) / 2;
+      var rr = span > 0.98 ? 44 : (span >= 0.5 ? 46 : 48);
+      var pt = polarPt(mid, rr);
+      var fs = span > 0.98 ? 46 : (span >= 0.49 ? 34 : (span >= 0.32 ? 30 : 26));
+      out += '<g class="pl-slice" data-i="' + i + '" data-a="' + sl.a.toFixed(4) + '" data-b="' + sl.b.toFixed(4) + '" style="--hot:' + PLATE_HOT[i % PLATE_HOT.length] + '">'
+        + '<path class="pl-slice-path" d="' + plateSliceD(sl.a, sl.b) + '" fill="' + PLATE_COLORS[i % PLATE_COLORS.length] + '" stroke="#1E1B18" stroke-width="3.4" stroke-linejoin="round"/>'
+        + '<text x="' + pt[0].toFixed(1) + '" y="' + pt[1].toFixed(1) + '" font-size="' + fs + '">' + sl.syll + '</text>'
+        + '</g>';
+    }
+    for (i = 0; i < n; i++){
+      var bfrac = slices[i].a;
+      if (bfrac <= 0.0001) continue;
+      var t1 = polarPt(bfrac, 78.5), t2 = polarPt(bfrac, 88.5);
+      out += '<line x1="' + t1[0].toFixed(1) + '" y1="' + t1[1].toFixed(1) + '" x2="' + t2[0].toFixed(1) + '" y2="' + t2[1].toFixed(1) + '" stroke="#1E1B18" stroke-width="3" stroke-linecap="round"/>';
+    }
+    out += '<circle cx="100" cy="100" r="12" fill="#FFFCF3" stroke="#1E1B18" stroke-width="3.5"/>';
+    out += '<g class="pl-hand" id="plateHand" transform="rotate(0 100 100)">'
+      + '<line x1="100" y1="100" x2="100" y2="19" stroke="#FFFCF3" stroke-width="7.5" stroke-linecap="round"/>'
+      + '<line x1="100" y1="100" x2="100" y2="19" stroke="#1E1B18" stroke-width="3.2" stroke-linecap="round"/>'
+      + '<path d="M100 9 L106.5 23 L93.5 23 Z" fill="#FF5A5F" stroke="#1E1B18" stroke-width="2.6" stroke-linejoin="round"/>'
+      + '<circle cx="100" cy="100" r="6.5" fill="#FFFCF3" stroke="#1E1B18" stroke-width="3"/>'
+      + '</g>';
+    out += '</svg>';
+    return out;
+  }
+  function setPlate(R, animate){
+    plateSlices = [];
+    var n = R.steps.length, i;
+    for (i = 0; i < n; i++){
+      var a = R.steps[i] / 12;
+      var b = (i + 1 < n ? R.steps[i + 1] : 12) / 12;
+      plateSlices.push({ a: a, b: b, syll: R.syll[i] || '' });
+    }
+    plateDisc.innerHTML = plateSVG(plateSlices);
+    plateHand = document.getElementById('plateHand');
+    if (plateHand) plateHand.setAttribute('transform', 'rotate(0 100 100)');
+    plateItem.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">' + GROCERY_SVG[R.item] + '</svg>';
+    plateActive = -1; plateNextText = null;
+    if (plateNext){ plateNext.hidden = true; plateNext.innerHTML = ''; }
+    if (animate){
+      retrigger(plateBox, 'pop');
+      retrigger(plateItem, 'pop');
+    }
+    __om.plate = {
+      word: R.word, code: R.code, cut: R.cut,
+      slices: plateSlices.map(function(s){ return [+s.a.toFixed(4), +s.b.toFixed(4), s.syll]; }),
+      ratios: plateSlices.map(function(s){ return +(s.b - s.a).toFixed(4); }),
+      activeSlice: -1, handDeg: 0, next: null, handEl: !!plateHand
+    };
+  }
+  function updatePlate(t){
+    if (!plateSlices.length || !plateHand) return;
+    var frac = 0;
+    if (t > 0){
+      var beatPos = t / spb;
+      frac = beatPos - Math.floor(beatPos);
+      if (frac < 0) frac = 0;
+      if (frac >= 1) frac = 0.9999;
+    }
+    var deg = frac * 360;
+    plateHand.setAttribute('transform', 'rotate(' + deg.toFixed(1) + ' 100 100)');
+    var idx = 0;
+    for (var i = 0; i < plateSlices.length; i++){ if (frac + 0.000001 >= plateSlices[i].a) idx = i; }
+    if (idx !== plateActive){
+      plateActive = idx;
+      var gs = plateDisc.querySelectorAll('.pl-slice');
+      for (var j = 0; j < gs.length; j++) toggleClass(gs[j], 'on', j === idx);
+      if (__om.plate) __om.plate.activeSlice = idx;
+    }
+    if (__om.plate){
+      __om.plate.handDeg = +deg.toFixed(1);
+      __om.plate.beatFrac = +frac.toFixed(4);
+    }
+  }
+  function updatePlateNext(cb, on){
+    if (!plateNext) return;
+    var text = null, label = null, cut = null;
+    if (on && cb >= 0 && stages.length){
+      var si = chartStageAt(cb);
+      var st = stages[si], nx = stages[si + 1];
+      if (nx){
+        var remain = (st.startBeat + st.beats) - cb;
+        if (remain <= 4 && remain > 0){
+          var NR = RHYTHMS[nx.ri];
+          label = NR.word; cut = NR.cut;
+          text = NR.word + ' (' + NR.cut + ')';
+        }
+      }
+    }
+    if (text === plateNextText){
+      if (__om.plate) __om.plate.next = text;
+      return;
+    }
+    plateNextText = text;
+    if (!text){
+      plateNext.hidden = true; plateNext.innerHTML = '';
+      if (__om.plate) __om.plate.next = null;
+      return;
+    }
+    plateNext.innerHTML = '<span class="pn-k">다음</span><b>' + label + '</b><span>(' + cut + ')</span>';
+    plateNext.hidden = false;
+    if (__om.plate){
+      __om.plate.next = text;
+      __om.plate.nextLabel = label;
+      __om.plate.nextCut = cut;
+    }
+  }
+
   function createItemEl(h){
     var el = document.createElement('div');
     el.className = 'item';
@@ -1669,6 +1910,7 @@ body.record .rec-watermark{ display:block; }
     curStage = si;
     setBadge(st.ri, animate);
     buildRuler(R, animate);
+    setPlate(R, animate);
     setBasket(R.basket);
     if (animate){
       showStageBanner(R.code + ' \u00B7 ' + R.kor + ' \u2014 ' + R.word);
@@ -1765,7 +2007,7 @@ body.record .rec-watermark{ display:block; }
       var R = RHYTHMS[stages[si].ri], st = stageStats[si];
       var total = st.total || 1;
       var acc = Math.round(100 * (st.perfect + st.good * 0.65) / total);
-      rows.push({ key: R.key, word: R.word, code: R.code, kor: R.kor, color: R.color, bars: stages[si].bars,
+      rows.push({ key: R.key, word: R.word, code: R.code, kor: R.kor, shortKor: R.shortKor || R.kor, color: R.color, bars: stages[si].bars,
                   total: st.total, perfect: st.perfect, good: st.good, miss: st.miss, acc: acc });
     }
     return rows;
@@ -1803,6 +2045,9 @@ body.record .rec-watermark{ display:block; }
     lastCountIdx = -1; lastStageReset(); lastPhase = '';
     rulerKeyBeat = -1; rulerKeyTick = -1;
     ruler.classList.remove('dim');
+    if (plateWrap) plateWrap.classList.remove('dim');
+    plateNextText = null;
+    if (plateNext){ plateNext.hidden = true; plateNext.innerHTML = ''; }
     scanHot = false;
     if (comboNum) comboNum.textContent = '0';
     if (scoreNum) scoreNum.textContent = '0';
@@ -1817,6 +2062,7 @@ body.record .rec-watermark{ display:block; }
     stage.classList.remove('on-title');
     buildChart();
     resetRunVisuals();
+    __om.voiceCounts = { cello: 0, pad: 0, piano: 0, theme: 0, softPulse: 0, hit: 0, miss: 0, stage: 0, fanfare: 0, pluck: 0, bell: 0, tick: 0, woodblock: 0 };
     setStage(0, false);
     state.screen = 'play'; state.phase = 'starting'; state.grade = null;
     screenTitle.hidden = true; screenResult.hidden = true;
@@ -1849,7 +2095,7 @@ body.record .rec-watermark{ display:block; }
       var r = rows[i];
       html += '<div class="bd-row" style="--c:' + r.color + '">'
         + '<span class="bd-ic">' + noteIcon(r.key) + '</span>'
-        + '<span class="bd-name"><b>' + r.word + '</b><span>' + r.code + ' ' + r.kor + '</span></span>'
+        + '<span class="bd-name"><b>' + r.word + '</b><span>' + r.code + ' ' + (r.shortKor || r.kor) + '</span></span>'
         + '<span class="bd-bar"><span class="bd-fill" data-w="' + r.acc + '"></span></span>'
         + '<span class="bd-pct">' + r.acc + '%</span></div>';
     }
@@ -1928,6 +2174,8 @@ body.record .rec-watermark{ display:block; }
 
   function enterOutro(){
     ruler.classList.add('dim');
+    if (plateWrap) plateWrap.classList.add('dim');
+    updatePlateNext(0, false);
     setMood('cashier', 'cheer'); setMood('cust', 'cheer');
     retrigger(superBanner, 'show');
     launchConfetti(64);
@@ -2004,6 +2252,9 @@ body.record .rec-watermark{ display:block; }
       if (phase === 'outro') enterOutro();
     }
     updateRuler(t);
+    updatePlate(t);
+    if (phase === 'chart') updatePlateNext((t - countEnd) / spb, true);
+    else updatePlateNext(0, false);
 
     // progress
     var prog = Math.max(0, Math.min(1, t / total));
@@ -2063,7 +2314,7 @@ body.record .rec-watermark{ display:block; }
     if (state.mode === 'basic'){
       text = '<b style="--hc:#F25F5C">배</b> \u2192 <b style="--hc:#FF8A3D">딸기</b> \u2192 <b style="--hc:#D4900A">바나나</b> \u2192 <b style="--hc:#2FA85A">파인애플</b> \u00B7 16마디 (캐논 2바퀴)';
     } else if (state.mode === 'applied'){
-      text = '<b style="--hc:#0FA3A3">갈비</b> \u2192 <b style="--hc:#2E8FE8">봉골레</b> \u2192 <b style="--hc:#8B5CF6">코코넛</b> \u2192 <b style="--hc:#D946A8">망고</b> \u2192 <b style="--hc:#4C6EF5">오이</b> \u00B7 16마디 (캐논 2바퀴)';
+      text = '<b style="--hc:#2E8FE8">봉골레</b> \u2192 <b style="--hc:#8B5CF6">코코넛</b> \u2192 <b style="--hc:#0FA3A3">갈비</b> \u2192 <b style="--hc:#D946A8">망고</b> \u2192 <b style="--hc:#4C6EF5">오이</b> \u00B7 16마디 (캐논 2바퀴)';
     } else if (state.mode === 'course'){
       text = '<b style="--hc:#8B5CF6">전체 코스</b> \u00B7 기본 8마디 + 응용 16마디 = 24마디 (캐논 3바퀴)';
     } else if (state.mode === 'random'){
@@ -2250,6 +2501,7 @@ body.record .rec-watermark{ display:block; }
     modeHint = $('modeHint'); breakdownEl = $('breakdown');
     rhyBadge = $('rhyBadge'); rhyIcon = $('rhyIcon'); rhyTitle = $('rhyTitle'); rhyCue = $('rhyCue');
     ruler = $('ruler'); rulerIn = $('rulerIn');
+    plateWrap = $('plateWrap'); plateBox = $('plateBox'); plateDisc = $('plateDisc'); plateItem = $('plateItem'); plateNext = $('plateNext');
 
     var cTpl = $('tpl-cashier');
     if (cTpl) cashierWrap.innerHTML = cTpl.innerHTML;
