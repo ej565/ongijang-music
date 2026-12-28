@@ -354,6 +354,9 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   .face-chip{ width:34px; height:34px; }
   .speech{ font-size:13px; padding:5px 10px; border-radius:13px; box-shadow:0 3px 0 var(--ink); }
   .scene{ flex:0 0 auto; height: clamp(232px, 36vh, 320px); min-height:232px; border-radius:18px; }
+  .rhythm-grid, .listen-grid{ justify-content:flex-start; }
+  .mini-slot{ margin-top:auto; }
+  .monitor{ display:none; }
   .mart-sign{ font-size:11px; padding:0 8px; left:8px; top:7px; }
   .cust{ width:30%; }
   .cashier{ width:34%; right:1%; }
@@ -1609,7 +1612,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     var msg;
     if (result.stars === result.total) msg = '모두 딱 맞췄어요! 최고예요!';
     else if (result.stars > 0) msg = result.stars + '개를 딱 맞췄어요! 잘했어요!';
-    else if (result.scanned > 0) msg = result.scanned + '개를 계산했어요. 박자를 다시 들어 봐요!';
+    else if (result.scanned > 0) msg = result.scanned + '개를 계산했어요! 다음엔 딱! 맞춰 봐요!';
     else msg = '천천히 다시 해 봐요!';
     receiptMsg.textContent = msg;
     setStars(result.stars);
