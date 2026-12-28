@@ -65,6 +65,7 @@ p{ margin:0; }
   font-size: clamp(13px, 1.3vw, 16px); line-height:1.35; color:var(--ink); background:var(--paper);
   padding:2px 12px; border-radius:10px; border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); white-space:nowrap; }
 .mart-sign .ms-dot{ width:8px; height:8px; border-radius:50%; background:var(--coral); border:1.5px solid var(--ink); }
+.stage.on-title .mart-sign{ display:none; }
 
 /* ---- characters (behind the belt) ---- */
 .char{ position:absolute; bottom: calc(var(--belt-b) + var(--belt-h) - 2%); z-index:3;
@@ -174,11 +175,11 @@ p{ margin:0; }
   animation-name: cfFall; animation-timing-function: cubic-bezier(.25,.55,.45,1); animation-fill-mode: forwards; }
 @keyframes cfFall{ 0%{ transform: translate3d(0,0,0) rotate(0deg); opacity:1; } 88%{ opacity:1; } 100%{ transform: translate3d(var(--dx,0px), 112vh, 0) rotate(var(--rot,540deg)); opacity:0; } }
 
-.countin{ position:absolute; left:50%; top:24%; transform:translate(-50%,-50%); z-index:25; pointer-events:none; text-align:center; }
-.countin-num{ display:flex; align-items:center; justify-content:center; width: clamp(94px, 16.5vh, 148px); height: clamp(94px, 16.5vh, 148px);
+.countin{ position:absolute; left:50%; top:25%; transform:translate(-50%,-50%); z-index:25; pointer-events:none; text-align:center; }
+.countin-num{ display:flex; align-items:center; justify-content:center; width: clamp(102px, 17.6vh, 158px); height: clamp(102px, 17.6vh, 158px);
   border-radius:50%; background:var(--butter); border:5px solid var(--ink);
   box-shadow: 0 7px 0 var(--ink), inset 0 -12px 0 rgba(30,27,24,.13);
-  font-family:var(--font-display); font-weight:400; font-size: clamp(56px, 10vh, 90px); line-height:1; color:var(--ink); }
+  font-family:var(--font-display); font-weight:400; font-size: clamp(60px, 10.6vh, 96px); line-height:1; color:var(--ink); }
 .countin-num.pop{ animation: countPop .4s cubic-bezier(.2,1.5,.4,1); }
 @keyframes countPop{ 0%{ transform: scale(.5); } 55%{ transform: scale(1.16); } 100%{ transform: scale(1); } }
 .countin-label{ display:inline-block; margin-top:10px; font-family:var(--font-display); font-weight:400;
@@ -214,11 +215,11 @@ p{ margin:0; }
 .brand{ gap:5px; font-size:12.5px; }
 
 .topbar{ position:absolute; left:0; right:0; top:0; z-index:40; display:grid;
-  grid-template-columns:auto 1fr auto; grid-template-areas:"home prog right"; align-items:center; gap:8px;
+  grid-template-columns:1fr auto 1fr; grid-template-areas:"home prog right"; align-items:center; gap:8px;
   padding: 10px clamp(8px, 1.2vw, 16px); pointer-events:none; }
 .topbar > *{ pointer-events:auto; }
 #btnHome{ grid-area:home; }
-.progress{ grid-area:prog; justify-self:center; width:min(40vw, 520px); height:14px; border:2.5px solid var(--ink);
+.progress{ grid-area:prog; justify-self:center; width:clamp(170px, 34vw, 520px); height:14px; border:2.5px solid var(--ink);
   border-radius:999px; background:var(--paper); box-shadow:0 2px 0 var(--ink); overflow:hidden; pointer-events:none; }
 .progress-fill{ height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0); border-radius:999px;
   background: linear-gradient(90deg,#FF5A5F 0%, #FFB13D 26%, #FFD24A 44%, #57D2A4 64%, #5BC8F5 82%, #A074E8 100%); }
@@ -272,7 +273,7 @@ p{ margin:0; }
 
 /* ================= RESULT ================= */
 .result-screen{ position:absolute; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-  padding: clamp(10px, 2.2vh, 22px) 12px; background: rgba(245,241,231,.6); }
+  padding: clamp(10px, 2.2vh, 22px) 12px; background: rgba(245,241,231,.7); }
 .result-card{ position:relative; width:min(94vw, 610px); max-height:100%; background:var(--paper);
   border:4px solid var(--ink); border-radius:28px; box-shadow:0 9px 0 var(--ink);
   padding: clamp(12px, 2.4vh, 22px) clamp(12px, 2.4vw, 28px) clamp(12px, 2.2vh, 20px);
@@ -330,6 +331,8 @@ body.record .rec-watermark{ display:block; }
 
 /* ================= SMALL SCREENS ================= */
 @media (max-width: 640px){
+  .title-lockup{ top: clamp(70px, 11.5vh, 96px); }
+  .game-title{ flex-direction:column; align-items:center; row-gap:0; font-size: clamp(48px, 13.4vw, 64px); }
   .topbar{ grid-template-columns:auto 1fr; grid-template-areas:"home right" "prog prog"; row-gap:6px; padding:8px 8px 0; }
   .progress{ width:100%; height:9px; }
   .pill{ height:30px; padding:0 9px; font-size:11.5px; gap:3px; }
@@ -462,7 +465,7 @@ body.record .rec-watermark{ display:block; }
     version: '3.0.0', errors: [], ready: false,
     state: 'title', phase: 'idle', score: 0, combo: 0, maxCombo: 0, bpm: 120, progress: 0,
     counts: { perfect: 0, good: 0, miss: 0 }, grade: null, lastJudge: null, lastTap: null,
-    record: false, soundOn: true, audio: 'none', songTime: 0, nextHitIn: null, chart: []
+    record: false, soundOn: true, audio: 'none', songTime: 0, nextHitIn: null, chart: [], hold: false
   };
   function logError(msg){
     try { if (window.__om.errors.length < 8 && window.__om.errors.indexOf(String(msg)) < 0) window.__om.errors.push(String(msg)); } catch(_){}
@@ -485,7 +488,7 @@ body.record .rec-watermark{ display:block; }
   var OUTRO_BEATS = 12;
   var TOTAL_BEATS = COUNT_BEATS + CHART_BARS * 4 + OUTRO_BEATS; // 80 beats -> 40.0s at 120 BPM
   var TOTAL_STEPS = TOTAL_BEATS * 2;                            // eighth-note grid
-  var APPROACH = 1.8;                                           // seconds an item rides the belt to the scanner
+  var APPROACH = 1.65;                                          // seconds an item rides the belt to the scanner
   var PERFECT_S = 0.14;
   var GOOD_S = 0.26;
   var SETTINGS_KEY = 'ongimart-rhythm-v3';
@@ -787,6 +790,7 @@ body.record .rec-watermark{ display:block; }
   function schedule(fn, ms){
     var id = setTimeout(function(){
       var k = timers.indexOf(id); if (k >= 0) timers.splice(k, 1);
+      if (window.__om && window.__om.hold) return;
       try { fn(); } catch(e){ logError('timer: ' + e); }
     }, ms);
     timers.push(id);
@@ -1098,7 +1102,7 @@ body.record .rec-watermark{ display:block; }
     else scheduleOutro(bar, inBar, when);
   }
   function scheduleTick(){
-    if (!AC || !audioMode) return;
+    if (!AC || !audioMode || AC.state !== 'running') return;
     try {
       var horizon = AC.currentTime + 0.16;
       while (nextStep < TOTAL_STEPS){
@@ -1132,7 +1136,7 @@ body.record .rec-watermark{ display:block; }
           var isEighth = (inBar % 2 === 1) || (i > 0 && arr[i - 1] === inBar - 1) || (i < arr.length - 1 && arr[i + 1] === inBar + 1);
           var size = 1;
           if (isSuper) size = 1.5;
-          else if (isEighth) size = 0.68;
+          else if (isEighth) size = 0.64;
           else if (st === 2) size = (i % 2 === 0) ? 1.12 : 0.86;
           else if (st === 3) size = (i % 2 === 0) ? 1.06 : 0.88;
           hits.push({
@@ -1168,7 +1172,7 @@ body.record .rec-watermark{ display:block; }
     scanner.style.top = scanTop.toFixed(1) + 'px';
     laserTop = scanTop + sh * (122 / 130);
     beltTop = belt.offsetTop; beltH = belt.offsetHeight; beltCy = beltTop + beltH * 0.52;
-    itemPx = Math.max(40, Math.min(W * 0.052, 62));
+    itemPx = Math.max(42, Math.min(W * 0.058, 72));
     pxPerSec = scanX / APPROACH;
     laser.style.left = scanX.toFixed(1) + 'px';
     laser.style.top = laserTop.toFixed(1) + 'px';
@@ -1470,6 +1474,8 @@ body.record .rec-watermark{ display:block; }
   function startGame(){
     if (state.screen === 'play') return;
     exitRecord();
+    window.__om.hold = false;
+    stage.classList.remove('on-title');
     resetRunVisuals();
     state.screen = 'play'; state.phase = 'starting'; state.grade = null;
     screenTitle.hidden = true; screenResult.hidden = true;
@@ -1514,6 +1520,7 @@ body.record .rec-watermark{ display:block; }
   function finishRun(){
     if (state.screen !== 'play') return;
     stopScheduler();
+    stage.classList.add('on-title');
     state.screen = 'result'; state.phase = 'done';
     topbar.hidden = true; tapBtn.hidden = true; tapLayer.hidden = true;
     countin.hidden = true;
@@ -1528,6 +1535,9 @@ body.record .rec-watermark{ display:block; }
   function goHome(){
     if (state.screen === 'title') return;
     exitRecord();
+    window.__om.hold = false;
+    if (AC && AC.state === 'suspended' && AC.resume) AC.resume().catch(function(){});
+    stage.classList.add('on-title');
     clearTimers(); stopScheduler();
     state.screen = 'title'; state.phase = 'idle'; state.grade = null;
     topbar.hidden = true; tapBtn.hidden = true; tapLayer.hidden = true;
@@ -1750,6 +1760,24 @@ body.record .rec-watermark{ display:block; }
     judgeHit(h, grade, dt);
     return { grade: grade, dt: offsetMs, idx: h.idx, type: h.type };
   };
+  window.__om.photo = function(offsetMs, atMs){
+    // debug/photo: judge the next hit and freeze mid-juice for a clean screenshot
+    if (state.screen !== 'play' || state.phase !== 'run') return null;
+    window.__om.hold = true;
+    var r = window.__om.simTap(offsetMs || 0);
+    if (!r){ window.__om.hold = false; return null; }
+    setTimeout(function(){
+      try { if (document.getAnimations) document.getAnimations().forEach(function(a){ try { a.pause(); } catch(_2){} }); } catch(_){}
+      try { if (AC && AC.state === 'running' && AC.suspend) AC.suspend(); } catch(_){}
+    }, atMs || 130);
+    return r;
+  };
+  window.__om.unphoto = function(){
+    window.__om.hold = false;
+    try { if (document.getAnimations) document.getAnimations().forEach(function(a){ try { a.play(); } catch(_2){} }); } catch(_){}
+    try { if (AC && AC.state === 'suspended' && AC.resume) AC.resume().catch(function(){}); } catch(_){}
+    return true;
+  };
   window.__om.skipTo = function(seconds){
     // debug: jump the run clock forward (visual test aid)
     if (state.screen !== 'play' || state.phase !== 'run') return false;
@@ -1795,6 +1823,7 @@ body.record .rec-watermark{ display:block; }
     state.screen = 'title'; state.phase = 'idle';
     topbar.hidden = true; tapBtn.hidden = true; tapLayer.hidden = true;
     screenTitle.hidden = false; screenResult.hidden = true;
+    stage.classList.add('on-title');
     setDecoVisible(true);
     layout();
     __om.state = 'title'; __om.bpm = state.bpm;
