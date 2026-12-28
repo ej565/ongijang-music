@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFF8EB">
-<title>온기 마트 리듬 알바 v8 — 듣고 따라치기 리듬 놀이 | 온기장이 음악놀이 (@ongijang)</title>
+<title>온기 마트 리듬 알바 v8.2 — 듣고 따라치기 리듬 놀이 | 온기장이 음악놀이 (@ongijang)</title>
 <style>
 :root{
   --ink:#1B1B1F; --ink2:#33323A; --muted:#8A7C70; --faint:#A99C8E;
@@ -68,6 +68,8 @@ body.rec #btnSound,body.rec #btnRec{opacity:0;pointer-events:none}
 .status{position:absolute;top:19px;left:50%;transform:translateX(-50%);z-index:35;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.01em;display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .status .sep{color:#C9B8A6}
 .status b{color:var(--ink);font-weight:900}
+.status .money b{color:var(--coral)}
+.status .best{color:#9A8D80;font-weight:800}
 body[data-screen="title"] .status,body[data-screen="result"] .status{opacity:0}
 @media (max-width:640px){
   .topbar{top:12px;left:12px;right:12px}
@@ -189,7 +191,10 @@ body.rec .watermark{display:block}
 .tTitle{margin:0;font-size:clamp(28px,2.85vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.06;color:var(--ink)}
 .tTitle em{font-style:normal;color:var(--coral)}
 .tSub{margin:3px 0 0;font-size:clamp(12px,1.15vw,13px);font-weight:700;color:var(--muted)}
-.stageRow{margin-top:clamp(8px,1.3vh,13px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.stageWrap{margin-top:clamp(8px,1.3vh,13px);display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.stageRow{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+.bestChip{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font:800 11.5px/1 inherit;color:var(--muted);background:#FFFDF6;border:1.5px solid #E3D3B9;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.bestChip b{color:var(--ink);font-weight:900}
 .modePill{border:2.5px solid var(--ink);background:#FFFDF6;color:var(--ink);font:800 clamp(12.5px,1.1vw,13.5px)/1 inherit;padding:7px 13px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:background .15s,color .15s,border-color .15s,transform .1s}
 .modePill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FFF8EB}
 .modePill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
@@ -217,7 +222,11 @@ body.rec .watermark{display:block}
   .titleInner{margin-top:56px;width:96vw}
   .tTitle{font-size:28px}
   .tSub{margin-top:4px;font-size:12px}
-  .stageRow{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:94vw}
+  .stageWrap{margin-top:10px;gap:5px}
+  .stageRow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:94vw}
+  .stageRowBottom{display:flex;justify-content:center;gap:5px;width:94vw}
+  .stageRowBottom .stagePill{flex:1 1 0;max-width:calc((94vw - 10px) / 3)}
+  .bestChip{font-size:11px;padding:4px 10px}
   .stagePill{flex-direction:column;gap:1px;padding:6px 4px;font-size:12px;justify-content:center}
   .stagePill .pillIco{width:40px;height:19px}
   .stagePill .pillSub{font-size:10.5px}
@@ -244,6 +253,16 @@ body.rec .watermark{display:block}
 .resStat span{font-size:12px;font-weight:700;color:var(--muted)}
 .resStat.perfect b{color:var(--coral)}
 .resStat.good b{color:var(--blue)}
+.resTitleRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.resRecord{display:inline-flex;align-items:center;font:900 14px/1 inherit;color:var(--ink);background:var(--mustard);border:2.5px solid var(--ink);border-radius:999px;padding:5px 11px;box-shadow:0 3px 0 var(--ink);transform:rotate(-3deg);animation:recordPop .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes recordPop{0%{transform:scale(.4) rotate(-14deg);opacity:0}60%{transform:scale(1.14) rotate(-2deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
+.resMoney{margin-top:16px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.resMoneyBox{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:138px;padding:9px 16px 10px;background:#FFFDF6;border:2.5px solid var(--ink);border-radius:16px;box-shadow:0 3px 0 var(--ink)}
+.resMoneyBox span{font-size:12px;font-weight:800;color:var(--muted)}
+.resMoneyBox b{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.05;color:var(--ink);letter-spacing:-.01em}
+.resMoneyBox.sales{background:#FFF1E6}
+.resMoneyBox.sales b{color:var(--coral)}
+.resMoneyBox.bestRec{background:#FFF6C9}
 .resBreak{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .resBreak span{font-size:12px;font-weight:800;color:var(--ink);background:#FFFDF6;border:2px solid var(--ink);border-radius:999px;padding:4px 10px}
 .resBreak span.low{color:var(--muted)}
@@ -252,7 +271,9 @@ body.rec .watermark{display:block}
 .btnGhost{border:2.5px solid var(--ink);background:#FFFDF6;color:var(--ink);font:800 15px/1 inherit;padding:13px 22px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
 @media (max-width:640px){
   .resHead{gap:12px}
-  .resStats{gap:16px 20px}
+  .resStats{gap:14px 18px}
+  .resMoney{gap:8px}
+  .resMoneyBox{min-width:118px;padding:8px 12px 9px}
 }
 </style>
 </head>
@@ -274,7 +295,7 @@ body.rec .watermark{display:block}
   </div>
 
   <div class="status" id="status" aria-live="off">
-    <span id="stStage">4분음표</span><span class="sep">·</span><span id="stCombo"><b>0</b> 콤보</span>
+    <span id="stStage">4분음표 1 / 4</span><span class="sep">·</span><span class="money" id="stMoney"><b>0원</b></span><span class="sep">·</span><span class="best" id="stBest">최고 0원</span><span class="sep">·</span><span id="stCombo"><b>0</b> 콤보</span>
   </div>
 
   <div class="staffWrap" id="staffWrap" data-turn="count">
@@ -369,10 +390,9 @@ body.rec .watermark{display:block}
     <svg viewBox="0 0 140 118" focusable="false">
       <rect x="14" y="6" width="112" height="86" rx="10" fill="#FFFDF6" stroke="#1B1B1F" stroke-width="6"/>
       <rect x="26" y="18" width="88" height="62" rx="4" fill="#FFE9F0"/>
-      <rect x="34" y="28" width="46" height="6" rx="3" fill="#FFD84D"/>
-      <rect x="34" y="40" width="62" height="5" rx="2.5" fill="#6EC4FF"/>
-      <rect x="34" y="50" width="36" height="5" rx="2.5" fill="#6EC4FF"/>
-      <rect x="34" y="63" width="30" height="8" rx="4" fill="#F2664E"/>
+      <text x="70" y="31" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8A7C70" letter-spacing=".02em">오늘 매출</text>
+      <text id="monMoney" x="70" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#1B1B1F">0원</text>
+      <text id="monBest" x="70" y="71" text-anchor="middle" font-size="8.5" font-weight="800" fill="#8A7C70">최고 0원</text>
       <path d="M 60 92 L 80 92 L 88 112 L 52 112 Z" fill="#FFD84D" stroke="#1B1B1F" stroke-width="5" stroke-linejoin="round"/>
     </svg>
   </div>
@@ -393,14 +413,20 @@ body.rec .watermark{display:block}
       <h1 class="tTitle">온기 마트 <em>리듬 알바</em></h1>
       <p class="tSub">듣고 따라치며 띡! 쇼핑백에 담아요</p>
 
-      <div class="stageRow" role="group" aria-label="단계 선택">
-        <button class="modePill stagePill" type="button" data-stage="s1" aria-pressed="true"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">1단계</b><span class="pillSub">4분음표</span></button>
-        <button class="modePill stagePill" type="button" data-stage="s2" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">2단계</b><span class="pillSub">8분음표</span></button>
-        <button class="modePill stagePill" type="button" data-stage="s3" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">3단계</b><span class="pillSub">셋잇단음표</span></button>
-        <button class="modePill stagePill" type="button" data-stage="s4" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">4단계</b><span class="pillSub">16분음표</span></button>
-        <button class="modePill stagePill" type="button" data-stage="random" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">랜덤</b><span class="pillSub">50가지</span></button>
-        <button class="modePill stagePill" type="button" data-stage="bonus" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">도전</b><span class="pillSub">고난도</span></button>
+      <div class="stageWrap" role="group" aria-label="단계 선택">
+        <div class="stageRow stageRowTop">
+          <button class="modePill stagePill" type="button" data-stage="s1" aria-pressed="true"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">1단계</b><span class="pillSub">4분음표</span></button>
+          <button class="modePill stagePill" type="button" data-stage="s2" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">2단계</b><span class="pillSub">8분음표</span></button>
+          <button class="modePill stagePill" type="button" data-stage="s3" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">3단계</b><span class="pillSub">셋잇단음표</span></button>
+          <button class="modePill stagePill" type="button" data-stage="s4" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">4단계</b><span class="pillSub">16분음표</span></button>
+        </div>
+        <div class="stageRow stageRowBottom">
+          <button class="modePill stagePill" type="button" data-stage="easy" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">쉬움</b><span class="pillSub">기본 리듬</span></button>
+          <button class="modePill stagePill" type="button" data-stage="random" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">랜덤</b><span class="pillSub">50가지</span></button>
+          <button class="modePill stagePill" type="button" data-stage="bonus" aria-pressed="false"><svg class="pillIco" viewBox="0 0 54 26" aria-hidden="true" focusable="false"></svg><b class="pillMain">도전</b><span class="pillSub">고난도</span></button>
+        </div>
       </div>
+      <span class="bestChip" id="titleBest" hidden>최고 <b>0원</b></span>
 
       <div class="tempoWrap">
         <div class="bpmRow" role="group" aria-label="박자">
@@ -421,16 +447,22 @@ body.rec .watermark{display:block}
       <div class="resHead">
         <span class="resGrade" id="resGrade">S</span>
         <div class="resTxt">
-          <h2 class="resTitle" id="resTitle">오늘 알바 완료!</h2>
+          <div class="resTitleRow">
+            <h2 class="resTitle" id="resTitle">오늘 알바 완료!</h2>
+            <span class="resRecord" id="resRecord" hidden>신기록!</span>
+          </div>
           <p class="resMsg" id="resMsg"></p>
         </div>
       </div>
       <div class="resStats">
-        <div class="resStat perfect"><b id="resPerfect">0</b><span>딱!</span></div>
-        <div class="resStat good"><b id="resGood">0</b><span>좋아!</span></div>
+        <div class="resStat perfect"><b id="resPerfect">0</b><span>딱! +100원</span></div>
+        <div class="resStat good"><b id="resGood">0</b><span>좋아! +50원</span></div>
         <div class="resStat"><b id="resMiss">0</b><span>놓침</span></div>
         <div class="resStat"><b id="resCombo">0</b><span>최대 콤보</span></div>
-        <div class="resStat"><b id="resScore">0</b><span>점수</span></div>
+      </div>
+      <div class="resMoney">
+        <div class="resMoneyBox sales"><span>오늘 매출</span><b id="resMoney">0원</b></div>
+        <div class="resMoneyBox" id="resBestBox"><span>최고 기록</span><b id="resBest">0원</b></div>
       </div>
       <div class="resBreak" id="resBreak"></div>
       <div class="resBtns">
@@ -514,9 +546,9 @@ function mod(a, n){ return ((a % n) + n) % n; }
 function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
 var __om = window.__om = {
-  version: '8.1.0', errors: [], ready: false,
+  version: '8.2.0', errors: [], ready: false,
   state: 'title', phase: 'idle', phrase: 'idle', style: 'call',
-  score: 0, combo: 0, maxCombo: 0,
+  score: 0, combo: 0, maxCombo: 0, best: 0, newRecord: false,
   bpm: 92, stage: 's1', mode: 's1', counts: { perfect: 0, good: 0, miss: 0 },
   grade: null, lastJudge: null, lastTap: null, hitLog: [], bagCount: 0, lastBag: null,
   audio: 'none', songBeat: 0, playBeat: -4, barIndex: -1, stageIndex: 0, pair: -1,
@@ -547,8 +579,9 @@ try {
 var COUNT_BEATS = 4;
 var OUTRO_BEATS = 4;
 var BPM_CHOICES = [76, 92, 108];
-var STAGE_BARS = 8;
+var STAGE_BARS = 4;                    /* v8.2: 4마디(4번) 라운드 */
 var SETTINGS_KEY = 'ongimart-rhythm-v8s';
+var BEST_KEY = 'ongimart-rhythm-v82-best';
 
 var RHYTHM_CELLS_50 = [
   { id: 'C01', steps: [0],        acc: [] ,     name: '4분음표' },
@@ -623,19 +656,18 @@ var ITEMS = {
 var RANDOM_ITEM_KEYS = ['pear', 'strawberry', 'banana', 'pineapple', 'galbi', 'clam', 'coconut', 'mango', 'cucumber'];
 var BASKET_CYCLE = ['red', 'blue', 'orange', 'green'];
 
-/* 도전 (extra hard) — 8 curated measures drawn ONLY from RHYTHM_CELLS_50:
+/* 도전 (extra hard) — 4 curated measures (v8.2) drawn ONLY from RHYTHM_CELLS_50:
    점8분+16분 · 16분+점8분 · 16-8-16 싱커페이션 · 8+16+16 · 16+16+8 ·
    16분 쉼표 이동 · 16분 강세 이동 · 셋잇단 2:1 / 1:2 · 셋잇단 쉼표(+강세) */
 var BONUS_MEASURES = [
-  { beats: ['C05', 'C41', 'C05', 'C40'], item: 'mango' },
-  { beats: ['C06', 'C06', 'C43', 'C42'], item: 'coconut' },
-  { beats: ['C09', 'C31', 'C32', 'C33'], item: 'clam' },
-  { beats: ['C07', 'C07', 'C08', 'C08'], item: 'cucumber' },
-  { beats: ['C10', 'C11', 'C12', 'C13'], item: 'galbi' },
-  { beats: ['C34', 'C35', 'C36', 'C37'], item: 'coconut' },
-  { beats: ['C18', 'C19', 'C48', 'C49'], item: 'mango' },
-  { beats: ['C20', 'C47', 'C21', 'C22'], item: 'clam' }
+  { beats: ['C05', 'C41', 'C31', 'C40'], item: 'mango' },     /* 점8+16 · 16-8-16 싱커페이션 */
+  { beats: ['C06', 'C43', 'C32', 'C42'], item: 'coconut' },   /* 16+점8 · 16-8-16 강세 이동 */
+  { beats: ['C07', 'C10', 'C34', 'C08'], item: 'galbi' },     /* 8+16+16 · 16분 쉼표/강세 */
+  { beats: ['C18', 'C19', 'C20', 'C47'], item: 'clam' }       /* 셋잇단 1:2 / 2:1 · 셋잇단 쉼표/강세 */
 ];
+/* 쉬움 (elementary-friendly) — 4분음표 · 한박쉼표 · 8분음표 쌍 · 깔끔한 셋잇단음표만 */
+var EASY_IDS = ['C01', 'C02', 'C03', 'C15'];
+var EASY_START_IDS = ['C01', 'C02', 'C03'];
 
 var GRADE_MSG = {
   S: '완벽한 알바왕! 리듬을 정확히 알았어요!',
@@ -772,7 +804,7 @@ var stage = $('stage'), staffWrap = $('staffWrap'), staffSvg = $('staffSvg'), pl
 var hintEl = $('hint'), judgeEl = $('judge'), beltEl = $('belt');
 var itemsLayer = $('items'), beamG = $('beamG'), sparkEl = $('spark'), ringEl = $('ring');
 var screenTitle = $('screenTitle'), screenResult = $('screenResult');
-var stStage = $('stStage'), stCombo = $('stCombo');
+var stStage = $('stStage'), stCombo = $('stCombo'), stMoney = $('stMoney'), stBest = $('stBest');
 var btnHome = $('btnHome'), btnSound = $('btnSound'), btnRec = $('btnRec'), btnExitRec = $('btnExitRec');
 var btnStart = $('btnStart'), btnAgain = $('btnAgain'), btnHome2 = $('btnHome2');
 var giverWrap = $('giverWrap'), baggerWrap = $('baggerWrap'), bagWrap = $('bagWrap');
@@ -820,7 +852,7 @@ function loadSettings(){
     var raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return;
     var o = JSON.parse(raw);
-    if (o.stage === 's1' || o.stage === 's2' || o.stage === 's3' || o.stage === 's4' || o.stage === 'random' || o.stage === 'bonus') cfg.stage = o.stage;
+    if (o.stage === 's1' || o.stage === 's2' || o.stage === 's3' || o.stage === 's4' || o.stage === 'easy' || o.stage === 'random' || o.stage === 'bonus') cfg.stage = o.stage;
     if (BPM_CHOICES.indexOf(o.bpm) >= 0) cfg.bpm = o.bpm;
     if (typeof o.sound === 'boolean') cfg.sound = o.sound;
   } catch (_) {}
@@ -828,6 +860,25 @@ function loadSettings(){
 function saveSettings(){
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg)); } catch (_) {}
 }
+/* per-stage high score (won) — v8.2 */
+var bests = {};
+function loadBests(){
+  try {
+    var raw = localStorage.getItem(BEST_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (!o || typeof o !== 'object') return;
+    for (var k in o){
+      if (Object.prototype.hasOwnProperty.call(o, k) && typeof o[k] === 'number' && isFinite(o[k]) && o[k] > 0){
+        bests[k] = Math.floor(o[k]);
+      }
+    }
+  } catch (_) {}
+}
+function saveBests(){
+  try { localStorage.setItem(BEST_KEY, JSON.stringify(bests)); } catch (_) {}
+}
+function bestOf(stageKey){ return bests[stageKey] || 0; }
 
 /* =========================================================
    audio engine (cozy ASMR-clean groove, Ckey C-G-Am-F, zero reverb / strings)
@@ -1108,8 +1159,32 @@ function genRandomBars(count, pool, rnd){
   }
   return out;
 }
+/* 쉬움: EASY_IDS만 사용, 마디 첫 박은 쉼표 없이 시작, 한 마디에 한박쉼표 최대 1개 */
+function genEasyBars(count, rnd){
+  var out = [], sigs = [], firsts = [];
+  for (var i = 0; i < count; i++){
+    var cells = null, guard = 0;
+    while (guard++ < 500){
+      var c0 = pickOne(EASY_START_IDS, rnd);
+      if (i >= 2 && firsts[i - 1] === c0 && firsts[i - 2] === c0) continue;
+      var c = [c0, pickOne(EASY_IDS, rnd), pickOne(EASY_IDS, rnd), pickOne(EASY_IDS, rnd)];
+      var rests = 0;
+      for (var q = 0; q < 4; q++) if (c[q] === 'C15') rests++;
+      if (rests > 1) continue;
+      var sig = c.join('|'), dup = false;
+      for (var j = Math.max(0, sigs.length - 3); j < sigs.length; j++) if (sigs[j] === sig) dup = true;
+      if (dup) continue;
+      cells = c; break;
+    }
+    if (!cells) cells = ['C01', 'C02', 'C01', 'C03'];
+    sigs.push(cells.join('|')); firsts.push(cells[0]);
+    out.push(cells);
+  }
+  return out;
+}
 
 function stageCode(){
+  if (cfg.stage === 'easy') return '쉬움';
   if (cfg.stage === 'random') return '랜덤';
   if (cfg.stage === 'bonus') return '도전';
   var si = clamp(+String(cfg.stage).replace('s', '') - 1 || 0, 0, STAGES.length - 1);
@@ -1125,6 +1200,21 @@ function makeBar(beats, itemKey, basket){
 function resolvePlan(){
   var list = [], i;
   __om.seed = null;
+  if (cfg.stage === 'easy'){
+    var seedE = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
+    __om.seed = seedE;
+    var rndE = makeRnd(seedE);
+    var mpxE = genEasyBars(STAGE_BARS, rndE);
+    var prevKeyE = '';
+    for (i = 0; i < mpxE.length; i++){
+      var keyE = pickOne(RANDOM_ITEM_KEYS, rndE);
+      if (keyE === prevKeyE) keyE = RANDOM_ITEM_KEYS[(RANDOM_ITEM_KEYS.indexOf(keyE) + 1) % RANDOM_ITEM_KEYS.length];
+      prevKeyE = keyE;
+      list.push(makeBar(mpxE[i], keyE, BASKET_CYCLE[i % BASKET_CYCLE.length]));
+    }
+    __om.planKind = 'easy';
+    return list;
+  }
   if (cfg.stage === 'random'){
     var seed = (((Date.now() & 0x7fffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0) || 1;
     __om.seed = seed;
@@ -1620,12 +1710,12 @@ function updateItems(pb){
    feedback: judge text, bag pop, mood, giver placement pulse
    ========================================================= */
 function showJudge(kind){
-  var txt = kind === 'perfect' ? '딱!' : (kind === 'good' ? '좋아!' : '앗');
+  var txt = kind === 'perfect' ? '딱! +100원' : (kind === 'good' ? '좋아! +50원' : '앗');
   judgeEl.textContent = txt;
   judgeEl.className = 'judge' + (kind === 'perfect' ? '' : ' ' + kind);
   void judgeEl.offsetWidth;
   judgeEl.classList.add('pop');
-  __om.lastJudge = { kind: kind, text: txt, at: Date.now() };
+  __om.lastJudge = { kind: kind, text: txt, amount: kind === 'perfect' ? 100 : (kind === 'good' ? 50 : 0), at: Date.now() };
 }
 function flashBeam(){
   beamG.classList.remove('on');
@@ -1691,6 +1781,22 @@ function setBasket(key){
 function updateCombo(){
   stCombo.innerHTML = '<b>' + __om.combo + '</b> 콤보';
 }
+function updateMoneyUI(){
+  var cur = __om.score, best = Math.max(bestOf(cfg.stage), cur);
+  var mm = $('monMoney'), mb = $('monBest');
+  stMoney.innerHTML = '<b>' + fmt(cur) + '원</b>';
+  stBest.textContent = '최고 ' + fmt(best) + '원';
+  if (mm) mm.textContent = fmt(cur) + '원';
+  if (mb) mb.textContent = '최고 ' + fmt(best) + '원';
+  __om.best = best;
+}
+function updateTitleBest(){
+  var el = $('titleBest');
+  if (!el) return;
+  var b = bestOf(cfg.stage);
+  if (b > 0){ el.hidden = false; el.innerHTML = '최고 <b>' + fmt(b) + '원</b>'; }
+  else { el.hidden = true; el.innerHTML = ''; }
+}
 function updateStageLabel(barIdx){
   var total = bars.length || 1;
   var cur = clamp(((barIdx === undefined ? __om.barIndex : barIdx) | 0) + 1, 1, total);
@@ -1703,7 +1809,7 @@ function judgeHit(h, grade, dt){
   var el = IT.els[h.idx];
   if (el) el.classList.add('hit');
   __om.counts[grade]++;
-  __om.score += grade === 'perfect' ? 100 : 60;
+  __om.score += grade === 'perfect' ? 100 : 50;
   __om.combo++;
   if (__om.combo > __om.maxCombo) __om.maxCombo = __om.combo;
   stages[0][grade]++;
@@ -1711,6 +1817,7 @@ function judgeHit(h, grade, dt){
   __om.hitLog.push({ grade: grade, dt: +dt.toFixed(3), word: h.word, cell: h.cell, idx: h.idx });
   if (__om.hitLog.length > 16) __om.hitLog.shift();
   updateCombo();
+  updateMoneyUI();
   showJudge(grade);
   sfxBeep(grade === 'perfect');
   flashBeam();
@@ -1833,6 +1940,7 @@ function resetRun(){
   setMood('giver', 'idle', 0);
   setMood('bagger', 'idle', 0);
   updateCombo();
+  updateMoneyUI();
 }
 
 function setupPair(pairIdx){
@@ -1894,6 +2002,8 @@ function goHome(){
   app.screen = 'title';
   app.phase = 'idle';
   __om.phrase = 'idle';
+  __om.score = 0;
+  __om.combo = 0;
   document.body.dataset.screen = 'title';
   __om.state = 'title'; __om.phase = 'idle';
   screenResult.hidden = true;
@@ -1915,6 +2025,12 @@ function showResult(){
   var acc = total ? (c.perfect + c.good * 0.7) / total : 0;
   var grade = acc >= 0.9 ? 'S' : (acc >= 0.75 ? 'A' : (acc >= 0.55 ? 'B' : 'C'));
   __om.grade = grade;
+  var prevBest = bestOf(cfg.stage);
+  var isRecord = __om.score > prevBest;
+  if (isRecord){ bests[cfg.stage] = __om.score; saveBests(); }
+  var bestNow = bestOf(cfg.stage);
+  __om.newRecord = isRecord;
+  __om.best = bestNow;
   $('resGrade').textContent = grade;
   $('resTitle').textContent = '오늘 알바 완료!';
   $('resMsg').textContent = GRADE_MSG[grade];
@@ -1922,7 +2038,14 @@ function showResult(){
   $('resGood').textContent = c.good;
   $('resMiss').textContent = c.miss;
   $('resCombo').textContent = __om.maxCombo;
-  $('resScore').textContent = fmt(__om.score);
+  $('resMoney').textContent = fmt(__om.score) + '원';
+  $('resBest').textContent = fmt(bestNow) + '원';
+  var recEl = $('resRecord');
+  recEl.hidden = !isRecord;
+  var bestBox = $('resBestBox');
+  if (bestBox) bestBox.classList.toggle('bestRec', isRecord);
+  updateMoneyUI();
+  updateTitleBest();
   var out = [];
   for (var i = 0; i < stages.length; i++){
     var st = stages[i];
@@ -2031,6 +2154,7 @@ function pillIcons(){
     s2: Hd(6) + St(6, 7) + Hd(18) + St(18, 7) + Bm(6, 18, 7) + Hd(30) + St(30, 7) + Hd(42) + St(42, 7) + Bm(30, 42, 7),
     s3: Hd(8) + St(8, 7) + Hd(22) + St(22, 7) + Hd(36) + St(36, 7) + Bm(8, 36, 7) + '<text x="22" y="6" text-anchor="middle" font-size="8.5" font-weight="800" font-style="italic" fill="currentColor">3</text>',
     s4: Hd(5) + St(5, 6) + Hd(16) + St(16, 6) + Hd(27) + St(27, 6) + Hd(38) + St(38, 6) + Bm(5, 38, 6) + Bm(5, 38, 10.6),
+    easy: Hd(8) + St(8, 6) + Hd(22) + St(22, 7) + Hd(34) + St(34, 7) + Bm(22, 34, 7),
     random: Hd(6) + St(6, 6) + Hd(18) + St(18, 7) + Hd(28) + St(28, 7) + Bm(18, 28, 7) + Hd(38) + St(38, 7) + Hd(48) + St(48, 7) + Bm(38, 48, 7),
     bonus: Hd(6) + St(6, 6) + Hd(20) + St(20, 6) + Hd(34) + St(34, 6) + Bm(6, 34, 6) + '<rect x="8.4" y="10.6" width="8" height="2.4" rx=".8" fill="currentColor"/><rect x="31.9" y="10.6" width="8" height="2.4" rx=".8" fill="currentColor"/><circle cx="12.5" cy="17" r="1.3" fill="currentColor"/>'
   };
@@ -2060,6 +2184,8 @@ function syncUI(){
   __om.mode = cfg.stage;
   __om.bpm = cfg.bpm;
   __om.soundOn = cfg.sound;
+  updateTitleBest();
+  if (app.screen === 'title'){ __om.score = 0; __om.combo = 0; updateMoneyUI(); }
 }
 
 function bindUI(){
@@ -2120,6 +2246,7 @@ function bindUI(){
    ========================================================= */
 function init(){
   loadSettings();
+  loadBests();
   pillIcons();
   setBasket('red');
   bindUI();
@@ -2139,8 +2266,20 @@ __om.debugResume = function () { if (ac && ac.state === 'suspended'){ try { ac.r
 __om.debugState = function () {
   return { screen: app.screen, phase: app.phase, phrase: __om.phrase, style: 'call', turn: __om.turn,
     bpm: cfg.bpm, stage: cfg.stage, mode: cfg.stage, counts: __om.counts, score: __om.score, combo: __om.combo,
+    best: __om.best, newRecord: __om.newRecord,
     pair: __om.pair, barIndex: __om.barIndex, activeNote: __om.activeNote, basket: __om.basket,
     bagCount: __om.bagCount, placeCount: __om.placeCount };
+};
+__om.debugBests = function (){ var o = {}; for (var k in bests) o[k] = bests[k]; return o; };
+__om.debugBestRaw = function (){ try { return localStorage.getItem(BEST_KEY); } catch (_) { return null; } };
+__om.debugJudge = function (count, grade){
+  if (app.screen !== 'play') return 0;
+  grade = grade || 'perfect';
+  var n = 0;
+  for (var i = 0; i < hits.length && n < count; i++){
+    if (!hits[i].judged){ judgeHit(hits[i], grade, 0); n++; }
+  }
+  return n;
 };
 __om.debugSet = function (stage, bpm){
   if (stage) cfg.stage = stage;
