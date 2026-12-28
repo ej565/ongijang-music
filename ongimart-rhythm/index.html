@@ -1164,7 +1164,7 @@ function renderStaff(defL, defR, labelMode){
           } else i2++;
         }
       }
-      if (n === 3 && Math.abs(durs[0] - durs[1]) < 0.01 && Math.abs(durs[1] - durs[2]) < 0.01){
+      if (n === 3 && Math.abs(durs[0] - 1 / 3) < 0.02 && Math.abs(durs[1] - 1 / 3) < 0.02 && Math.abs(durs[2] - 1 / 3) < 0.02){
         var tx0 = xs[0] + stemDx, tx2 = xs[2] + stemDx, txm = (tx0 + tx2) / 2;
         var ty = stemTop - 10 * s;
         beamOut.push('<path d="M ' + tx0.toFixed(2) + ' ' + ty.toFixed(2) + ' Q ' + txm.toFixed(2) + ' ' + (ty - 12 * s).toFixed(2) + ' ' + tx2.toFixed(2) + ' ' + ty.toFixed(2) + '" fill="none" stroke="#17191E" stroke-width="' + (1.9 * s).toFixed(2) + '" stroke-linecap="round"/>');
@@ -1252,7 +1252,7 @@ function computeItemGeom(){
   var cu = cuWrap.getBoundingClientRect(), sr = stage.getBoundingClientRect();
   var seamR = cSeamEl.getBoundingClientRect();
   seamX = (seamR.left + seamR.width / 2) - sr.left;
-  placeX = (cu.left - sr.left) + cu.width * 0.60;
+  placeX = (cu.left - sr.left) + cu.width * (narrow ? 0.80 : 0.90);
   var D = Math.max(60, seamX - placeX);
   var vIdeal = narrow ? W * 0.55 : Math.min(W * 0.26, 340);
   T_LAUNCH = clamp(D / vIdeal, 0.45, 2.3);
@@ -1340,7 +1340,7 @@ function itemX(h, pb){
 function updateItems(pb){
   ensureItems(pb);
   var live = [];
-  var limit = Math.max(W + itemPx * 1.6, seamX + itemPx * 6);
+  var limit = W + itemPx * 1.4;
   for (var i = IT.removeIdx; i < IT.createIdx; i++){
     var h = hits[i], el = IT.els[h.idx];
     if (!el) continue;
