@@ -148,12 +148,12 @@ main{ flex:1; min-height:0; position:relative; }
 .mart-sign{ position:absolute; left:10px; top:9px; z-index:6; display:flex; align-items:center; gap:5px; font-family:var(--font-display); font-size: clamp(11px, 1.3vw, 15px); color:var(--ink); background:var(--paper); padding:1px 10px; border-radius:8px; border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); }
 .mart-sign .ms-dot{ width:7px; height:7px; border-radius:50%; background:var(--coral); border:1.5px solid var(--ink); }
 
-.cust{ position:absolute; left:0.5%; bottom:4%; width:19%; z-index:5; }
+.cust{ position:absolute; left:0.5%; bottom:4%; width:18%; z-index:5; }
 .cust svg{ width:100%; height:auto; overflow:visible; }
-.cashier{ position:absolute; right:1%; bottom:1%; width:21%; z-index:2; }
+.cashier{ position:absolute; right:5%; bottom:2%; width:23%; z-index:2; }
 .cashier svg{ width:100%; height:auto; overflow:visible; }
 
-.belt{ position:absolute; left:3%; right:34%; top:64%; height:13%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
+.belt{ position:absolute; left:19%; right:34%; top:63%; height:14%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
 .belt-seam{ position:absolute; inset:0; border-radius:6px; overflow:hidden; background-image: repeating-linear-gradient(102deg, #B4AB9A 0 7px, transparent 7px 30px); background-size: 74px 100%; animation: beltMove var(--stripe-dur, 520ms) linear infinite; }
 @keyframes beltMove{ from{ background-position-x:0; } to{ background-position-x:74px; } }
 .belt-rollers{ position:absolute; left:4px; right:4px; bottom:-9px; height:14px; display:flex; justify-content:space-between; align-items:center; }
@@ -161,13 +161,13 @@ main{ flex:1; min-height:0; position:relative; }
 @keyframes rollerSpin{ from{ transform:rotate(0); } to{ transform:rotate(180deg); } }
 
 .items-layer{ position:absolute; inset:0; z-index:4; pointer-events:none; }
-.belt-item{ position:absolute; bottom:36.2%; transform:translateX(-50%); width:9.5%; min-width:52px; max-width:104px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; pointer-events:auto; }
+.belt-item{ position:absolute; bottom:37.2%; transform:translateX(-50%); width:9.5%; min-width:52px; max-width:104px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; pointer-events:auto; }
 .belt-item .grocery{ width:100%; height:auto; aspect-ratio:1/1; }
 .belt-item .bi-pill{ position:absolute; top:-10%; left:50%; transform:translateX(-50%); font-size: clamp(11px, 1.35vw, 16px); padding:2px 10px; }
 .belt-item.missed{ opacity:.45; }
 .belt-item.missed .g-svg{ filter:saturate(.55); }
 
-.scan-zone{ position:absolute; left:50.5%; top:39%; width:15%; bottom:36%; z-index:3; pointer-events:none; }
+.scan-zone{ position:absolute; left:50%; top:39%; width:15%; bottom:37%; z-index:3; pointer-events:none; }
 .scan-ring{ position:absolute; inset:0; border-radius:12px; border:3px dashed #D9A400; background:rgba(255,210,74,.16); transition: box-shadow .13s ease, background .13s ease, border-color .13s ease; }
 .scan-zone.hot .scan-ring{ border-style:solid; border-color:var(--coral); background:rgba(255,210,74,.36); box-shadow: 0 0 0 4px rgba(255,210,74,.55); }
 .scan-zone.boing .scan-ring{ animation:ringBoing .34s ease; }
@@ -175,20 +175,20 @@ main{ flex:1; min-height:0; position:relative; }
 .scan-tag{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-family:var(--font-display); font-size: clamp(12px, 1.5vw, 18px); line-height:1.15; background:var(--butter); color:var(--ink); border-radius:8px; border:2.5px solid var(--ink); padding:0 9px; box-shadow:0 3px 0 var(--ink); white-space:nowrap; }
 .scan-zone.hot .scan-tag{ background:var(--coral); color:#fff; }
 
-.scanner{ position:absolute; left:62%; top:46.5%; width:5.6%; max-width:72px; z-index:7; transform-origin:52% 10%; transition: transform .075s ease-out; pointer-events:none; }
+.scanner{ position:absolute; left:62%; top:44%; width:5.6%; max-width:72px; z-index:7; transform-origin:52% 10%; transition: transform .075s ease-out; pointer-events:none; }
 .scanner.swing{ transform: rotate(11deg); }
 .scanner svg{ width:100%; height:auto; overflow:visible; }
-.laser{ position:absolute; z-index:6; left:51%; top:53%; width:14%; height:6px; border-radius:3px; background:linear-gradient(90deg, rgba(255,90,95,0) 0%, #FF5A5F 22%, #FF5A5F 78%, rgba(255,90,95,0) 100%); transform-origin:0 50%; transform:scaleX(0); opacity:0; pointer-events:none; box-shadow:0 0 12px rgba(255,90,95,.85); }
+.laser{ position:absolute; z-index:6; left:51%; top:52%; width:14%; height:6px; border-radius:3px; background:linear-gradient(90deg, rgba(255,90,95,0) 0%, #FF5A5F 22%, #FF5A5F 78%, rgba(255,90,95,0) 100%); transform-origin:0 50%; transform:scaleX(0); opacity:0; pointer-events:none; box-shadow:0 0 12px rgba(255,90,95,.85); }
 .laser.on{ animation: laserFire .3s ease-out; }
 @keyframes laserFire{ 0%{ transform:scaleX(0); opacity:0; } 22%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
 
-.counter{ position:absolute; left:60%; right:0; bottom:0; height:15%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
+.counter{ position:absolute; left:19%; right:0; bottom:0; height:23%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
 .counter::after{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(90deg, rgba(30,27,24,.09) 0 2px, transparent 2px 30px); }
-.bag{ position:absolute; left:59.5%; bottom:14.3%; width:8%; max-width:88px; z-index:6; pointer-events:none; }
+.bag{ position:absolute; left:66%; bottom:23%; width:7%; max-width:76px; z-index:6; pointer-events:none; }
 .bag svg{ width:100%; height:auto; overflow:visible; }
 .bag.bump{ animation: bagBump .4s ease; }
 @keyframes bagBump{ 0%{ transform:scale(1); } 35%{ transform:scale(1.12) rotate(-4deg); } 70%{ transform:scale(.97) rotate(2deg); } 100%{ transform:scale(1); } }
-.monitor{ position:absolute; right:0.4%; bottom:14.5%; width:9%; max-width:104px; z-index:6; pointer-events:none; }
+.monitor{ position:absolute; right:1.5%; top:7%; width:8.5%; max-width:98px; z-index:6; pointer-events:none; }
 .monitor svg{ width:100%; height:auto; overflow:visible; }
 
 .beat-row{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:9px; min-height:28px; }
@@ -354,18 +354,18 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   .speech{ font-size:13px; padding:5px 10px; border-radius:13px; box-shadow:0 3px 0 var(--ink); }
   .scene{ flex:0 0 auto; height: clamp(232px, 36vh, 320px); min-height:232px; border-radius:18px; }
   .mart-sign{ font-size:11px; padding:0 8px; left:8px; top:7px; }
-  .cust{ width:22%; }
-  .cashier{ width:24%; }
-  .belt{ left:2%; right:35%; top:64.5%; height:13%; }
-  .belt-item{ width:13%; min-width:40px; }
+  .cust{ width:26%; }
+  .cashier{ width:32%; right:3%; }
+  .belt{ left:22%; right:40%; top:63%; height:14%; }
+  .belt-item{ width:15%; min-width:40px; }
   .belt-item .bi-pill{ font-size:11px; padding:1px 7px; }
-  .scan-zone{ left:48.5%; width:18%; top:40%; }
+  .scan-zone{ left:47%; width:19%; top:40%; }
   .scan-tag{ font-size:12px; top:-12px; padding:0 7px; }
-  .scanner{ left:60.5%; width:7.6%; top:46%; }
-  .laser{ left:49%; width:17%; top:53%; }
-  .bag{ left:58%; width:9.5%; }
-  .monitor{ width:11%; right:0.4%; }
-  .counter{ left:58%; height:15%; }
+  .scanner{ left:59%; width:8.5%; top:44%; }
+  .laser{ left:47%; width:18%; top:53%; }
+  .bag{ left:63.5%; width:10%; }
+  .monitor{ width:11.5%; right:0.6%; top:6%; }
+  .counter{ left:22%; height:23%; }
   .beat-row{ min-height:24px; gap:6px; }
   .beat-dot{ width:20px; height:20px; font-size:10px; }
   .beat-note{ font-size:12px; }
@@ -804,8 +804,8 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     var apron = '<path d="M72 190 L 148 190 L 154 227 L 66 227 Z" fill="#57D2A4" ' + G + ' stroke-width="6"/>'
       + '<rect x="93" y="200" width="34" height="19" rx="5" fill="#FFF1D6" ' + G + ' stroke-width="4.5"/>'
       + '<path d="M79 196 L 141 196" stroke="#2E9C74" stroke-width="3.5" stroke-linecap="round"/>';
-    var armL = '<path d="M46 148 C 18 148, -8 122, -13 76" fill="none" ' + G + ' stroke-width="11"/>'
-      + '<circle cx="-16" cy="66" r="15" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
+    var armL = '<path d="M50 156 C 8 156, -40 140, -56 110" fill="none" ' + G + ' stroke-width="11"/>'
+      + '<circle cx="-60" cy="100" r="15" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
     var armR = '<path d="M166 152 C 188 160, 198 176, 198 194" fill="none" ' + G + ' stroke-width="11"/>'
       + '<circle cx="198" cy="200" r="14" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
     return '<svg viewBox="0 0 220 300" aria-hidden="true" focusable="false">'
@@ -919,14 +919,14 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   }
 
   function monitorSVG(){
-    return '<svg viewBox="0 0 132 116" aria-hidden="true" focusable="false">'
-      + '<rect x="6" y="4" width="120" height="80" rx="14" fill="#FFD24A" ' + G + ' stroke-width="6"/>'
-      + '<rect x="18" y="16" width="96" height="56" rx="9" fill="#1E1B18"/>'
+    return '<svg viewBox="0 0 132 96" aria-hidden="true" focusable="false">'
+      + '<rect x="4" y="4" width="124" height="88" rx="14" fill="#FFD24A" ' + G + ' stroke-width="6"/>'
+      + '<rect x="16" y="16" width="100" height="52" rx="9" fill="#1E1B18"/>'
       + '<rect id="monScreen" x="26" y="24" width="80" height="12" rx="6" fill="#FF5A5F"/>'
       + '<path d="M26 46 H 84" stroke="#FFF4E3" stroke-width="5" stroke-linecap="round" opacity=".8"/>'
       + '<path d="M26 58 H 66" stroke="#FFF4E3" stroke-width="5" stroke-linecap="round" opacity=".45"/>'
-      + '<path d="M54 84 L 54 98" ' + G + ' stroke-width="5"/>'
-      + '<rect x="34" y="96" width="64" height="12" rx="6" fill="#FFF4E3" ' + G + ' stroke-width="5"/>'
+      + '<g fill="#FFFDF7" ' + G + ' stroke-width="3"><circle cx="20" cy="80" r="4"/><circle cx="112" cy="80" r="4"/></g>'
+      + '<rect x="44" y="73" width="44" height="9" rx="4.5" fill="#FFF4E3" ' + G + ' stroke-width="3.5"/>'
       + '</svg>';
   }
 
@@ -1256,7 +1256,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   var beatDots, beatNoteEl, custWrap, cashierWrap;
   var scan = null;
   var COUNT_IN = 4, TRAVEL = 3, GAP = 2;
-  var ARR_X = 58, START_X = 16, END_X = 68;
+  var ARR_X = 58, START_X = 19.5, END_X = 67;
   var WIN_PERFECT = 155, WIN_GOOD = 420;
 
   function scanX(i, now){
