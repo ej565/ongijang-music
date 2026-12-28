@@ -148,12 +148,12 @@ main{ flex:1; min-height:0; position:relative; }
 .mart-sign{ position:absolute; left:10px; top:9px; z-index:6; display:flex; align-items:center; gap:5px; font-family:var(--font-display); font-size: clamp(11px, 1.3vw, 15px); color:var(--ink); background:var(--paper); padding:1px 10px; border-radius:8px; border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); }
 .mart-sign .ms-dot{ width:7px; height:7px; border-radius:50%; background:var(--coral); border:1.5px solid var(--ink); }
 
-.cust{ position:absolute; left:1.5%; bottom:3.5%; width:22%; z-index:2; }
+.cust{ position:absolute; left:0.5%; bottom:4%; width:19%; z-index:5; }
 .cust svg{ width:100%; height:auto; overflow:visible; }
-.cashier{ position:absolute; right:0.5%; bottom:3%; width:25%; z-index:2; }
+.cashier{ position:absolute; right:1%; bottom:1%; width:21%; z-index:2; }
 .cashier svg{ width:100%; height:auto; overflow:visible; }
 
-.belt{ position:absolute; left:2%; right:26%; top:60.5%; height:12.5%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
+.belt{ position:absolute; left:3%; right:34%; top:64%; height:13%; z-index:3; border:3px solid var(--ink); border-radius:9px; background:#CFC7B7; }
 .belt-seam{ position:absolute; inset:0; border-radius:6px; overflow:hidden; background-image: repeating-linear-gradient(102deg, #B4AB9A 0 7px, transparent 7px 30px); background-size: 74px 100%; animation: beltMove var(--stripe-dur, 520ms) linear infinite; }
 @keyframes beltMove{ from{ background-position-x:0; } to{ background-position-x:74px; } }
 .belt-rollers{ position:absolute; left:4px; right:4px; bottom:-9px; height:14px; display:flex; justify-content:space-between; align-items:center; }
@@ -161,13 +161,13 @@ main{ flex:1; min-height:0; position:relative; }
 @keyframes rollerSpin{ from{ transform:rotate(0); } to{ transform:rotate(180deg); } }
 
 .items-layer{ position:absolute; inset:0; z-index:4; pointer-events:none; }
-.belt-item{ position:absolute; bottom:39.6%; transform:translateX(-50%); width:11.5%; min-width:56px; max-width:118px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; pointer-events:auto; }
+.belt-item{ position:absolute; bottom:36.2%; transform:translateX(-50%); width:9.5%; min-width:52px; max-width:104px; padding:0; border:0; background:transparent; display:flex; flex-direction:column; align-items:center; gap:0; cursor:pointer; pointer-events:auto; }
 .belt-item .grocery{ width:100%; height:auto; aspect-ratio:1/1; }
 .belt-item .bi-pill{ position:absolute; top:-10%; left:50%; transform:translateX(-50%); font-size: clamp(11px, 1.35vw, 16px); padding:2px 10px; }
 .belt-item.missed{ opacity:.45; }
 .belt-item.missed .g-svg{ filter:saturate(.55); }
 
-.scan-zone{ position:absolute; left:52%; top:32%; width:15%; bottom:40.5%; z-index:3; pointer-events:none; }
+.scan-zone{ position:absolute; left:50.5%; top:39%; width:15%; bottom:36%; z-index:3; pointer-events:none; }
 .scan-ring{ position:absolute; inset:0; border-radius:12px; border:3px dashed #D9A400; background:rgba(255,210,74,.16); transition: box-shadow .13s ease, background .13s ease, border-color .13s ease; }
 .scan-zone.hot .scan-ring{ border-style:solid; border-color:var(--coral); background:rgba(255,210,74,.36); box-shadow: 0 0 0 4px rgba(255,210,74,.55); }
 .scan-zone.boing .scan-ring{ animation:ringBoing .34s ease; }
@@ -175,20 +175,20 @@ main{ flex:1; min-height:0; position:relative; }
 .scan-tag{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); font-family:var(--font-display); font-size: clamp(12px, 1.5vw, 18px); line-height:1.15; background:var(--butter); color:var(--ink); border-radius:8px; border:2.5px solid var(--ink); padding:0 9px; box-shadow:0 3px 0 var(--ink); white-space:nowrap; }
 .scan-zone.hot .scan-tag{ background:var(--coral); color:#fff; }
 
-.scanner{ position:absolute; left:63%; top:22%; width:9.5%; max-width:112px; z-index:7; transform-origin:52% 10%; transition: transform .075s ease-out; pointer-events:none; }
+.scanner{ position:absolute; left:62%; top:46.5%; width:5.6%; max-width:72px; z-index:7; transform-origin:52% 10%; transition: transform .075s ease-out; pointer-events:none; }
 .scanner.swing{ transform: rotate(11deg); }
 .scanner svg{ width:100%; height:auto; overflow:visible; }
-.laser{ position:absolute; z-index:6; left:52.5%; top:46%; width:15%; height:6px; border-radius:3px; background:linear-gradient(90deg, rgba(255,90,95,0) 0%, #FF5A5F 22%, #FF5A5F 78%, rgba(255,90,95,0) 100%); transform-origin:0 50%; transform:scaleX(0); opacity:0; pointer-events:none; box-shadow:0 0 12px rgba(255,90,95,.85); }
+.laser{ position:absolute; z-index:6; left:51%; top:53%; width:14%; height:6px; border-radius:3px; background:linear-gradient(90deg, rgba(255,90,95,0) 0%, #FF5A5F 22%, #FF5A5F 78%, rgba(255,90,95,0) 100%); transform-origin:0 50%; transform:scaleX(0); opacity:0; pointer-events:none; box-shadow:0 0 12px rgba(255,90,95,.85); }
 .laser.on{ animation: laserFire .3s ease-out; }
 @keyframes laserFire{ 0%{ transform:scaleX(0); opacity:0; } 22%{ transform:scaleX(1); opacity:1; } 100%{ transform:scaleX(1); opacity:0; } }
 
-.counter{ position:absolute; left:64%; right:0; bottom:0; height:13%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
+.counter{ position:absolute; left:60%; right:0; bottom:0; height:15%; z-index:5; background:linear-gradient(180deg, var(--wood1) 0%, var(--wood2) 100%); border-top:3px solid var(--ink); border-left:3px solid var(--ink); border-radius:10px 0 0 0; }
 .counter::after{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(90deg, rgba(30,27,24,.09) 0 2px, transparent 2px 30px); }
-.bag{ position:absolute; left:66.5%; bottom:12%; width:9.5%; max-width:104px; z-index:6; pointer-events:none; }
+.bag{ position:absolute; left:59.5%; bottom:14.3%; width:8%; max-width:88px; z-index:6; pointer-events:none; }
 .bag svg{ width:100%; height:auto; overflow:visible; }
 .bag.bump{ animation: bagBump .4s ease; }
 @keyframes bagBump{ 0%{ transform:scale(1); } 35%{ transform:scale(1.12) rotate(-4deg); } 70%{ transform:scale(.97) rotate(2deg); } 100%{ transform:scale(1); } }
-.monitor{ position:absolute; right:1.2%; bottom:12.5%; width:13%; max-width:132px; z-index:6; pointer-events:none; }
+.monitor{ position:absolute; right:0.4%; bottom:14.5%; width:9%; max-width:104px; z-index:6; pointer-events:none; }
 .monitor svg{ width:100%; height:auto; overflow:visible; }
 
 .beat-row{ flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:9px; min-height:28px; }
@@ -354,18 +354,18 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   .speech{ font-size:13px; padding:5px 10px; border-radius:13px; box-shadow:0 3px 0 var(--ink); }
   .scene{ flex:0 0 auto; height: clamp(232px, 36vh, 320px); min-height:232px; border-radius:18px; }
   .mart-sign{ font-size:11px; padding:0 8px; left:8px; top:7px; }
-  .cust{ width:25%; }
-  .cashier{ width:28%; }
-  .belt{ right:27%; top:61%; height:13%; }
-  .belt-item{ width:16%; min-width:44px; }
+  .cust{ width:22%; }
+  .cashier{ width:24%; }
+  .belt{ left:2%; right:35%; top:64.5%; height:13%; }
+  .belt-item{ width:13%; min-width:40px; }
   .belt-item .bi-pill{ font-size:11px; padding:1px 7px; }
-  .scan-zone{ left:50%; width:18%; top:31%; }
+  .scan-zone{ left:48.5%; width:18%; top:40%; }
   .scan-tag{ font-size:12px; top:-12px; padding:0 7px; }
-  .scanner{ left:62%; width:11%; top:21%; }
-  .laser{ left:62.5%; width:11%; top:40%; }
-  .bag{ left:65%; width:11%; }
-  .monitor{ width:15%; right:1%; }
-  .counter{ left:63%; height:13%; }
+  .scanner{ left:60.5%; width:7.6%; top:46%; }
+  .laser{ left:49%; width:17%; top:53%; }
+  .bag{ left:58%; width:9.5%; }
+  .monitor{ width:11%; right:0.4%; }
+  .counter{ left:58%; height:15%; }
   .beat-row{ min-height:24px; gap:6px; }
   .beat-dot{ width:20px; height:20px; font-size:10px; }
   .beat-note{ font-size:12px; }
@@ -804,9 +804,9 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
     var apron = '<path d="M72 190 L 148 190 L 154 227 L 66 227 Z" fill="#57D2A4" ' + G + ' stroke-width="6"/>'
       + '<rect x="93" y="200" width="34" height="19" rx="5" fill="#FFF1D6" ' + G + ' stroke-width="4.5"/>'
       + '<path d="M79 196 L 141 196" stroke="#2E9C74" stroke-width="3.5" stroke-linecap="round"/>';
-    var armL = '<path d="M58 150 C 34 142, 10 122, -16 96" fill="none" ' + G + ' stroke-width="11"/>'
-      + '<circle cx="-24" cy="88" r="15" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
-    var armR = '<path d="M164 152 C 186 158, 198 176, 198 194" fill="none" ' + G + ' stroke-width="11"/>'
+    var armL = '<path d="M46 148 C 18 148, -8 122, -13 76" fill="none" ' + G + ' stroke-width="11"/>'
+      + '<circle cx="-16" cy="66" r="15" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
+    var armR = '<path d="M166 152 C 188 160, 198 176, 198 194" fill="none" ' + G + ' stroke-width="11"/>'
       + '<circle cx="198" cy="200" r="14" fill="#FFFDF7" ' + G + ' stroke-width="6"/>';
     return '<svg viewBox="0 0 220 300" aria-hidden="true" focusable="false">'
       + '<ellipse cx="110" cy="288" rx="64" ry="9" fill="#1E1B18" opacity=".14"/>'
@@ -816,10 +816,10 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
       + '<ellipse cx="146" cy="266" rx="27" ry="15" fill="#FFFDF7" ' + G + ' stroke-width="6"/>'
       + '<path d="M52 266 H 96" stroke="#1E1B18" stroke-width="4" opacity=".22"/>'
       + '<path d="M124 266 H 168" stroke="#1E1B18" stroke-width="4" opacity=".22"/>'
-      + armL
       + '<path d="M44 76 L 176 76 L 186 226 L 34 226 Z" fill="#FFF1D6" ' + G + ' stroke-width="7"/>'
       + '<path d="M60 80 L 54 222" stroke="#1E1B18" stroke-width="3" opacity=".16"/>'
       + '<path d="M160 80 L 166 222" stroke="#1E1B18" stroke-width="3" opacity=".16"/>'
+      + '<g fill="#1E1B18" opacity=".16"><circle cx="152" cy="196" r="2.6"/><circle cx="161" cy="184" r="2.6"/><circle cx="158" cy="208" r="2.2"/><circle cx="44" cy="150" r="2.2"/></g>'
       + '<ellipse cx="58" cy="166" rx="11" ry="7" fill="#FF9E9E" opacity=".55"/>'
       + '<ellipse cx="162" cy="166" rx="11" ry="7" fill="#FF9E9E" opacity=".55"/>'
       + apron
@@ -827,7 +827,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
       + '<path d="M42 60 Q42 15 110 15 Q178 15 178 60 Z" fill="#FF5A5F" ' + G + ' stroke-width="7"/>'
       + '<path d="M31 60 Q110 84 189 60 Q186 87 159 91 Q110 99 61 91 Q34 87 31 60 Z" fill="#E8444A" ' + G + ' stroke-width="6"/>'
       + '<circle cx="110" cy="21" r="7" fill="#FFD24A" ' + G + ' stroke-width="4"/>'
-      + armR
+      + armR + armL
       + '</svg>';
   }
 
@@ -874,6 +874,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
       + '<path d="M60 84 L 56 202" stroke="#1E1B18" stroke-width="3.5" opacity=".4"/>'
       + '<path d="M100 84 L 100 202" stroke="#1E1B18" stroke-width="3.5" opacity=".4"/>'
       + '<path d="M140 84 L 144 202" stroke="#1E1B18" stroke-width="3.5" opacity=".4"/>'
+      + '<g fill="#1E1B18" opacity=".2"><circle cx="150" cy="176" r="2.6"/><circle cx="140" cy="186" r="2.4"/><circle cx="152" cy="190" r="2"/><circle cx="34" cy="180" r="2.4"/></g>'
       + eyes + mouth
       + '<rect x="18" y="66" width="164" height="26" rx="13" fill="' + color + '" ' + G + ' stroke-width="6.5"/>'
       + '<path d="M50 68 Q44 58 56 56" fill="none" ' + G + ' stroke-width="4" opacity=".5"/>'
@@ -908,13 +909,12 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
 
   function bagSVG(){
     return '<svg viewBox="0 0 114 132" aria-hidden="true" focusable="false">'
-      + '<ellipse cx="57" cy="126" rx="34" ry="5" fill="#1E1B18" opacity=".14"/>'
-      + '<path d="M18 42 L 96 42 L 88 122 Q87 126 82 126 L 32 126 Q27 126 26 122 Z" fill="#FFF1D6" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M14 30 L 100 30 L 100 52 Q100 57 95 57 L 19 57 Q14 57 14 52 Z" fill="#FFD24A" ' + G + ' stroke-width="5.5"/>'
-      + '<path d="M40 34 Q44 20 57 20 Q70 20 74 34" fill="none" ' + G + ' stroke-width="5"/>'
-      + '<ellipse cx="57" cy="86" rx="17" ry="15" fill="#FF5A5F" ' + G + ' stroke-width="4"/>'
-      + '<path d="M57 72 C 55 67 57 63 61 61" fill="none" ' + G + ' stroke-width="3.5"/>'
-      + '<path d="M62 66 C 68 58 80 60 80 65 C 74 70 65 70 62 66 Z" fill="#57D2A4" ' + G + ' stroke-width="3"/>'
+      + '<ellipse cx="57" cy="127" rx="34" ry="5" fill="#1E1B18" opacity=".14"/>'
+      + '<path d="M18 42 L 96 42 L 88 123 Q87 127 82 127 L 32 127 Q27 127 26 123 Z" fill="#FFF1D6" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M14 28 L 100 28 L 100 50 Q100 55 95 55 L 19 55 Q14 55 14 50 Z" fill="#FFD24A" ' + G + ' stroke-width="5.5"/>'
+      + '<path d="M40 32 Q44 18 57 18 Q70 18 74 32" fill="none" ' + G + ' stroke-width="5"/>'
+      + '<path d="M26 76 L 88 76 L 88 84 L 26 84 Z" fill="#57D2A4" ' + G + ' stroke-width="4"/>'
+      + '<g fill="#1E1B18"><circle cx="38" cy="104" r="3"/><circle cx="48" cy="104" r="3"/><circle cx="58" cy="104" r="3"/><circle cx="68" cy="104" r="3"/><circle cx="78" cy="104" r="3"/></g>'
       + '</svg>';
   }
 
@@ -1256,7 +1256,7 @@ body.record .speech{ font-size: clamp(14px, 1.7vw, 19px); }
   var beatDots, beatNoteEl, custWrap, cashierWrap;
   var scan = null;
   var COUNT_IN = 4, TRAVEL = 3, GAP = 2;
-  var ARR_X = 59.5, START_X = 21.5, END_X = 78;
+  var ARR_X = 58, START_X = 16, END_X = 68;
   var WIN_PERFECT = 155, WIN_GOOD = 420;
 
   function scanX(i, now){
