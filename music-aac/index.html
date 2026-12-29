@@ -1295,7 +1295,7 @@ function onResetClick(){
     resetTimer = setTimeout(function(){
       btn.classList.remove('armed');
       btn.textContent = '기본으로 되돌리기';
-    }, 4000);
+    }, 9000);
     return;
   }
   clearTimeout(resetTimer);
@@ -1397,7 +1397,11 @@ function wire(){
   modal = $('#editModal');
   modal.addEventListener('click', function(e){
     if (e.target.closest('[data-close]')){ closeEdit(); return; }
+    if (!e.target.closest('#btnReset')) disarmReset();
     onEditClick(e);
+  });
+  modal.addEventListener('focusin', function(e){
+    if (e.target && e.target.closest && !e.target.closest('#btnReset')) disarmReset();
   });
   $('#editRowsWrap').addEventListener('input', onEditInput);
   $('#editRowsWrap').addEventListener('focusout', onEditFocusOut);
