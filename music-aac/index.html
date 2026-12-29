@@ -221,13 +221,12 @@ select.inp{padding:0 8px;font-weight:800}
   .sbtn svg{width:18px;height:18px}
   .tabs{gap:6px;padding:1px 0 3px}
   .tab{min-height:42px;padding:0 13px;font-size:14px;border-radius:14px}
-  .toolbar{flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:1px 0 5px;scrollbar-width:none}
-  .toolbar::-webkit-scrollbar{display:none}
+  .toolbar{flex-wrap:wrap;gap:7px;padding:1px 0 2px}
   .seg{flex:0 0 auto}
   .seg-label{display:none}
-  .seg button{min-height:34px;padding:0 9px;font-size:12px}
-  .seg-right{flex-wrap:nowrap;gap:7px}
-  .chip-toggle{min-height:40px;padding:0 11px;font-size:12px;flex:0 0 auto}
+  .seg button{min-height:34px;padding:0 8px;font-size:11.5px}
+  .seg-right{flex-wrap:wrap;gap:7px}
+  .chip-toggle{min-height:40px;padding:0 10px;font-size:11.5px;flex:0 0 auto}
   .cat-band{padding:6px 11px;gap:7px;min-height:36px;border-left-width:6px}
   .cat-name{font-size:15px}
   .cat-desc{font-size:11.5px}
@@ -261,8 +260,8 @@ select.inp{padding:0 8px;font-weight:800}
 }
 
 /* ---------- print : 1-tap A4 ---------- */
+@page{size:A4 portrait;margin:9mm 9mm 11mm}
 @media print{
-  @page{size:A4 portrait;margin:9mm 9mm 11mm}
   html,body{background:#fff !important}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:700}
   #app{max-width:none;padding:0;min-height:0;gap:0}
@@ -289,6 +288,15 @@ select.inp{padding:0 8px;font-weight:800}
 <body>
 
 <div id="app">
+
+  <!-- print-only header (hidden on screen) -->
+  <div class="print-head">
+    <div>
+      <h1>온기장이 음악 AAC 보드</h1>
+      <p>잘라서 쓰는 음악 시간 의사소통 카드 · 온기장이(@ongijang)</p>
+    </div>
+    <p>A4 · 3열</p>
+  </div>
 
   <!-- ===== top bar ===== -->
   <header class="topbar">
@@ -385,14 +393,7 @@ select.inp{padding:0 8px;font-weight:800}
 
   <footer class="foot">@ongijang · 온기장이 음악 AAC 보드 · 바꾼 카드는 이 기기에만 저장돼요</footer>
 
-  <!-- print-only header & footer -->
-  <div class="print-head">
-    <div>
-      <h1>온기장이 음악 AAC 보드</h1>
-      <p>잘라서 쓰는 음악 시간 의사소통 카드 · 온기장이(@ongijang)</p>
-    </div>
-    <p>A4 · 3열</p>
-  </div>
+  <!-- print-only footer -->
   <div class="print-foot">@ongijang · 온기장이 음악 AAC 보드</div>
 </div>
 
