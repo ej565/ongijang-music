@@ -223,6 +223,15 @@ body.rec .watermark{display:block}
 .btnStart{margin-top:clamp(8px,1.2vh,12px);border:2.5px solid var(--ink);background:var(--coral);color:#FFFDF6;font:900 clamp(16px,1.55vw,18px)/1 inherit;padding:9px 38px;border-radius:999px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .btnStart:hover{transform:translateY(-1px);box-shadow:0 5px 0 var(--ink)}
 .btnStart:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+/* v8.4: worksheet PDF pill — butter-cream + pink-dot accent, secondary to 시작 */
+.wsLink{margin-top:clamp(9px,1.3vh,13px);display:inline-flex;align-items:center;gap:5px;padding:6px 13px 6px 11px;border:2px solid var(--ink);border-radius:999px;background:#FFFDF6;color:var(--ink);font:800 clamp(12px,1.05vw,13px)/1 inherit;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 var(--ink);cursor:pointer;transition:background .15s,transform .1s,box-shadow .1s}
+.wsLink:hover{background:#FFF1D6}
+.wsLink:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.wsLink:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wsDots{display:inline-flex;align-items:center;gap:2.5px}
+.wsDots i{display:block;width:4px;height:4px;border-radius:50%;background:var(--pink2)}
+.wsPdf{display:inline-flex;align-items:center;justify-content:center;padding:2px 5px;border:1.5px solid var(--ink);border-radius:6px;background:var(--pink);color:var(--ink);font:900 9.5px/1 inherit;letter-spacing:.04em}
+.wsArrow{font-weight:900;color:var(--coral)}
 @media (max-width:640px){
   .titleInner{margin-top:56px;width:96vw}
   .tTitle{font-size:28px}
@@ -240,6 +249,7 @@ body.rec .watermark{display:block}
   .chipLbl{font-size:11px;margin-right:0}
   .bpm{padding:6px 10px;font-size:12px}
   .btnStart{margin-top:10px;padding:11px 36px}
+  .wsLink{margin-top:11px;padding:8px 14px 8px 12px;font-size:12.5px}
   .cheerFx{width:66px}
 }
 
@@ -447,6 +457,7 @@ body.rec .watermark{display:block}
       </div>
 
       <button class="btnStart" id="btnStart" type="button">시작</button>
+      <a class="wsLink" id="btnWorksheet" href="worksheet.pdf" target="_blank" rel="noopener"><span class="wsDots" aria-hidden="true"><i></i><i></i><i></i></span><span>워크지</span><span class="wsPdf" aria-hidden="true">PDF</span><span>받기</span><span class="wsArrow" aria-hidden="true">↓</span></a>
     </div>
   </section>
 
